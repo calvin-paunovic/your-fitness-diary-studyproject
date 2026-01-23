@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-46:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\cpaun\\.gradle\\caches\\8.9\\transforms\\cdb32070500102fef23bcbce7fba2233\\transformed\\material-1.11.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,191",
+                        "endColumns": "135,140",
+                        "endOffsets": "186,327"
+                    }
+                }
+            ]
+        }
+    ]
+}

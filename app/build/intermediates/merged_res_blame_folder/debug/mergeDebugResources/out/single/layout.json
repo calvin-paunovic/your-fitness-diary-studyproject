@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout/activity_main_popup_ziel_setzen.xml",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout/activity_main_popup_ziel_setzen.xml"
+    },
+    {
+        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout/activity_taetigkeitenliste.xml",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout/activity_taetigkeitenliste.xml"
+    },
+    {
+        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout/activity_internet_fail_popup.xml",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout/activity_internet_fail_popup.xml"
+    },
+    {
+        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout/activity_taetigkeit_erstellen.xml",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout/activity_taetigkeit_erstellen.xml"
+    }
+]

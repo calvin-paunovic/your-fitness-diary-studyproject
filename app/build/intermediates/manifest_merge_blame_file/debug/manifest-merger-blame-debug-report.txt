@@ -1,0 +1,389 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.studienarbeit.YourFitnessDiary"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Berechtigungen -->
+12    <uses-permission android:name="android.permission.CAMERA" />
+12-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:8:5-65
+12-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:8:22-62
+13    <uses-permission android:name="android.permission.INTERNET" />
+13-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:9:5-67
+13-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:9:22-64
+14    <uses-permission android:name="android.permission.BODY_SENSORS" />
+14-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:10:5-71
+14-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:10:22-68
+15    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+15-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:11:5-76
+15-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:11:22-73
+16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+16-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:12:5-79
+16-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:12:22-76
+17    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+17-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:13:5-79
+17-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:13:22-76
+18    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+18-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:14:5-81
+18-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:14:22-78
+19    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+19-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:15:5-79
+19-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:15:22-76
+20    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+20-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:16:5-81
+20-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:16:22-78
+21    <uses-permission android:name="com.google.android.FITNESS_ACTIVITY_READ" />
+21-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:18:5-80
+21-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:18:22-77
+22    <uses-permission android:name="com.google.android.FITNESS_ACTIVITY_WRITE" />
+22-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:19:5-81
+22-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:19:22-78
+23    <!-- Don't require camera, as this requires a rear camera. This allows it to work on the Nexus 7 -->
+24    <uses-feature
+24-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
+25        android:name="android.hardware.camera"
+25-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
+26        android:required="false" />
+26-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
+27    <uses-feature
+27-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
+28        android:name="android.hardware.camera.front"
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
+29        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
+30    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+31    <uses-feature
+31-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
+32        android:name="android.hardware.camera.autofocus"
+32-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
+33        android:required="false" />
+33-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
+34    <uses-feature
+34-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:36:5-38:36
+35        android:name="android.hardware.camera.flash"
+35-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:37:9-53
+36        android:required="false" />
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:38:9-33
+37    <uses-feature
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
+38        android:name="android.hardware.screen.landscape"
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
+39        android:required="false" />
+39-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
+40    <uses-feature
+40-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
+41        android:name="android.hardware.wifi"
+41-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
+42        android:required="false" />
+42-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
+43
+44    <permission
+44-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+45        android:name="com.studienarbeit.YourFitnessDiary.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+45-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+46        android:protectionLevel="signature" />
+46-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+47
+48    <uses-permission android:name="com.studienarbeit.YourFitnessDiary.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+48-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+48-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+49
+50    <application
+50-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:21:5-104:19
+51        android:allowBackup="true"
+51-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:22:9-35
+52        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+52-->[androidx.core:core:1.9.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\1ba48e7a46549d6e285c12b18ad10990\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+53        android:dataExtractionRules="@xml/data_extraction_rules"
+53-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:23:9-65
+54        android:debuggable="true"
+55        android:extractNativeLibs="false"
+56        android:fullBackupContent="@xml/backup_rules"
+56-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:24:9-54
+57        android:hardwareAccelerated="true"
+57-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:25:9-43
+58        android:icon="@mipmap/ic_launcher"
+58-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:26:9-43
+59        android:label="@string/YourFitnessDiary"
+59-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:27:9-49
+60        android:roundIcon="@mipmap/ic_launcher_round"
+60-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:28:9-54
+61        android:supportsRtl="true"
+61-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:29:9-35
+62        android:theme="@style/Theme.YourFitnessDiary" >
+62-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:30:9-54
+63
+64        <!-- Google -->
+65        <meta-data
+65-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:34:9-36:69
+66            android:name="com.google.android.gms.version"
+66-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:35:13-58
+67            android:value="@integer/google_play_services_version" />
+67-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:36:13-66
+68        <meta-data
+68-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:37:9-39:61
+69            android:name="com.google.android.gms.signin.CLIENT_ID"
+69-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:38:13-67
+70            android:value="@string/Google_API_KEY_SignIn" />
+70-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:39:13-58
+71        <meta-data
+71-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:40:9-42:54
+72            android:name="com.google.android.gms.fitness.oauth2.CLIENT_ID"
+72-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:41:13-75
+73            android:value="@string/Google_API_KEY" />
+73-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:42:13-51
+74
+75        <!-- Activities -->
+76        <activity
+76-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:45:9-47:40
+77            android:name="com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.InternetFailPopup"
+77-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:46:13-64
+78            android:exported="false" />
+78-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:47:13-37
+79        <activity
+79-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:48:9-50:40
+80            android:name="com.studienarbeit.YourFitnessDiary.Main.ZielSetzenPopup"
+80-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:49:13-49
+81            android:exported="false" />
+81-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:50:13-37
+82        <activity
+82-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:51:9-53:40
+83            android:name="com.studienarbeit.YourFitnessDiary.Main.AbschliessenPopup"
+83-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:52:13-51
+84            android:exported="false" />
+84-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:53:13-37
+85        <activity
+85-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:54:9-56:40
+86            android:name="com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.UngueltigerStrichcodePopup"
+86-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:55:13-73
+87            android:exported="false" />
+87-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:56:13-37
+88        <activity
+88-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:57:9-59:40
+89            android:name="com.studienarbeit.YourFitnessDiary.GoogleSchrittzähler.GoogleSchrittzaehlerActivity"
+89-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:58:13-77
+90            android:exported="false" />
+90-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:59:13-37
+91        <activity
+91-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:60:9-62:40
+92            android:name="com.studienarbeit.YourFitnessDiary.GoogleSchrittzähler.GoogleLoginScreenActivity"
+92-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:61:13-74
+93            android:exported="false" />
+93-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:62:13-37
+94        <activity
+94-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:63:9-65:40
+95            android:name="com.studienarbeit.YourFitnessDiary.Main.VerbrKcalHinzuPopup"
+95-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:64:13-53
+96            android:exported="false" />
+96-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:65:13-37
+97        <activity
+97-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:66:9-68:40
+98            android:name="com.studienarbeit.YourFitnessDiary.Main.MainNahrungBearbeitenOFFActivity"
+98-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:67:13-66
+99            android:exported="false" />
+99-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:68:13-37
+100        <activity
+100-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:69:9-71:40
+101            android:name="com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungsmittelBearbeitenOFFActivity"
+101-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:70:13-78
+102            android:exported="false" />
+102-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:71:13-37
+103        <activity
+103-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:72:9-74:40
+104            android:name="com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.OpenFoodFactsActivity"
+104-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:73:13-68
+105            android:exported="false" />
+105-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:74:13-37
+106        <activity
+106-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:75:9-77:40
+107            android:name="com.studienarbeit.YourFitnessDiary.Main.MainNahrungBearbeitenActivity"
+107-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:76:13-63
+108            android:exported="false" />
+108-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:77:13-37
+109        <activity
+109-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:78:9-80:40
+110            android:name="com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungsmittelBearbeitenActivity"
+110-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:79:13-75
+111            android:exported="false" />
+111-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:80:13-37
+112        <activity
+112-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:81:9-83:40
+113            android:name="com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungErstellenActivity"
+113-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:82:13-67
+114            android:exported="false" />
+114-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:83:13-37
+115        <activity
+115-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:84:9-86:40
+116            android:name="com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity"
+116-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:85:13-64
+117            android:exported="false" />
+117-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:86:13-37
+118        <activity
+118-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:88:9-95:20
+119            android:name="com.studienarbeit.YourFitnessDiary.Main.MainActivity"
+119-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:89:13-46
+120            android:exported="true" >
+120-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:90:13-36
+121            <intent-filter>
+121-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:91:13-94:29
+122                <action android:name="android.intent.action.MAIN" />
+122-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:92:17-69
+122-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:92:25-66
+123
+124                <category android:name="android.intent.category.LAUNCHER" />
+124-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:93:17-77
+124-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:93:27-74
+125            </intent-filter>
+126        </activity>
+127        <activity
+127-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:97:9-102:57
+128            android:name="com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.ScannerActivity"
+128-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:98:13-62
+129            android:exported="false"
+129-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:99:13-37
+130            android:screenOrientation="portrait"
+130-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:100:13-49
+131            android:stateNotNeeded="true"
+131-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:101:13-42
+132            android:theme="@style/zxing_CaptureTheme" />
+132-->C:\Users\cpaun\AndroidStudioProjects\YourFitnessDiary\YourFitnessDiary\app\src\main\AndroidManifest.xml:102:13-54
+133        <activity
+133-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
+134            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+134-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
+135            android:excludeFromRecents="true"
+135-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
+136            android:exported="false"
+136-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
+137            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+137-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
+138        <!--
+139            Service handling Google Sign-In user revocation. For apps that do not integrate with
+140            Google Sign-In, this service will never be started.
+141        -->
+142        <service
+142-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
+143            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+143-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
+144            android:exported="true"
+144-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
+145            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+145-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
+146            android:visibleToInstantApps="true" />
+146-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\583570df76196f95c9295ec88d268773\transformed\play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
+147
+148        <meta-data
+148-->[com.google.android.gms:play-services-fitness:21.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\aea9ee8c1b3bdfe1e3618b482b1c1d63\transformed\play-services-fitness-21.2.0\AndroidManifest.xml:23:9-25:38
+149            android:name="com.google.gms.fitness.sdk.version"
+149-->[com.google.android.gms:play-services-fitness:21.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\aea9ee8c1b3bdfe1e3618b482b1c1d63\transformed\play-services-fitness-21.2.0\AndroidManifest.xml:24:13-62
+150            android:value="21.2.0" />
+150-->[com.google.android.gms:play-services-fitness:21.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\aea9ee8c1b3bdfe1e3618b482b1c1d63\transformed\play-services-fitness-21.2.0\AndroidManifest.xml:25:13-35
+151
+152        <activity
+152-->[com.google.android.gms:play-services-base:18.4.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\a33838f2ab6d49312fd8bb79be5432f5\transformed\play-services-base-18.4.0\AndroidManifest.xml:20:9-22:45
+153            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+153-->[com.google.android.gms:play-services-base:18.4.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\a33838f2ab6d49312fd8bb79be5432f5\transformed\play-services-base-18.4.0\AndroidManifest.xml:20:19-85
+154            android:exported="false"
+154-->[com.google.android.gms:play-services-base:18.4.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\a33838f2ab6d49312fd8bb79be5432f5\transformed\play-services-base-18.4.0\AndroidManifest.xml:22:19-43
+155            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+155-->[com.google.android.gms:play-services-base:18.4.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\a33838f2ab6d49312fd8bb79be5432f5\transformed\play-services-base-18.4.0\AndroidManifest.xml:21:19-78
+156        <activity
+156-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
+157            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+157-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
+158            android:clearTaskOnLaunch="true"
+158-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
+159            android:screenOrientation="sensorLandscape"
+159-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
+160            android:stateNotNeeded="true"
+160-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
+161            android:theme="@style/zxing_CaptureTheme"
+161-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
+162            android:windowSoftInputMode="stateAlwaysHidden" />
+162-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\618b46439525bafcddf310a9fcfdbb95\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
+163
+164        <provider
+164-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+165            android:name="androidx.startup.InitializationProvider"
+165-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+166            android:authorities="com.studienarbeit.YourFitnessDiary.androidx-startup"
+166-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+167            android:exported="false" >
+167-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+168            <meta-data
+168-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+169                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+169-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+170                android:value="androidx.startup" />
+170-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\8e844d7497914759f9d52628cc04a5e6\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+171            <meta-data
+171-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cpaun\.gradle\caches\8.9\transforms\fe98c911abda33c3feb139a593ba14dd\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+172                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+172-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cpaun\.gradle\caches\8.9\transforms\fe98c911abda33c3feb139a593ba14dd\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+173                android:value="androidx.startup" />
+173-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cpaun\.gradle\caches\8.9\transforms\fe98c911abda33c3feb139a593ba14dd\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+174            <meta-data
+174-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+175                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+176                android:value="androidx.startup" />
+176-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+177        </provider>
+178
+179        <uses-library
+179-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+180            android:name="androidx.window.extensions"
+180-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+181            android:required="false" />
+181-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+182        <uses-library
+182-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+183            android:name="androidx.window.sidecar"
+183-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+184            android:required="false" />
+184-->[androidx.window:window:1.0.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\038f7abc3ed43720a12a588c104502b6\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+185
+186        <receiver
+186-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+187            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+187-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+188            android:directBootAware="false"
+188-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+189            android:enabled="true"
+189-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+190            android:exported="true"
+190-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+191            android:permission="android.permission.DUMP" >
+191-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+192            <intent-filter>
+192-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+193                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+193-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+193-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+194            </intent-filter>
+195            <intent-filter>
+195-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+196                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+196-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+196-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+197            </intent-filter>
+198            <intent-filter>
+198-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+199                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+199-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+199-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+200            </intent-filter>
+201            <intent-filter>
+201-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+202                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+202-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+202-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cpaun\.gradle\caches\8.9\transforms\601a8c2906a96f0cd9d48adaeae6de9b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+203            </intent-filter>
+204        </receiver>
+205    </application>
+206
+207</manifest>
