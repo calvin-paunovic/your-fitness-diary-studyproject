@@ -206,6 +206,7 @@ public class NahrungsmittelBearbeitenActivity extends AppCompatActivity implemen
                         kcal, carbs, fette, eiweiss, einheit, portionsmenge,
                         newKcal, newCarbs, newFette, newEiweiss);
                 Intent intent = new Intent(NahrungsmittelBearbeitenActivity.this, NahrungslisteActivity.class);
+                intent.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
                 startActivity(intent);
             } else {
                 Toast.makeText(this, "Bitte gib eine gültige Zahl an.", Toast.LENGTH_SHORT).show();
@@ -216,6 +217,7 @@ public class NahrungsmittelBearbeitenActivity extends AppCompatActivity implemen
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, NahrungslisteActivity.class);
+        intent.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
         startActivity(intent);
         finish();
     }

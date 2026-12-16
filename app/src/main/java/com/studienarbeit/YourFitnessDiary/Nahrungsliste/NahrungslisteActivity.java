@@ -43,6 +43,7 @@ import java.util.List;
 
 
 public class NahrungslisteActivity extends AppCompatActivity implements View.OnClickListener {
+    private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
     private NahrungslisteAdapter nahrungslisteAdapter;
     private Button btn_eigeneNahrunghinzu, btn_BarcodeScannen, zuOFF;
@@ -54,6 +55,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
 
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 100;
     private boolean cameraPermissionGranted = false;
+    private String selectedDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,8 +81,13 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
 
 
         dbHelper = new DBHelper(NahrungslisteActivity.this);
+        selectedDate = getIntent().getStringExtra(EXTRA_SELECTED_DATE);
+        if (selectedDate == null || selectedDate.isEmpty()) {
+            selectedDate = DBHelper.getTodayDate();
+        }
         storeDataInArrays();  //Ablesen und an GetterSetterNahrungsmittel.java Konstruktor geben
-        nahrungslisteAdapter = new NahrungslisteAdapter(NahrungslisteActivity.this, this, nahrungList);
+        nahrungslisteAdapter = new NahrungslisteAdapter(NahrungslisteActivity.this, this, nahrungList,
+                selectedDate);
         // Ruft CustomAdapter Konstruktor auf
         rV_Nahrungsliste.setAdapter(nahrungslisteAdapter);
         rV_Nahrungsliste.setLayoutManager(new LinearLayoutManager(NahrungslisteActivity.this));
@@ -234,6 +241,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
         options.setBarcodeImageEnabled(true);
         options.setOrientationLocked(true);
         options.setCaptureActivity(ScannerActivity.class);
+        options.addExtra(EXTRA_SELECTED_DATE, selectedDate);
         options.setTorchEnabled(true);
         barcodeLauncher.launch(options);
     }
@@ -243,6 +251,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
             String barcode = result.getContents();
             Intent intent = new Intent(NahrungslisteActivity.this, OpenFoodFactsActivity.class);
             intent.putExtra("barcode", barcode);
+            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
             startActivity(intent);
             this.finish();
         }
@@ -258,6 +267,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
     public void onClick(View v) {
         if (v.getId() == R.id.btn_eigeneNahrunghinzu) {
             Intent intent = new Intent(this, NahrungErstellenActivity.class);
+            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
             startActivity(intent);
             this.finish();
         }
@@ -274,6 +284,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
         }
         if (v.getId() == R.id.zuOFF) {
             Intent intent = new Intent(this, OpenFoodFactsActivity.class);
+            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
             startActivity(intent);
             this.finish();
         }
@@ -326,9 +337,9 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
         startActivity(intent);
         finish();
     }
 
 }
-

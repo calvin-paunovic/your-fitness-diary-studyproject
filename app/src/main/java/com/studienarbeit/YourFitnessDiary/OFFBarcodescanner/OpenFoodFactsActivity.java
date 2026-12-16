@@ -41,6 +41,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnClickListener {
+    private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
     public final String TAG = "creation";
     public final String TEST = "test";
@@ -51,6 +52,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
 
     private String barcode, brands, productName, serving = "null", quantity = "null",
             barcodeAbfrage, servingSize = "null", quantitySize = "null", portionsmenge;
+    private String selectedDate;
     private Double servingD, quantityD;
     private String[][] nutriments100g, nutrimentsServing;
     private String[] nutri100g, nutriServing;
@@ -67,6 +69,10 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_open_food_facts);
+        selectedDate = getIntent().getStringExtra(EXTRA_SELECTED_DATE);
+        if (selectedDate == null || selectedDate.isEmpty()) {
+            selectedDate = DBHelper.getTodayDate();
+        }
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.hide();
@@ -316,7 +322,8 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                 } catch (JSONException error) {  // Wenn kein Strichcode zur Anfrage gefunden wurde
                     Log.e(TAG, "JSONException : " + error);
                     error.printStackTrace();
-                    UngueltigerStrichcodePopup ungueltigerStrichcodePopup = new UngueltigerStrichcodePopup(OpenFoodFactsActivity.this);
+                    UngueltigerStrichcodePopup ungueltigerStrichcodePopup =
+                            new UngueltigerStrichcodePopup(OpenFoodFactsActivity.this, selectedDate);
                     ungueltigerStrichcodePopup.show();
                 }
                 callback.onSuccess(response);
@@ -326,7 +333,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
             public void onErrorResponse(VolleyError error) {  // Bei Problemen mit dem Internet oder Server
                 Log.e(TAG, "VolleyError : " + error);
                 error.printStackTrace();
-                InternetFailPopup internetFailPopup = new InternetFailPopup(OpenFoodFactsActivity.this);
+                InternetFailPopup internetFailPopup = new InternetFailPopup(OpenFoodFactsActivity.this, selectedDate);
                 internetFailPopup.show();
             }
         }) {
@@ -434,9 +441,10 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                     Toast.makeText(this, "Der Artikel befindet sich bereits in deiner " + "Nahrungsliste, wurde aber zur Tagesliste hinzugefügt", Toast.LENGTH_SHORT).show();
                     // Sucht mit übergebenem Barcode die ID dazu raus
                     String ID = String.valueOf(dbHelper.getIDFromBarcode(barcodeAbfrage));
-                    dbHelper.addNahrungMainOff(ID, pT_offMarke.getText().toString().trim(), tV_offTopic.getText().toString().trim(), portionsgroesseNumber, pT_offAnzahlPrt.getText().toString().trim(), pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), portionsgroesseLetters, portionsmenge, pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), barcodeAbfrage, servingSize, quantitySize, nutri100g[1], nutri100g[0], nutri100g[2], nutri100g[3], dd_Einheiten.getText().toString().trim());
+                    dbHelper.addNahrungMainOff(selectedDate, ID, pT_offMarke.getText().toString().trim(), tV_offTopic.getText().toString().trim(), portionsgroesseNumber, pT_offAnzahlPrt.getText().toString().trim(), pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), portionsgroesseLetters, portionsmenge, pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), barcodeAbfrage, servingSize, quantitySize, nutri100g[1], nutri100g[0], nutri100g[2], nutri100g[3], dd_Einheiten.getText().toString().trim());
 
                     Intent intent = new Intent(this, MainActivity.class);
+                    intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
                     startActivity(intent);
                     this.finish();
 
@@ -445,10 +453,11 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                     dbHelper.addNahrungOff(pT_offMarke.getText().toString(), tV_offTopic.getText().toString().trim(), portionsgroesseNumber, pT_offAnzahlPrt.getText().toString(), pT_offKcal.getText().toString(), pT_offCarbs.getText().toString(), pT_offFette.getText().toString(), pT_offEiweiss.getText().toString(), portionsgroesseLetters, portionsmenge, barcodeAbfrage, servingSize, quantitySize, nutri100g[1], nutri100g[0], nutri100g[2], nutri100g[3], dd_Einheiten.getText().toString().trim());
 
                     String ID = dbHelper.getMaxIdNahrungsliste();
-                    dbHelper.addNahrungMainOff(ID, pT_offMarke.getText().toString().trim(), tV_offTopic.getText().toString().trim(), portionsgroesseNumber, pT_offAnzahlPrt.getText().toString().trim(), pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), portionsgroesseLetters, portionsmenge, pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), barcodeAbfrage, servingSize, quantitySize, nutri100g[1], nutri100g[0], nutri100g[2], nutri100g[3], dd_Einheiten.getText().toString().trim());
+                    dbHelper.addNahrungMainOff(selectedDate, ID, pT_offMarke.getText().toString().trim(), tV_offTopic.getText().toString().trim(), portionsgroesseNumber, pT_offAnzahlPrt.getText().toString().trim(), pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), portionsgroesseLetters, portionsmenge, pT_offKcal.getText().toString().trim(), pT_offCarbs.getText().toString().trim(), pT_offFette.getText().toString().trim(), pT_offEiweiss.getText().toString().trim(), barcodeAbfrage, servingSize, quantitySize, nutri100g[1], nutri100g[0], nutri100g[2], nutri100g[3], dd_Einheiten.getText().toString().trim());
 
                     Toast.makeText(this, "Der Artikel wurde der Nahrungsliste " + "und der Tagesliste hinzugefügt", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(this, MainActivity.class);
+                    intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
                     startActivity(intent);
                     this.finish();
                 }
@@ -462,6 +471,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, NahrungslisteActivity.class);
+        intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
         startActivity(intent);
         finish();
     }

@@ -14,9 +14,13 @@ import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.R;
 
 public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener {
+    private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
-    public VerbrKcalHinzuPopup(@NonNull Context context) {
+    private final String selectedDate;
+
+    public VerbrKcalHinzuPopup(@NonNull Context context, String selectedDate) {
         super(context);
+        this.selectedDate = selectedDate;
     }
 
     private Button btn_verbrKcalClose, btn_verbrKcalSpeichern;
@@ -49,6 +53,7 @@ public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener 
         if (v.getId() == R.id.btn_verbrKcalAbschliessen) {
             safeData();
             Intent intent = new Intent(getContext(), MainActivity.class);
+            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
             getContext().startActivity(intent);
             dismiss();
         }
@@ -58,7 +63,7 @@ public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener 
         DBHelper dbHelper = new DBHelper(VerbrKcalHinzuPopup.this.getContext());
         beschreibung = pT_verbrKcalBeschr.getText().toString().trim();
         anzahl = pT_verbrKcalAnzahl.getText().toString().trim();
-        dbHelper.addNahrungMainTaet(id, beschreibung, laenge, anzahl, startzeit);
+        dbHelper.addNahrungMainTaet(selectedDate, id, beschreibung, laenge, anzahl, startzeit);
     }
 
     @Override
@@ -67,4 +72,3 @@ public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener 
         cancel();
     }
 }
-

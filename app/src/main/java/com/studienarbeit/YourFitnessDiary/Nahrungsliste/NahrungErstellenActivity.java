@@ -130,6 +130,7 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
                         dd_Einheiten.getText().toString(), portionsmenge, pT_Kcal.getText().toString().trim(),
                         carbsS, fetteS, eiweissS);
                 Intent zuNahrungsliste = new Intent(this, NahrungslisteActivity.class);
+                zuNahrungsliste.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
                 startActivity(zuNahrungsliste);
                 this.finish();
 
@@ -142,6 +143,7 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, NahrungslisteActivity.class);
+        intent.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
         startActivity(intent);
         finish();
     }

@@ -25,8 +25,11 @@ import java.util.Locale;
 
 public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
 
-    public KcalRechnerPopup(@NonNull Context context) {
+    private final String selectedDate;
+
+    public KcalRechnerPopup(@NonNull Context context, String selectedDate) {
         super(context);
+        this.selectedDate = selectedDate;
     }
 
     private static final String TAG = "creation";
@@ -34,11 +37,9 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
 
     private Button btn_mainPopupClose, btn_mainPopupSpeichern;
     private EditText gewichtEt, alterEt, groesseEt;
-    private TextView schritteEt, kalorienzufuhrEt, ergebnisTv, sportEt;
-    private String geschlechtS, gewichtS, alterS, groesseS, schritteS, kalorienzufuhrS, ergebnisS, idUd, sportS;
+    private TextView kalorienzufuhrEt, ergebnisTv, sportEt;
+    private String geschlechtS, gewichtS, alterS, groesseS, kalorienzufuhrS, ergebnisS, idUd, sportS;
     private double gewichtD, alterD, groesseD, kalorienzufuhrD, ergebnisD, sportD;
-    private double schritteIVerbrauchD;
-    private int schritteI;
     DBHelper dbHelper = new DBHelper(getContext());
 
     String [] dd_items = {"Männlich", "Weiblich"};
@@ -56,7 +57,6 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         gewichtEt = findViewById(R.id.gewichtEt);
         alterEt = findViewById(R.id.alterEt);
         groesseEt = findViewById(R.id.groesseEt);
-        schritteEt = findViewById(R.id.schritteEt);
         kalorienzufuhrEt = findViewById(R.id.kalorienzufuhrEt);
         ergebnisTv = findViewById(R.id.ergebnisTv);
         btn_mainPopupClose.setOnClickListener(this);
@@ -90,9 +90,8 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
                 gewichtS = cursor.getString(2); // gewicht
                 alterS = cursor.getString(3); // alter
                 groesseS = cursor.getString(4); // groesse
-                schritteS = cursor.getString(5); // schritte
-                kalorienzufuhrS = cursor.getString(6); // kalorienzufuhr
-                sportS = cursor.getString(7); // sport
+                kalorienzufuhrS = cursor.getString(5); // kalorienzufuhr
+                sportS = cursor.getString(6); // sport
                 i++;
             } while (cursor.moveToNext());
         }
@@ -104,14 +103,11 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         alterEt.setText(alterS);
         groesseEt.setText(groesseS);
 
-        // dailySteps und dailyKcal von Datenbank abfragen
         String maxID2 = dbHelper.getMaxIdUserdata();
-        String[] values = dbHelper.getDailyStepsAndKcal(maxID2);  // Stelle 0 sind Schritte
-        schritteEt.setText(String.valueOf(Integer.parseInt(values[0])));
-        kalorienzufuhrEt.setText(values[1]);
+        kalorienzufuhrEt.setText(dbHelper.getDailyKcal(maxID2));
 
         // Verbrannte Kcal der Tätigkeiten von Datenbank abfragen
-        String[] sportA = dbHelper.getAllVerbrKcalMainTaet();
+        String[] sportA = dbHelper.getAllVerbrKcalMainTaet(selectedDate);
         sportD = 0.0;
         for (String value : sportA) {
             double num = Double.parseDouble(value);
@@ -127,46 +123,39 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         gewichtS = gewichtEt.getText().toString().trim();
         alterS = alterEt.getText().toString().trim();
         groesseS = groesseEt.getText().toString().trim();
-        schritteS = schritteEt.getText().toString().trim();
         kalorienzufuhrS = kalorienzufuhrEt.getText().toString().trim();
         sportS = sportEt.getText().toString().trim();
         if (dd_geschlecht.getText().toString().equals("Männlich")) {
             if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals("."))) && (!schritteS.equals("") && (!schritteS.equals(".")))
+                    && (!groesseS.equals("") && (!groesseS.equals(".")))
                     && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
                     && (!sportS.equals("") && (!sportS.equals(".")))) {
                 gewichtD = Double.parseDouble(gewichtS);
                 alterD = Double.parseDouble(alterS);
                 groesseD = Double.parseDouble(groesseS);
-                schritteI = (int) Double.parseDouble(schritteS);
                 kalorienzufuhrD = Double.parseDouble(kalorienzufuhrS);
                 sportD = Double.parseDouble(sportS);
-                // Kalorienverbrauch pro Schritt Männer = (0,0005 * Körpergewicht in kg) + (0,0009 * Körpergröße in cm) - (0,0024 * Alter in Jahren) + 0,324
-                //schritteIVerbrauchD = ((0.0005 * gewichtD) + (0.0009 * groesseD) - (0.0024 * alterD) + 0.324)/10;
                 // Mifflin-St.Jeor-Formel Männer
                 // Grundumsatz = (10 x Gewicht in kg) + (6,25 x Körpergröße in cm) - (5 x Alter in Jahren) + 5
                 ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) + 5
-                        + 0.04 * schritteI + kalorienzufuhrD/10 + sportD;
+                        + kalorienzufuhrD/10 + sportD;
                 ergebnisTv.setText(String.format(Locale.US, "%.1f", ergebnisD));
             }
         }
         if (dd_geschlecht.getText().toString().equals("Weiblich")) {
             if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals("."))) && (!schritteS.equals("") && (!schritteS.equals(".")))
+                    && (!groesseS.equals("") && (!groesseS.equals(".")))
                     && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
                     && (!sportS.equals("") && (!sportS.equals(".")))) {
                 gewichtD = Double.parseDouble(gewichtS);
                 alterD = Double.parseDouble(alterS);
                 groesseD = Double.parseDouble(groesseS);
-                schritteI = (int) Double.parseDouble(schritteS);
                 kalorienzufuhrD = Double.parseDouble(kalorienzufuhrS);
                 sportD = Double.parseDouble(sportS);
-                // Kalorienverbrauch pro Schritt Frauen = (0,0004 * Körpergewicht in kg) + (0,0008 * Körpergröße in cm) - (0,0023 * Alter in Jahren) + 0,372
-                //schritteIVerbrauchD = ((0.0004 * gewichtD) + (0.0008 * groesseD) - (0.0023 * alterD) + 0.372)/10;
                 // Mifflin-St.Jeor-Formel Frauen
                 // Grundumsatz = (10 x Gewicht in kg) + (6,25 x Körpergröße in cm) - (5 x Alter in Jahren) - 161
                 ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) - 161
-                        + 0.04 * schritteI + kalorienzufuhrD/10 + sportD;
+                        + kalorienzufuhrD/10 + sportD;
                 ergebnisTv.setText(String.format(Locale.US, "%.1f", ergebnisD));
             }
         }
@@ -188,7 +177,6 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         gewichtEt.addTextChangedListener(textWatcher);
         alterEt.addTextChangedListener(textWatcher);
         groesseEt.addTextChangedListener(textWatcher);
-        schritteEt.addTextChangedListener(textWatcher);
         kalorienzufuhrEt.addTextChangedListener(textWatcher);
         sportEt.addTextChangedListener(textWatcher);
     }
@@ -203,7 +191,7 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         }
         if (v.getId() == R.id.btn_mainPopupSpeichern) {
             if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals("."))) && (!schritteS.equals("") && (!schritteS.equals(".")))
+                    && (!groesseS.equals("") && (!groesseS.equals(".")))
                     && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
                     && (!sportS.equals("") && (!sportS.equals(".")))) {
                 DBHelper dbHelper = new DBHelper(getContext());
@@ -211,12 +199,18 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
                 gewichtS = gewichtEt.getText().toString().trim();
                 alterS = alterEt.getText().toString().trim();
                 groesseS = groesseEt.getText().toString().trim();
-                schritteS = schritteEt.getText().toString().trim();
                 kalorienzufuhrS = kalorienzufuhrEt.getText().toString().trim();
                 sportS = sportEt.getText().toString().trim();
                 ergebnisS = ergebnisTv.getText().toString().trim();
-                dbHelper.updateUserdata(idUd ,geschlechtS, gewichtS, alterS, groesseS, schritteS, kalorienzufuhrS,
+                dbHelper.updateUserdata(idUd ,geschlechtS, gewichtS, alterS, groesseS, kalorienzufuhrS,
                         sportS, ergebnisS);
+                String goal = dbHelper.getZielByID(idUd);
+                try (Cursor meta = dbHelper.readDailyMeta(selectedDate)) {
+                    if (meta.moveToFirst()) {
+                        goal = meta.getString(1);
+                    }
+                }
+                dbHelper.saveDailyMeta(selectedDate, ergebnisS, goal == null ? "0" : goal, gewichtS);
                 dismiss();
             } else {
                 Toast.makeText(getContext(), "Bitte gib nur gültige Zahlen ein.", Toast.LENGTH_SHORT).show();
@@ -230,4 +224,3 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         cancel();
     }
 }
-

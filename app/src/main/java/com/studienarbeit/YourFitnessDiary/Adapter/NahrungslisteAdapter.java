@@ -29,14 +29,17 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
     private Activity activity;
     private Context context;
     private List<GetterSetterNahrungsmittel> nahrungList = new ArrayList<>();
+    private String selectedDate;
 
     // Konstruktor
-    public NahrungslisteAdapter(Activity activity, Context context, ArrayList<GetterSetterNahrungsmittel> nahrungList) {
+    public NahrungslisteAdapter(Activity activity, Context context, ArrayList<GetterSetterNahrungsmittel> nahrungList,
+                                String selectedDate) {
         // Wenn die Klasse in Nahrungsliste.java initialisiert wird, sollen alle Arraylists übergeben werden
         this.activity = activity;
         this.context = context;
         this.nahrungList = nahrungList;
         this.nahrungList = new ArrayList<>(nahrungList);
+        this.selectedDate = selectedDate;
     }
 
     public void setFilterList(List<GetterSetterNahrungsmittel> filteredList) {
@@ -89,6 +92,7 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                     intent.putExtra("fette100g", String.valueOf(nList.getFette100g()));
                     intent.putExtra("eiweiss100g", String.valueOf(nList.getEiweiss100g()));
                     intent.putExtra("ausgewSize", String.valueOf(nList.getAusgewSize()));
+                    intent.putExtra("selectedDate", selectedDate);
                 } else {
                     // Kein Barcode-Artikel
                     Log.i("creation", "Nahrungsliste KEIN Barcode-Artikel");
@@ -108,6 +112,7 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                     intent.putExtra("carbs100g", String.valueOf(nList.getCarbs100g()));
                     intent.putExtra("fette100g", String.valueOf(nList.getFette100g()));
                     intent.putExtra("eiweiss100g", String.valueOf(nList.getEiweiss100g()));
+                    intent.putExtra("selectedDate", selectedDate);
 
 
                 }
@@ -122,7 +127,7 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                     // Barcode-Artikel
                     Log.i("creation", "Nahrungsliste zu main, Barcode-Artikel");
                     dbHelper = new DBHelper(context);
-                    dbHelper.addNahrungMainOff(String.valueOf(nList.getId()),
+                    dbHelper.addNahrungMainOff(selectedDate, String.valueOf(nList.getId()),
                             String.valueOf(nList.getMarke()),
                             String.valueOf(nList.getBeschreibung()),
                             String.valueOf(nList.getPortionsgroesse()),
@@ -149,7 +154,7 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                 } else {
                     // Kein Barcode-Artikel
                     Log.i("creation", "Nahrungsliste zu main, KEIN Barcode-Artikel");
-                    dbHelper.addNahrungMain(String.valueOf(nList.getId()),
+                    dbHelper.addNahrungMain(selectedDate, String.valueOf(nList.getId()),
                             // newKcal werden bei mainBearbeiten aktualisiert
                             String.valueOf(nList.getMarke()),
                             String.valueOf(nList.getBeschreibung()),
@@ -198,4 +203,3 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
         }
     }
 }
-

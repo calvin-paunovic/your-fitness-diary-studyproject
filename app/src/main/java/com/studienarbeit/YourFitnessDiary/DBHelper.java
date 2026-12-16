@@ -11,12 +11,17 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
 public class DBHelper extends SQLiteOpenHelper {
     private static final String TAG = "creation";
 
     private Context context;
     public static final String DATABASE_NAME = "YourFitnessDiary.db";  // Name der Datenbank
-    public static final int DATABASE_VERSION = 99;  // Bei Hinzufügen neuer Zeilen inkrementieren
+    public static final int DATABASE_VERSION = 100;
     public static final String TABLE_Nahrungsliste = "Nahrungsliste";
     public static final String COLUMN_ID = "ID";
     public static final String COLUMN_Markenname = "marke";
@@ -64,6 +69,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String COLUMN_fette100g_main = "fette100g";
     public static final String COLUMN_eiweiss100g_main = "eiweiss100g";
     public static final String COLUMN_AusgewSize_main = "AusgewSize";
+    public static final String COLUMN_Datum = "datum";
 
 
     public static final String TABLE_TaetigkeitenTagesliste = "Tätigkeitentagesliste";
@@ -81,28 +87,20 @@ public class DBHelper extends SQLiteOpenHelper {
     public static final String COLUMN_Gewicht = "Gewicht";
     public static final String COLUMN_Alter = "Alter_";
     public static final String COLUMN_Groesse = "Groesse";
-    public static final String COLUMN_DailySteps = "DailySteps";
     public static final String COLUMN_DailyKcal = "DailyKcal";
     public static final String COLUMN_Sport = "Sport";
     public static final String COLUMN_Ergebnis = "Ergebnis";
     public static final String COLUMN_Ziel = "Ziel";
-    public static final String COLUMN_YesterdaySteps = "YesterdaySteps";
     public static final String COLUMN_YesterdayKcal = "YesterdayKcal";
-    public static final String COLUMN_WeekSteps = "WeekSteps";
     public static final String COLUMN_WeekKcal = "WeekKcal";
-    public static final String COLUMN_MonthSteps = "MonthSteps";
     public static final String COLUMN_MonthKcal = "MonthKcal";
-    public static final String COLUMN_YearSteps = "YearSteps";
     public static final String COLUMN_YearKcal = "YearKcal";
 
 
-    public static final String TABLE_YesterdayData = "YesterdayData";
-    public static final String COLUMN_ID_YD = "ID";
-    public static final String COLUMN_KonsumKcal = "KonsumKcal";
-    public static final String COLUMN_VerbrauchKcal = "VerbrauchKcal";
-    public static final String COLUMN_Differenz = "Differenz";
-    public static final String COLUMN_Schritte = "Schritte";
-
+    public static final String TABLE_DAILY_META = "daily_meta";
+    public static final String COLUMN_META_VERBRAUCH = "verbrauch";
+    public static final String COLUMN_META_ZIEL = "ziel";
+    public static final String COLUMN_META_GEWICHT = "gewicht";
 
 
     public DBHelper(@Nullable Context context) {
@@ -156,55 +154,85 @@ public class DBHelper extends SQLiteOpenHelper {
                 COLUMN_carbs100g_main + " TEXT, " +
                 COLUMN_fette100g_main + " TEXT, " +
                 COLUMN_eiweiss100g_main + " TEXT, " +
-                COLUMN_AusgewSize_main + " TEXT);";
+                COLUMN_AusgewSize_main + " TEXT, " +
+                COLUMN_Datum + " TEXT NOT NULL);";
         String queryMainTaet = "CREATE TABLE " + TABLE_TaetigkeitenTagesliste +
                 " (" + COLUMN_IDMainTaet + " TEXT, " +
                 COLUMN_BeschreibungMainTaet + " TEXT, " +
                 COLUMN_LaengeMainTaet + " TEXT, " +
                 COLUMN_VerbrKcalMainTaet + " TEXT, " +
                 COLUMN_StartzeitMainTaet + " TEXT, " +
-                COLUMN_newIDMainTaet + " INTEGER PRIMARY KEY AUTOINCREMENT);";
+                COLUMN_newIDMainTaet + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COLUMN_Datum + " TEXT NOT NULL);";
         String queryUserdata = "CREATE TABLE " + TABLE_Userdata +  // Spaltennamen
                 " (" + COLUMN_IDUd + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COLUMN_Geschlecht + " TEXT, " +
                 COLUMN_Gewicht + " TEXT, " +
                 COLUMN_Alter + " TEXT, " +
                 COLUMN_Groesse + " TEXT, " +
-                COLUMN_DailySteps + " TEXT, " +
                 COLUMN_DailyKcal + " TEXT, " +
                 COLUMN_Sport + " TEXT, " +
                 COLUMN_Ergebnis + " TEXT, " +
                 COLUMN_Ziel + " TEXT, " +
-                COLUMN_YesterdaySteps + " TEXT, " +
                 COLUMN_YesterdayKcal + " TEXT, " +
-                COLUMN_WeekSteps + " TEXT, " +
                 COLUMN_WeekKcal + " TEXT, " +
-                COLUMN_MonthSteps + " TEXT, " +
                 COLUMN_MonthKcal + " TEXT, " +
-                COLUMN_YearSteps + " TEXT, " +
                 COLUMN_YearKcal + " TEXT);";
-        String queryYesterdayData = "CREATE TABLE " + TABLE_YesterdayData +  // Spaltennamen
-                " (" + COLUMN_ID_YD + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                COLUMN_KonsumKcal + " TEXT, " +
-                COLUMN_VerbrauchKcal + " TEXT, " +
-                COLUMN_Differenz + " TEXT, " +
-                COLUMN_Schritte + " TEXT);";
-
         db.execSQL(query);  // Abfrage der Spaltennamen ausführen
         db.execSQL(queryMain);
         db.execSQL(queryMainTaet);
         db.execSQL(queryUserdata);
-        db.execSQL(queryYesterdayData);
+        createDailyMetaTable(db);
+        createDailyIndexes(db);
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int i, int i1) {  // Wird ausgeführt beim erstmaligen Starten
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_Nahrungsliste);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_Tagesliste);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TaetigkeitenTagesliste);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_Userdata);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_YesterdayData);
-        onCreate(db);
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        String today = getTodayDate();
+        if (!hasColumn(db, TABLE_Tagesliste, COLUMN_Datum)) {
+            db.execSQL("ALTER TABLE " + TABLE_Tagesliste + " ADD COLUMN " + COLUMN_Datum + " TEXT");
+        }
+        if (!hasColumn(db, TABLE_TaetigkeitenTagesliste, COLUMN_Datum)) {
+            db.execSQL("ALTER TABLE " + TABLE_TaetigkeitenTagesliste + " ADD COLUMN " + COLUMN_Datum + " TEXT");
+        }
+        db.execSQL("UPDATE " + TABLE_Tagesliste + " SET " + COLUMN_Datum + " = ? WHERE "
+                + COLUMN_Datum + " IS NULL OR " + COLUMN_Datum + " = ''", new Object[]{today});
+        db.execSQL("UPDATE " + TABLE_TaetigkeitenTagesliste + " SET " + COLUMN_Datum + " = ? WHERE "
+                + COLUMN_Datum + " IS NULL OR " + COLUMN_Datum + " = ''", new Object[]{today});
+        createDailyMetaTable(db);
+        createDailyIndexes(db);
+    }
+
+    private void createDailyMetaTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_DAILY_META + " ("
+                + COLUMN_Datum + " TEXT PRIMARY KEY NOT NULL, "
+                + COLUMN_META_VERBRAUCH + " REAL NOT NULL DEFAULT 0, "
+                + COLUMN_META_ZIEL + " REAL NOT NULL DEFAULT 0, "
+                + COLUMN_META_GEWICHT + " REAL NOT NULL DEFAULT 0)");
+    }
+
+    private void createDailyIndexes(SQLiteDatabase db) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_tagesliste_datum ON "
+                + TABLE_Tagesliste + "(" + COLUMN_Datum + ")");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_taetigkeiten_datum ON "
+                + TABLE_TaetigkeitenTagesliste + "(" + COLUMN_Datum + ")");
+    }
+
+    private boolean hasColumn(SQLiteDatabase db, String table, String column) {
+        try (Cursor cursor = db.rawQuery("PRAGMA table_info(" + table + ")", null)) {
+            while (cursor.moveToNext()) {
+                if (column.equals(cursor.getString(cursor.getColumnIndexOrThrow("name")))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static String getTodayDate() {
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        format.setTimeZone(TimeZone.getDefault());
+        return format.format(new Date());
     }
 
 
@@ -275,24 +303,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void addYesterdayData(String konsumKcal, String verbrauchKcal, String differenz, String schritte) {
-        SQLiteDatabase db = this.getWritableDatabase();
-        ContentValues cv = new ContentValues();  // Speichert alle Daten in cv
-        // Keine COLUMN_ID, da es automatisch inkrementiert (primary key)
-        cv.put(COLUMN_KonsumKcal, konsumKcal);  // in Datenbank einpflegen
-        cv.put(COLUMN_VerbrauchKcal, verbrauchKcal);
-        cv.put(COLUMN_Differenz, differenz);
-        cv.put(COLUMN_Schritte, schritte);
-
-        long result = db.insert(TABLE_YesterdayData, null, cv);  // Daten von cv in db einfügen
-        if (result == -1) {  // Bei -1 heißt das, dass die Daten nicht eingefügt worden konnten (weil nichts eingegeben wurde)
-            Log.i("creation", "addYesterdayData erfolgreich");
-        } else {
-            Log.e("creation", "addYesterdayData gescheitert");
-        }
-    }
-
-    public void addNahrungMain(String id, String Marke, String Beschreibung, String Portionsgroesse,
+    public void addNahrungMain(String datum, String id, String Marke, String Beschreibung, String Portionsgroesse,
                                String Portionen, String Kalorien, String carbs, String fette,
                                String eiweiss, String Einheit, String Portionsmenge,
                                String newKcal, String newCarbs, String newFette, String newEiweiss) {
@@ -313,6 +324,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_newCarbs_main, newCarbs);
         cv.put(COLUMN_newFette_main, newFette);
         cv.put(COLUMN_newEiweiss_main, newEiweiss);
+        cv.put(COLUMN_Datum, datum);
         // Keine COLUMN_mainID, da es automatisch inkrementiert (primary key)
         long result = db.insert(TABLE_Tagesliste, null, cv);  // Daten von cv in db einfügen
         if (result == -1) {  // Bei -1 heißt das, dass die Daten nicht eingefügt worden konnten (weil nichts eingegeben wurde)
@@ -322,7 +334,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void addNahrungMainOff(String id, String Marke, String Beschreibung, String Portionsgroesse,
+    public void addNahrungMainOff(String datum, String id, String Marke, String Beschreibung, String Portionsgroesse,
                                   String Portionen, String Kalorien, String carbs, String fette,
                                   String eiweiss, String Einheit, String Portionsmenge,
                                   String newKcal, String newCarbs, String newFette, String newEiweiss,
@@ -354,6 +366,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_fette100g_main, fette100g);
         cv.put(COLUMN_eiweiss100g_main, eiweiss100g);
         cv.put(COLUMN_AusgewSize_main, ausgewSize);
+        cv.put(COLUMN_Datum, datum);
 
         // Keine COLUMN_mainID, da es automatisch inkrementiert (primary key)
         long result = db.insert(TABLE_Tagesliste, null, cv);  // Daten von cv in db einfügen
@@ -365,7 +378,7 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
 
-    public void addNahrungMainTaet(String id, String Beschreibung, String Laenge, String VerbrKcal,
+    public void addNahrungMainTaet(String datum, String id, String Beschreibung, String Laenge, String VerbrKcal,
                                    String Startzeit) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();  // Speichert alle Daten in cv
@@ -374,6 +387,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_LaengeMainTaet, Laenge);
         cv.put(COLUMN_VerbrKcalMainTaet, VerbrKcal);
         cv.put(COLUMN_StartzeitMainTaet, Startzeit);
+        cv.put(COLUMN_Datum, datum);
         // Keine COLUMN_mainID, da es automatisch inkrementiert (primary key)
         long result = db.insert(TABLE_TaetigkeitenTagesliste, null, cv);  // Daten von cv in db einfügen
         if (result == -1) {  // Bei -1 heißt das, dass die Daten nicht eingefügt worden konnten (weil nichts eingegeben wurde)
@@ -385,26 +399,22 @@ public class DBHelper extends SQLiteOpenHelper {
 
 
     // Gibt cursor für die Werte der Nährwertespalten zurück (als Array ist umständlich, da zweidimensional wäre)
-    public Cursor readNaehrwerteMain() {
+    public Cursor readNaehrwerteMain(String datum) {
         String query_naehrwerte_main = "SELECT " + COLUMN_newKalorien_main + ", " +
                 COLUMN_newCarbs_main +  ", " + COLUMN_newFette_main + ", " +
                 COLUMN_newEiweiss_main + ", " + COLUMN_Portionen_main +
-                " FROM " + TABLE_Tagesliste;
+                " FROM " + TABLE_Tagesliste + " WHERE " + COLUMN_Datum + " = ?";
         SQLiteDatabase db = this.getReadableDatabase();
 
-        Cursor cursor = null;
-        if (db != null) {  // Wenn Daten in der Datenbank sind
-            cursor = db.rawQuery(query_naehrwerte_main, null);
-            cursor.moveToFirst();
-        }
-        return cursor;
+        return db.rawQuery(query_naehrwerte_main, new String[]{datum});
     }
 
 
-    public String[] getAllVerbrKcalMainTaet() {
+    public String[] getAllVerbrKcalMainTaet(String datum) {
         SQLiteDatabase database = getReadableDatabase();
         String[] projection = {COLUMN_VerbrKcalMainTaet};
-        Cursor cursor = database.query(TABLE_TaetigkeitenTagesliste, projection, null, null, null, null, null);
+        Cursor cursor = database.query(TABLE_TaetigkeitenTagesliste, projection,
+                COLUMN_Datum + " = ?", new String[]{datum}, null, null, null);
         String[] values = new String[cursor.getCount()];
         int i = 0;
         while (cursor.moveToNext()) {
@@ -419,7 +429,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
     public Cursor readUserdataBody(String rowID) {
         String query = "SELECT " + COLUMN_IDUd + ", " + COLUMN_Geschlecht + ", " + COLUMN_Gewicht + ", " + COLUMN_Alter + ", " + COLUMN_Groesse +
-                ", " + COLUMN_DailySteps + ", " + COLUMN_DailyKcal + ", " + COLUMN_Sport +  " FROM " + TABLE_Userdata + " WHERE " + COLUMN_IDUd + " = ?";
+                ", " + COLUMN_DailyKcal + ", " + COLUMN_Sport +  " FROM " + TABLE_Userdata + " WHERE " + COLUMN_IDUd + " = ?";
         SQLiteDatabase db = this.getReadableDatabase();
 
         Cursor cursor = null;
@@ -443,10 +453,9 @@ public class DBHelper extends SQLiteOpenHelper {
         return maxId;
     }
 
-    public void addUserdata(String geschlecht, String gewicht, String alter, String groesse, String dailySteps,
-                            String dailyKcal, String sport, String ergebnis, String ziel, String yesterdaySteps, String yesterdayKcal, String weekSteps,
-                            String weekKcal, String monthSteps, String monthKcal,
-                            String yearSteps, String yearKcal) {
+    public void addUserdata(String geschlecht, String gewicht, String alter, String groesse,
+                            String dailyKcal, String sport, String ergebnis, String ziel,
+                            String yesterdayKcal, String weekKcal, String monthKcal, String yearKcal) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();  // Speichert alle Daten in cv
         // Keine COLUMN_ID, da es automatisch inkrementiert (primary key)
@@ -454,18 +463,13 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_Gewicht, gewicht);
         cv.put(COLUMN_Alter, alter);
         cv.put(COLUMN_Groesse, groesse);
-        cv.put(COLUMN_DailySteps, dailySteps);
         cv.put(COLUMN_DailyKcal, dailyKcal);
         cv.put(COLUMN_Sport, sport);
         cv.put(COLUMN_Ergebnis, ergebnis);
         cv.put(COLUMN_Ziel, ziel);
-        cv.put(COLUMN_YesterdaySteps, yesterdaySteps);
         cv.put(COLUMN_YesterdayKcal, yesterdayKcal);
-        cv.put(COLUMN_WeekSteps, weekSteps);
         cv.put(COLUMN_WeekKcal, weekKcal);
-        cv.put(COLUMN_MonthSteps, monthSteps);
         cv.put(COLUMN_MonthKcal, monthKcal);
-        cv.put(COLUMN_YearSteps, yearSteps);
         cv.put(COLUMN_YearKcal, yearKcal);
 
         long result = db.insert(TABLE_Userdata, null, cv);  // Daten von cv in db einfügen
@@ -476,7 +480,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void updateUserdata(String rowID, String geschlecht, String gewicht, String alter, String groesse, String dailySteps,
+    public void updateUserdata(String rowID, String geschlecht, String gewicht, String alter, String groesse,
                                String dailyKcal, String sport, String ergebnis) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
@@ -484,7 +488,6 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_Gewicht, gewicht);
         cv.put(COLUMN_Alter, alter);
         cv.put(COLUMN_Groesse, groesse);
-        cv.put(COLUMN_DailySteps, dailySteps);
         cv.put(COLUMN_DailyKcal, dailyKcal);
         cv.put(COLUMN_Sport, sport);
         cv.put(COLUMN_Ergebnis, ergebnis);
@@ -538,40 +541,27 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void updateDailyValues(String id, String dailySteps, String dailyKcal) {
+    public void updateDailyKcal(String id, String dailyKcal) {
         SQLiteDatabase database = getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put(COLUMN_DailySteps, dailySteps);
         values.put(COLUMN_DailyKcal, dailyKcal);
         String selection = COLUMN_IDUd + " = ?";
         String[] selectionArgs = { String.valueOf(id) };
         database.update(TABLE_Userdata, values, selection, selectionArgs);
     }
 
-    public String[] getDailyStepsAndKcal(String id) {
+    public String getDailyKcal(String id) {
         SQLiteDatabase database = getReadableDatabase();
-        String[] projection = {COLUMN_DailySteps, COLUMN_DailyKcal};
+        String[] projection = {COLUMN_DailyKcal};
         String selection = COLUMN_IDUd + " = ?";
         String[] selectionArgs = { String.valueOf(id) };
         Cursor cursor = database.query(TABLE_Userdata, projection, selection, selectionArgs, null, null, null);
-        String[] values = new String[2];
+        String value = null;
         if (cursor.moveToFirst()) {
-            values[0] = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DailySteps));
-            values[1] = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DailyKcal));
+            value = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DailyKcal));
         }
         cursor.close();
-        return values;
-    }
-
-    public Cursor readAllYesterdayData() {
-        String query = "SELECT * FROM " + TABLE_YesterdayData;
-        SQLiteDatabase db = this.getReadableDatabase();
-
-        Cursor cursor = null;
-        if (db != null) {
-            cursor = db.rawQuery(query, null);
-        }
-        return cursor;
+        return value;
     }
 
     public Cursor readAllData() {
@@ -585,26 +575,48 @@ public class DBHelper extends SQLiteOpenHelper {
         return cursor;
     }
 
-    public Cursor readAllDataMain() {
-        String query_main = "SELECT * FROM " + TABLE_Tagesliste;
+    public Cursor readAllDataMain(String datum) {
+        String query_main = "SELECT * FROM " + TABLE_Tagesliste + " WHERE " + COLUMN_Datum + " = ?";
         SQLiteDatabase db = this.getReadableDatabase();
-
-        Cursor cursor = null;
-        if (db != null) {
-            cursor = db.rawQuery(query_main, null);
-        }
-        return cursor;
+        return db.rawQuery(query_main, new String[]{datum});
     }
 
-    public Cursor readAllDataMainTaet() {
-        String query_main = "SELECT * FROM " + TABLE_TaetigkeitenTagesliste;
+    public Cursor readAllDataMainTaet(String datum) {
+        String query_main = "SELECT * FROM " + TABLE_TaetigkeitenTagesliste + " WHERE " + COLUMN_Datum + " = ?";
         SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery(query_main, new String[]{datum});
+    }
 
-        Cursor cursor = null;
-        if (db != null) {
-            cursor = db.rawQuery(query_main, null);
+    public Cursor readDailyMeta(String datum) {
+        return getReadableDatabase().query(TABLE_DAILY_META,
+                new String[]{COLUMN_META_VERBRAUCH, COLUMN_META_ZIEL, COLUMN_META_GEWICHT},
+                COLUMN_Datum + " = ?", new String[]{datum}, null, null, null);
+    }
+
+    public void saveDailyMeta(String datum, String verbrauch, String ziel, String gewicht) {
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_Datum, datum);
+        values.put(COLUMN_META_VERBRAUCH, verbrauch);
+        values.put(COLUMN_META_ZIEL, ziel);
+        values.put(COLUMN_META_GEWICHT, gewicht);
+        long result = getWritableDatabase().insertWithOnConflict(TABLE_DAILY_META, null, values,
+                SQLiteDatabase.CONFLICT_REPLACE);
+        if (result == -1) {
+            Log.e(TAG, "Speichern der Tages-Metadaten fehlgeschlagen: " + datum);
         }
-        return cursor;
+    }
+
+    public Cursor getWeeklyBalance(String startDate, String endDate) {
+        String query = "SELECT COUNT(*) AS days, "
+                + "COALESCE(AVG(COALESCE(food.konsum, 0) - meta." + COLUMN_META_VERBRAUCH + "), 0) AS average, "
+                + "COALESCE(SUM(COALESCE(food.konsum, 0) - meta." + COLUMN_META_VERBRAUCH + "), 0) AS difference "
+                + "FROM " + TABLE_DAILY_META + " AS meta LEFT JOIN (SELECT " + COLUMN_Datum
+                + ", SUM(CAST(" + COLUMN_newKalorien_main + " AS REAL)) AS konsum FROM "
+                + TABLE_Tagesliste + " WHERE " + COLUMN_Datum + " BETWEEN ? AND ? GROUP BY "
+                + COLUMN_Datum + ") AS food ON food."
+                + COLUMN_Datum + " = meta." + COLUMN_Datum + " WHERE meta." + COLUMN_Datum
+                + " BETWEEN ? AND ?";
+        return getReadableDatabase().rawQuery(query, new String[]{startDate, endDate, startDate, endDate});
     }
 
     // Sucht nach übergebenem Barcode und gibt  1 zurück, wenn dieser existiert. Sonst 0
@@ -678,18 +690,6 @@ public class DBHelper extends SQLiteOpenHelper {
         return maxId;
     }
 
-    public String getMaxIdYesterdayData() {
-        SQLiteDatabase database = getReadableDatabase();
-        String query = "SELECT MAX(" + COLUMN_ID_YD + ") FROM " + TABLE_YesterdayData;
-        Cursor cursor = database.rawQuery(query, null);
-        String maxId = null;
-        if (cursor.moveToFirst()) {
-            maxId = String.valueOf(cursor.getInt(0));
-        }
-        cursor.close();
-        return maxId;
-    }
-
 
     public void updateDataOff(String row_id, String portionsgroesse, String portionen, String kcal,
                               String carbs, String fette, String eiweiss, String einheit, String portionsmenge,
@@ -713,7 +713,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void updateDataMain(String newIDMain, String portionen, String portionsmenge, String newKcal, String newCarbs, String newFette, String newEiweiss) {
+    public void updateDataMain(String datum, String newIDMain, String portionen, String portionsmenge, String newKcal, String newCarbs, String newFette, String newEiweiss) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put(COLUMN_Portionen_main, portionen);
@@ -722,7 +722,8 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_newCarbs_main, newCarbs);
         cv.put(COLUMN_newFette_main, newFette);
         cv.put(COLUMN_newEiweiss_main, newEiweiss);
-        long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + "=" + newIDMain, new String[]{});
+        long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + " = ? AND "
+                + COLUMN_Datum + " = ?", new String[]{newIDMain, datum});
         if (result == -1) {
             Toast.makeText(context, "Aktualisieren des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
@@ -730,7 +731,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void updateDataMainOff(String portionsgroesse, String portionen, String einheit,
+    public void updateDataMainOff(String datum, String portionsgroesse, String portionen, String einheit,
                                   String portionsmenge, String newIDMain, String newKcal,
                                   String newCarbs, String newFette, String newEiweiss,
                                   String ausgewSize) {
@@ -745,7 +746,8 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_newFette_main, newFette);
         cv.put(COLUMN_newEiweiss_main, newEiweiss);
         cv.put(COLUMN_AusgewSize_main, ausgewSize);
-        long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + "=" + newIDMain, new String[]{});
+        long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + " = ? AND "
+                + COLUMN_Datum + " = ?", new String[]{newIDMain, datum});
         if (result == -1) {
             Toast.makeText(context, "Aktualisieren des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
@@ -765,9 +767,10 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void deleteOneRow_main(String row_id) {
+    public void deleteOneRow_main(String datum, String row_id) {
         SQLiteDatabase db = this.getWritableDatabase();
-        long result = db.delete(TABLE_Tagesliste, COLUMN_newID_main + "= ?", new String[] {row_id});
+        long result = db.delete(TABLE_Tagesliste, COLUMN_newID_main + " = ? AND "
+                + COLUMN_Datum + " = ?", new String[] {row_id, datum});
         // long result = db.delete(TABLE_NAME, "_id=?", new String[]{row_id});
         if (result == -1) {
             Toast.makeText(context, "Konnte nicht gelöscht werden", Toast.LENGTH_SHORT).show();
@@ -776,9 +779,10 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void deleteOneRow_mainTaet(String row_id) {
+    public void deleteOneRow_mainTaet(String datum, String row_id) {
         SQLiteDatabase db = this.getWritableDatabase();
-        long result = db.delete(TABLE_TaetigkeitenTagesliste, COLUMN_newIDMainTaet + "= ?", new String[] {row_id});
+        long result = db.delete(TABLE_TaetigkeitenTagesliste, COLUMN_newIDMainTaet + " = ? AND "
+                + COLUMN_Datum + " = ?", new String[] {row_id, datum});
         // long result = db.delete(TABLE_NAME, "_id=?", new String[]{row_id});
         if (result == -1) {
             Toast.makeText(context, "Konnte nicht gelöscht werden", Toast.LENGTH_SHORT).show();
@@ -786,17 +790,4 @@ public class DBHelper extends SQLiteOpenHelper {
             Toast.makeText(context, "Gelöscht", Toast.LENGTH_SHORT).show();
         }
     }
-
-
-    public void deleteAllDataMain() {
-        SQLiteDatabase db = this.getWritableDatabase();
-        db.execSQL("DELETE FROM " + TABLE_Tagesliste);
-    }
-
-    public void deleteAllDataMainTaet() {
-        SQLiteDatabase db = this.getWritableDatabase();
-        db.execSQL("DELETE FROM " + TABLE_TaetigkeitenTagesliste);
-
-    }
 }
-

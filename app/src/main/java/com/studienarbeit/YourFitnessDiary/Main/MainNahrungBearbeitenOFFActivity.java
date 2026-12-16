@@ -36,6 +36,7 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
             barcode, servingSize, quantitySize, kcal100g, carbs100g, fette100g, eiweiss100g,
             servingSizeNumber, quantitySizeNumber,
             newKcal, newFette, newCarbs, newEiweiss, ausgewSize;
+    private String selectedDate;
 
     private double kcalServing, carbsServing, fetteServing, eiweissServing;
 
@@ -170,6 +171,10 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
 
     @SuppressLint("SetTextI18n")
     private void getAndSetIntentData() {
+        selectedDate = getIntent().getStringExtra("selectedDate");
+        if (selectedDate == null) {
+            selectedDate = DBHelper.getTodayDate();
+        }
         if (getIntent().hasExtra("id")) {
             // Getten
             id = getIntent().getStringExtra("id");
@@ -234,13 +239,15 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
                     portionsmenge = portionsmengeD + " " + portionsgroesseLetters;
                 }
 
-                dbHelper.updateDataMainOff(portionsgroesseNumber, pT_offAnzahlPrtBrbMain.getText().toString(),
+                dbHelper.updateDataMainOff(selectedDate, portionsgroesseNumber,
+                        pT_offAnzahlPrtBrbMain.getText().toString(),
                         portionsgroesseLetters, portionsmenge, mainID, pT_offKcalBrbMain.getText().toString(),
                         pT_offCarbsBrbMain.getText().toString(), pT_offFetteBrbMain.getText().toString(),
                         pT_offEiweissBrbMain.getText().toString(), dd_EinheitenBrbMain.getText().toString());
 
 
                 Intent intent = new Intent(this, MainActivity.class);
+                intent.putExtra("selectedDate", selectedDate);
                 startActivity(intent);
                 this.finish();
             } else {
@@ -253,6 +260,7 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("selectedDate", selectedDate);
         startActivity(intent);
         finish();
     }

@@ -13,9 +13,11 @@ import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.R;
 
 public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickListener {
+    private final String selectedDate;
 
-    public UngueltigerStrichcodePopup(@NonNull Context context) {
+    public UngueltigerStrichcodePopup(@NonNull Context context, String selectedDate) {
         super(context);
+        this.selectedDate = selectedDate;
     }
 
     @Override
@@ -32,6 +34,7 @@ public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickLi
     public void onClick(View v) {
         if (v.getId() == R.id.btn_ungueltigerStrichcodePopupZurueck) {
             Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
+            intent.putExtra("selectedDate", selectedDate);
             getContext().startActivity(intent);
         }
     }
@@ -39,7 +42,7 @@ public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickLi
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
+        intent.putExtra("selectedDate", selectedDate);
         getContext().startActivity(intent);
     }
 }
-

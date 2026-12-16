@@ -28,6 +28,7 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
     Button btnBrbMain_aktualisieren;
     String id, marke, beschreibung, portionsgroesse, portionen, kcal, carbs, fette,
             eiweiss, einheit, portionsmenge, mainID, newKcal, newCarbs, newFette, newEiweiss;
+    private String selectedDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +83,10 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
 
     @SuppressLint("SetTextI18n")
     private void getAndSetIntentData() {
+        selectedDate = getIntent().getStringExtra("selectedDate");
+        if (selectedDate == null) {
+            selectedDate = DBHelper.getTodayDate();
+        }
         if (getIntent().hasExtra("mainID")) {
             id = getIntent().getStringExtra("id");
             marke = getIntent().getStringExtra("marke");
@@ -144,10 +149,11 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
             newCarbs = pTbrbMain_carbs.getText().toString().trim();
             newFette = pTbrbMain_fette.getText().toString().trim();
             newEiweiss = pTbrbMain_eiweiss.getText().toString().trim();
-            dbHelper.updateDataMain(mainID, portionen, portionsmenge,
+            dbHelper.updateDataMain(selectedDate, mainID, portionen, portionsmenge,
                     newKcal, newCarbs, newFette, newEiweiss);
 
             Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra("selectedDate", selectedDate);
             startActivity(intent);
             this.finish();
         } else {
@@ -160,6 +166,7 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("selectedDate", selectedDate);
         startActivity(intent);
         finish();
     }

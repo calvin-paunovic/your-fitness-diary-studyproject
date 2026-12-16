@@ -7,12 +7,10 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
@@ -35,25 +33,7 @@ public final class ActivityMainBinding implements ViewBinding {
   public final Button btnVerbrKcalHinzu;
 
   @NonNull
-  public final Button btnZuSchrittzHler;
-
-  @NonNull
-  public final ProgressBar circleProgressBarDailyKcalMain;
-
-  @NonNull
-  public final ProgressBar circleProgressBarDailyStepsMain;
-
-  @NonNull
-  public final ConstraintLayout constraintLayoutCircleBarKcal;
-
-  @NonNull
-  public final ConstraintLayout constraintLayoutCircleBarSteps;
-
-  @NonNull
   public final ImageView imageView100;
-
-  @NonNull
-  public final ImageView imgVFertig;
 
   @NonNull
   public final ImageView imgVKcalRechner;
@@ -68,9 +48,6 @@ public final class ActivityMainBinding implements ViewBinding {
   public final LinearLayout linearLayout;
 
   @NonNull
-  public final LinearLayout linearLayout11;
-
-  @NonNull
   public final RecyclerView rVMain;
 
   @NonNull
@@ -80,15 +57,6 @@ public final class ActivityMainBinding implements ViewBinding {
   public final ScrollView scrollviewMain;
 
   @NonNull
-  public final TextView tVDailyKcalMain;
-
-  @NonNull
-  public final TextView tVDailyStepsMain;
-
-  @NonNull
-  public final TextView tVDailyStepsMain2;
-
-  @NonNull
   public final TextView tVKcalUebrig;
 
   @NonNull
@@ -96,18 +64,6 @@ public final class ActivityMainBinding implements ViewBinding {
 
   @NonNull
   public final TextView tVTrainingTopic;
-
-  @NonNull
-  public final TextView tVVortagDiff;
-
-  @NonNull
-  public final TextView tVVortagKonsumKcal;
-
-  @NonNull
-  public final TextView tVVortagSteps;
-
-  @NonNull
-  public final TextView tVVortagVerbrKcal;
 
   @NonNull
   public final TextView tVZiel;
@@ -134,18 +90,6 @@ public final class ActivityMainBinding implements ViewBinding {
   public final TextView textView2;
 
   @NonNull
-  public final TextView textView22;
-
-  @NonNull
-  public final TextView textView222;
-
-  @NonNull
-  public final TextView textView2222;
-
-  @NonNull
-  public final TextView textView22222;
-
-  @NonNull
   public final TextView textView4;
 
   @NonNull
@@ -166,58 +110,48 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final TextView textView83;
 
+  @NonNull
+  public final TextView tvNextDate;
+
+  @NonNull
+  public final TextView tvPreviousDate;
+
+  @NonNull
+  public final TextView tvSelectedDate;
+
+  @NonNull
+  public final TextView tvWeekBalance;
+
   private ActivityMainBinding(@NonNull ScrollView rootView, @NonNull TextView TextView100,
       @NonNull Button btnMainNahrunghinzu, @NonNull Button btnVerbrKcalHinzu,
-      @NonNull Button btnZuSchrittzHler, @NonNull ProgressBar circleProgressBarDailyKcalMain,
-      @NonNull ProgressBar circleProgressBarDailyStepsMain,
-      @NonNull ConstraintLayout constraintLayoutCircleBarKcal,
-      @NonNull ConstraintLayout constraintLayoutCircleBarSteps, @NonNull ImageView imageView100,
-      @NonNull ImageView imgVFertig, @NonNull ImageView imgVKcalRechner,
+      @NonNull ImageView imageView100, @NonNull ImageView imgVKcalRechner,
       @NonNull ImageView imgVZiel, @NonNull LinearLayout layoutEmptyDataMain,
-      @NonNull LinearLayout linearLayout, @NonNull LinearLayout linearLayout11,
-      @NonNull RecyclerView rVMain, @NonNull RecyclerView rVTaetigkeitenMain,
-      @NonNull ScrollView scrollviewMain, @NonNull TextView tVDailyKcalMain,
-      @NonNull TextView tVDailyStepsMain, @NonNull TextView tVDailyStepsMain2,
+      @NonNull LinearLayout linearLayout, @NonNull RecyclerView rVMain,
+      @NonNull RecyclerView rVTaetigkeitenMain, @NonNull ScrollView scrollviewMain,
       @NonNull TextView tVKcalUebrig, @NonNull TextView tVNahrungsmittelTopic,
-      @NonNull TextView tVTrainingTopic, @NonNull TextView tVVortagDiff,
-      @NonNull TextView tVVortagKonsumKcal, @NonNull TextView tVVortagSteps,
-      @NonNull TextView tVVortagVerbrKcal, @NonNull TextView tVZiel, @NonNull TextView tVmainCarbs,
+      @NonNull TextView tVTrainingTopic, @NonNull TextView tVZiel, @NonNull TextView tVmainCarbs,
       @NonNull TextView tVmainDifferenz, @NonNull TextView tVmainEiweiss,
       @NonNull TextView tVmainFette, @NonNull TextView tVmainKcalGes,
       @NonNull TextView tVmainKcalverbrauch, @NonNull TextView textView2,
-      @NonNull TextView textView22, @NonNull TextView textView222, @NonNull TextView textView2222,
-      @NonNull TextView textView22222, @NonNull TextView textView4, @NonNull TextView textView6,
-      @NonNull TextView textView62, @NonNull TextView textView6225, @NonNull TextView textView62266,
-      @NonNull TextView textView8, @NonNull TextView textView83) {
+      @NonNull TextView textView4, @NonNull TextView textView6, @NonNull TextView textView62,
+      @NonNull TextView textView6225, @NonNull TextView textView62266, @NonNull TextView textView8,
+      @NonNull TextView textView83, @NonNull TextView tvNextDate, @NonNull TextView tvPreviousDate,
+      @NonNull TextView tvSelectedDate, @NonNull TextView tvWeekBalance) {
     this.rootView = rootView;
     this.TextView100 = TextView100;
     this.btnMainNahrunghinzu = btnMainNahrunghinzu;
     this.btnVerbrKcalHinzu = btnVerbrKcalHinzu;
-    this.btnZuSchrittzHler = btnZuSchrittzHler;
-    this.circleProgressBarDailyKcalMain = circleProgressBarDailyKcalMain;
-    this.circleProgressBarDailyStepsMain = circleProgressBarDailyStepsMain;
-    this.constraintLayoutCircleBarKcal = constraintLayoutCircleBarKcal;
-    this.constraintLayoutCircleBarSteps = constraintLayoutCircleBarSteps;
     this.imageView100 = imageView100;
-    this.imgVFertig = imgVFertig;
     this.imgVKcalRechner = imgVKcalRechner;
     this.imgVZiel = imgVZiel;
     this.layoutEmptyDataMain = layoutEmptyDataMain;
     this.linearLayout = linearLayout;
-    this.linearLayout11 = linearLayout11;
     this.rVMain = rVMain;
     this.rVTaetigkeitenMain = rVTaetigkeitenMain;
     this.scrollviewMain = scrollviewMain;
-    this.tVDailyKcalMain = tVDailyKcalMain;
-    this.tVDailyStepsMain = tVDailyStepsMain;
-    this.tVDailyStepsMain2 = tVDailyStepsMain2;
     this.tVKcalUebrig = tVKcalUebrig;
     this.tVNahrungsmittelTopic = tVNahrungsmittelTopic;
     this.tVTrainingTopic = tVTrainingTopic;
-    this.tVVortagDiff = tVVortagDiff;
-    this.tVVortagKonsumKcal = tVVortagKonsumKcal;
-    this.tVVortagSteps = tVVortagSteps;
-    this.tVVortagVerbrKcal = tVVortagVerbrKcal;
     this.tVZiel = tVZiel;
     this.tVmainCarbs = tVmainCarbs;
     this.tVmainDifferenz = tVmainDifferenz;
@@ -226,10 +160,6 @@ public final class ActivityMainBinding implements ViewBinding {
     this.tVmainKcalGes = tVmainKcalGes;
     this.tVmainKcalverbrauch = tVmainKcalverbrauch;
     this.textView2 = textView2;
-    this.textView22 = textView22;
-    this.textView222 = textView222;
-    this.textView2222 = textView2222;
-    this.textView22222 = textView22222;
     this.textView4 = textView4;
     this.textView6 = textView6;
     this.textView62 = textView62;
@@ -237,6 +167,10 @@ public final class ActivityMainBinding implements ViewBinding {
     this.textView62266 = textView62266;
     this.textView8 = textView8;
     this.textView83 = textView83;
+    this.tvNextDate = tvNextDate;
+    this.tvPreviousDate = tvPreviousDate;
+    this.tvSelectedDate = tvSelectedDate;
+    this.tvWeekBalance = tvWeekBalance;
   }
 
   @Override
@@ -284,45 +218,9 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.btn_zuSchrittzähler;
-      Button btnZuSchrittzHler = ViewBindings.findChildViewById(rootView, id);
-      if (btnZuSchrittzHler == null) {
-        break missingId;
-      }
-
-      id = R.id.circleProgressBar_dailyKcalMain;
-      ProgressBar circleProgressBarDailyKcalMain = ViewBindings.findChildViewById(rootView, id);
-      if (circleProgressBarDailyKcalMain == null) {
-        break missingId;
-      }
-
-      id = R.id.circleProgressBar_dailyStepsMain;
-      ProgressBar circleProgressBarDailyStepsMain = ViewBindings.findChildViewById(rootView, id);
-      if (circleProgressBarDailyStepsMain == null) {
-        break missingId;
-      }
-
-      id = R.id.constraintLayout_circleBarKcal;
-      ConstraintLayout constraintLayoutCircleBarKcal = ViewBindings.findChildViewById(rootView, id);
-      if (constraintLayoutCircleBarKcal == null) {
-        break missingId;
-      }
-
-      id = R.id.constraintLayout_circleBarSteps;
-      ConstraintLayout constraintLayoutCircleBarSteps = ViewBindings.findChildViewById(rootView, id);
-      if (constraintLayoutCircleBarSteps == null) {
-        break missingId;
-      }
-
       id = R.id.imageView100;
       ImageView imageView100 = ViewBindings.findChildViewById(rootView, id);
       if (imageView100 == null) {
-        break missingId;
-      }
-
-      id = R.id.imgV_fertig;
-      ImageView imgVFertig = ViewBindings.findChildViewById(rootView, id);
-      if (imgVFertig == null) {
         break missingId;
       }
 
@@ -350,12 +248,6 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.linearLayout11;
-      LinearLayout linearLayout11 = ViewBindings.findChildViewById(rootView, id);
-      if (linearLayout11 == null) {
-        break missingId;
-      }
-
       id = R.id.rV_main;
       RecyclerView rVMain = ViewBindings.findChildViewById(rootView, id);
       if (rVMain == null) {
@@ -369,24 +261,6 @@ public final class ActivityMainBinding implements ViewBinding {
       }
 
       ScrollView scrollviewMain = (ScrollView) rootView;
-
-      id = R.id.tV_dailyKcalMain;
-      TextView tVDailyKcalMain = ViewBindings.findChildViewById(rootView, id);
-      if (tVDailyKcalMain == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_dailyStepsMain;
-      TextView tVDailyStepsMain = ViewBindings.findChildViewById(rootView, id);
-      if (tVDailyStepsMain == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_dailyStepsMain2;
-      TextView tVDailyStepsMain2 = ViewBindings.findChildViewById(rootView, id);
-      if (tVDailyStepsMain2 == null) {
-        break missingId;
-      }
 
       id = R.id.tV_kcalUebrig;
       TextView tVKcalUebrig = ViewBindings.findChildViewById(rootView, id);
@@ -403,30 +277,6 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.tV_TrainingTopic;
       TextView tVTrainingTopic = ViewBindings.findChildViewById(rootView, id);
       if (tVTrainingTopic == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_vortagDiff;
-      TextView tVVortagDiff = ViewBindings.findChildViewById(rootView, id);
-      if (tVVortagDiff == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_vortagKonsumKcal;
-      TextView tVVortagKonsumKcal = ViewBindings.findChildViewById(rootView, id);
-      if (tVVortagKonsumKcal == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_vortagSteps;
-      TextView tVVortagSteps = ViewBindings.findChildViewById(rootView, id);
-      if (tVVortagSteps == null) {
-        break missingId;
-      }
-
-      id = R.id.tV_vortagVerbrKcal;
-      TextView tVVortagVerbrKcal = ViewBindings.findChildViewById(rootView, id);
-      if (tVVortagVerbrKcal == null) {
         break missingId;
       }
 
@@ -478,30 +328,6 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.textView22;
-      TextView textView22 = ViewBindings.findChildViewById(rootView, id);
-      if (textView22 == null) {
-        break missingId;
-      }
-
-      id = R.id.textView222;
-      TextView textView222 = ViewBindings.findChildViewById(rootView, id);
-      if (textView222 == null) {
-        break missingId;
-      }
-
-      id = R.id.textView2222;
-      TextView textView2222 = ViewBindings.findChildViewById(rootView, id);
-      if (textView2222 == null) {
-        break missingId;
-      }
-
-      id = R.id.textView22222;
-      TextView textView22222 = ViewBindings.findChildViewById(rootView, id);
-      if (textView22222 == null) {
-        break missingId;
-      }
-
       id = R.id.textView4;
       TextView textView4 = ViewBindings.findChildViewById(rootView, id);
       if (textView4 == null) {
@@ -544,17 +370,37 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_nextDate;
+      TextView tvNextDate = ViewBindings.findChildViewById(rootView, id);
+      if (tvNextDate == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_previousDate;
+      TextView tvPreviousDate = ViewBindings.findChildViewById(rootView, id);
+      if (tvPreviousDate == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_selectedDate;
+      TextView tvSelectedDate = ViewBindings.findChildViewById(rootView, id);
+      if (tvSelectedDate == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_weekBalance;
+      TextView tvWeekBalance = ViewBindings.findChildViewById(rootView, id);
+      if (tvWeekBalance == null) {
+        break missingId;
+      }
+
       return new ActivityMainBinding((ScrollView) rootView, TextView100, btnMainNahrunghinzu,
-          btnVerbrKcalHinzu, btnZuSchrittzHler, circleProgressBarDailyKcalMain,
-          circleProgressBarDailyStepsMain, constraintLayoutCircleBarKcal,
-          constraintLayoutCircleBarSteps, imageView100, imgVFertig, imgVKcalRechner, imgVZiel,
-          layoutEmptyDataMain, linearLayout, linearLayout11, rVMain, rVTaetigkeitenMain,
-          scrollviewMain, tVDailyKcalMain, tVDailyStepsMain, tVDailyStepsMain2, tVKcalUebrig,
-          tVNahrungsmittelTopic, tVTrainingTopic, tVVortagDiff, tVVortagKonsumKcal, tVVortagSteps,
-          tVVortagVerbrKcal, tVZiel, tVmainCarbs, tVmainDifferenz, tVmainEiweiss, tVmainFette,
-          tVmainKcalGes, tVmainKcalverbrauch, textView2, textView22, textView222, textView2222,
-          textView22222, textView4, textView6, textView62, textView6225, textView62266, textView8,
-          textView83);
+          btnVerbrKcalHinzu, imageView100, imgVKcalRechner, imgVZiel, layoutEmptyDataMain,
+          linearLayout, rVMain, rVTaetigkeitenMain, scrollviewMain, tVKcalUebrig,
+          tVNahrungsmittelTopic, tVTrainingTopic, tVZiel, tVmainCarbs, tVmainDifferenz,
+          tVmainEiweiss, tVmainFette, tVmainKcalGes, tVmainKcalverbrauch, textView2, textView4,
+          textView6, textView62, textView6225, textView62266, textView8, textView83, tvNextDate,
+          tvPreviousDate, tvSelectedDate, tvWeekBalance);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

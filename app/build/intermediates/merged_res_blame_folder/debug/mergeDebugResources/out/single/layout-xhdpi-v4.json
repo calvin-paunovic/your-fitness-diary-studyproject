@@ -1,74 +1,70 @@
 [
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_google_schrittzaehler.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_google_schrittzaehler.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\main_kcalrechner_popup.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\main_kcalrechner_popup.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/recyclerview_nahrungsliste.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/recyclerview_nahrungsliste.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_main_bearbeiten_off.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_main_bearbeiten_off.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_offbearbeiten.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_offbearbeiten.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_main_bearbeiten.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_main_bearbeiten.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_main_bearbeiten.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_main_bearbeiten.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_verbr_kcal_hinzu_popup.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_verbr_kcal_hinzu_popup.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_bearbeiten.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_bearbeiten.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_offbearbeiten.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_offbearbeiten.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_nahrungsliste.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_nahrungsliste.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\recyclerview_taet_main.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\recyclerview_taet_main.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/recyclerview_taet_main.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/recyclerview_taet_main.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_nahrung_erstellen.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_nahrung_erstellen.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_nahrung_erstellen.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_nahrung_erstellen.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\recyclerview_main.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\recyclerview_main.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_main_bearbeiten_off.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_main_bearbeiten_off.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\scanner_overlay.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\scanner_overlay.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/recyclerview_main.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/recyclerview_main.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_nahrungsliste.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_nahrungsliste.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_open_food_facts.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_open_food_facts.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_main_abschliessen_popup.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_main_abschliessen_popup.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/scanner_overlay.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/scanner_overlay.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_main.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_main.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_ungueltiger_strichcode_pop_up.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_ungueltiger_strichcode_pop_up.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_open_food_facts.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_open_food_facts.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/main_kcalrechner_popup.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/main_kcalrechner_popup.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\recyclerview_nahrungsliste.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\recyclerview_nahrungsliste.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_verbr_kcal_hinzu_popup.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_verbr_kcal_hinzu_popup.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_ungueltiger_strichcode_pop_up.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_ungueltiger_strichcode_pop_up.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_main_abschliessen_popup.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_main_abschliessen_popup.xml"
+        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:/layout-xhdpi-v4/activity_main.xml",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-47:/layout-xhdpi/activity_main.xml"
     },
     {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_main.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_main.xml"
-    },
-    {
-        "merged": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-47:/layout-xhdpi-v4/activity_google_schrittz_login_screen.xml",
-        "source": "com.studienarbeit.YourFitnessDiary.app-main-50:/layout-xhdpi/activity_google_schrittz_login_screen.xml"
+        "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-44:\\layout-xhdpi-v4\\activity_bearbeiten.xml",
+        "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\8.9\\com.studienarbeit.YourFitnessDiary.app-main-47:\\layout-xhdpi\\activity_bearbeiten.xml"
     }
 ]

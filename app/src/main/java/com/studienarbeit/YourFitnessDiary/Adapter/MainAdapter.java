@@ -24,11 +24,14 @@ public class MainAdapter extends RecyclerView.Adapter<MainAdapter.MyViewHolder> 
     private ArrayList<GetterSetterNahrungsmittel> nahrungList = new ArrayList<>();
     private Context context;
     private Activity activity;
+    private String selectedDate;
 
-    public MainAdapter(Activity activity, Context context, ArrayList<GetterSetterNahrungsmittel> nahrungList) {
+    public MainAdapter(Activity activity, Context context, ArrayList<GetterSetterNahrungsmittel> nahrungList,
+                       String selectedDate) {
         this.activity = activity;
         this.context = context;
         this.nahrungList = nahrungList;
+        this.selectedDate = selectedDate;
     }
 
     @NonNull
@@ -82,6 +85,7 @@ public class MainAdapter extends RecyclerView.Adapter<MainAdapter.MyViewHolder> 
                     intent.putExtra("fette100g", String.valueOf(nList.getFette100g()));
                     intent.putExtra("eiweiss100g", String.valueOf(nList.getEiweiss100g()));
                     intent.putExtra("ausgewSize", String.valueOf(nList.getAusgewSize()));
+                    intent.putExtra("selectedDate", selectedDate);
                 } else {
                     // Kein Barcode-Artikel
                     Log.i("creation", "Main KEIN Barcode-Artikel");
@@ -102,6 +106,7 @@ public class MainAdapter extends RecyclerView.Adapter<MainAdapter.MyViewHolder> 
                     intent.putExtra("newFette", String.valueOf(nList.getNewFette()));
                     intent.putExtra("newCarbs", String.valueOf(nList.getNewCarbs()));
                     intent.putExtra("newEiweiss", String.valueOf(nList.getNewEiweiss()));
+                    intent.putExtra("selectedDate", selectedDate);
                 }
                 activity.startActivityForResult(intent, 1);
             }
@@ -116,6 +121,10 @@ public class MainAdapter extends RecyclerView.Adapter<MainAdapter.MyViewHolder> 
     public void removeItem(int position) {
         nahrungList.remove(position);
         notifyItemRemoved(position);
+    }
+
+    public void setSelectedDate(String selectedDate) {
+        this.selectedDate = selectedDate;
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {

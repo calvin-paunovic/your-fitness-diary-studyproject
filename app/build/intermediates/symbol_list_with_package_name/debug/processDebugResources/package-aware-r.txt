@@ -241,7 +241,6 @@ attr buttonIconDimen
 attr buttonIconTint
 attr buttonIconTintMode
 attr buttonPanelSideLayout
-attr buttonSize
 attr buttonStyle
 attr buttonStyleSmall
 attr buttonTint
@@ -302,7 +301,6 @@ attr chipStrokeColor
 attr chipStrokeWidth
 attr chipStyle
 attr chipSurfaceColor
-attr circleCrop
 attr circleRadius
 attr circularProgressIndicatorStyle
 attr circularflow_angles
@@ -377,7 +375,6 @@ attr colorPrimaryFixedDim
 attr colorPrimaryInverse
 attr colorPrimarySurface
 attr colorPrimaryVariant
-attr colorScheme
 attr colorSecondary
 attr colorSecondaryContainer
 attr colorSecondaryFixed
@@ -664,8 +661,6 @@ attr iconTintMode
 attr iconifiedByDefault
 attr ifTagNotSet
 attr ifTagSet
-attr imageAspectRatio
-attr imageAspectRatioAdjust
 attr imageButtonStyle
 attr imagePanX
 attr imagePanY
@@ -1050,7 +1045,6 @@ attr roundPercent
 attr route
 attr saturation
 attr scaleFromTextSize
-attr scopeUris
 attr scrimAnimationDuration
 attr scrimBackground
 attr scrimVisibleHeightTrigger
@@ -1433,17 +1427,6 @@ color cardview_dark_background
 color cardview_light_background
 color cardview_shadow_end_color
 color cardview_shadow_start_color
-color common_google_signin_btn_text_dark
-color common_google_signin_btn_text_dark_default
-color common_google_signin_btn_text_dark_disabled
-color common_google_signin_btn_text_dark_focused
-color common_google_signin_btn_text_dark_pressed
-color common_google_signin_btn_text_light
-color common_google_signin_btn_text_light_default
-color common_google_signin_btn_text_light_disabled
-color common_google_signin_btn_text_light_focused
-color common_google_signin_btn_text_light_pressed
-color common_google_signin_btn_tint
 color dark_theme
 color design_bottom_navigation_shadow_color
 color design_box_stroke_color
@@ -3099,25 +3082,6 @@ drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
 drawable circle_progress_bar
 drawable circle_shape
-drawable common_full_open_on_phone
-drawable common_google_signin_btn_icon_dark
-drawable common_google_signin_btn_icon_dark_focused
-drawable common_google_signin_btn_icon_dark_normal
-drawable common_google_signin_btn_icon_dark_normal_background
-drawable common_google_signin_btn_icon_disabled
-drawable common_google_signin_btn_icon_light
-drawable common_google_signin_btn_icon_light_focused
-drawable common_google_signin_btn_icon_light_normal
-drawable common_google_signin_btn_icon_light_normal_background
-drawable common_google_signin_btn_text_dark
-drawable common_google_signin_btn_text_dark_focused
-drawable common_google_signin_btn_text_dark_normal
-drawable common_google_signin_btn_text_dark_normal_background
-drawable common_google_signin_btn_text_disabled
-drawable common_google_signin_btn_text_light
-drawable common_google_signin_btn_text_light_focused
-drawable common_google_signin_btn_text_light_normal
-drawable common_google_signin_btn_text_light_normal_background
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
@@ -3125,8 +3089,6 @@ drawable design_password_eye
 drawable design_snackbar_background
 drawable google
 drawable google__1_
-drawable googleg_disabled_color_18
-drawable googleg_standard_color_18
 drawable ic_arrow_back_black_24
 drawable ic_baseline_add_task_24
 drawable ic_baseline_adjust_24
@@ -3316,8 +3278,6 @@ id action_text
 id actions
 id activity_chooser_view_content
 id add
-id adjust_height
-id adjust_width
 id alertTitle
 id aligned
 id all
@@ -3360,7 +3320,6 @@ id btn_eigenTaetHinzu
 id btn_eigeneNahrunghinzu
 id btn_flash_off
 id btn_flash_on
-id btn_googleSchrittzLogout
 id btn_internetFailClose
 id btn_mainPopupClose
 id btn_mainPopupSpeichern
@@ -3374,7 +3333,6 @@ id btn_verbrKcalClose
 id btn_verbrKcalHinzu
 id btn_zielClose
 id btn_zielSpeichern
-id btn_zuSchrittzähler
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3391,10 +3349,6 @@ id chains
 id checkbox
 id checked
 id chronometer
-id circleProgressBar_dailyKcalMain
-id circleProgressBar_dailyStepsMain
-id circleProgressBar_gSchrittzDailyKcal
-id circleProgressBar_gSchrittzDailySteps
 id circle_center
 id clear_text
 id clip_horizontal
@@ -3406,13 +3360,7 @@ id compress
 id confirm_button
 id constraint
 id constraintLayout
-id constraintLayout_Steps
-id constraintLayout_circleBarKcal
-id constraintLayout_circleBarSteps
-id constraintLayout_gSchrittzCircleBarKcal
-id constraintLayout_gSchrittzCircleBarSteps
 id container
-id container_steps
 id content
 id contentPanel
 id contiguous
@@ -3425,7 +3373,6 @@ id currentState
 id custom
 id customPanel
 id cut
-id dark
 id date_picker_actions
 id dd_Einheiten
 id dd_EinheitenBrb
@@ -3520,7 +3467,6 @@ id honorRequest
 id horizontal_only
 id icon
 id icon_group
-id icon_only
 id ifRoom
 id ignore
 id ignoreRequest
@@ -3528,8 +3474,6 @@ id image
 id imageView100
 id imgV_add
 id imgV_emptyData
-id imgV_fertig
-id imgV_googleLogin
 id imgV_kcalRechner
 id imgV_ziel
 id immediateStop
@@ -3553,18 +3497,14 @@ id layout_off
 id left
 id leftToRight
 id legacy
-id light
 id line1
 id line3
 id linear
 id linearLayout
 id linearLayout10
-id linearLayout11
-id linearLayout2
 id linearLayout3
 id linearLayout4
 id linearLayout6
-id linearLayout7
 id linearLayout9
 id listMode
 id list_item
@@ -3763,8 +3703,6 @@ id save_non_transition_alpha
 id save_overlay_view
 id sawtooth
 id scale
-id schritteEt
-id schritteTv
 id screen
 id scroll
 id scrollIndicatorDown
@@ -3859,30 +3797,17 @@ id tV_TaetErstellen
 id tV_TrainingTopic
 id tV_VerbrKcal
 id tV_carbs
-id tV_dailyKcalMain
-id tV_dailyStepsMain
-id tV_dailyStepsMain2
 id tV_differenzZiel
 id tV_differenzZiel2
 id tV_differenzZiel3
 id tV_differenzZiel32
 id tV_eiweiss
 id tV_fette
-id tV_gSchrittzDailyKcal
-id tV_gSchrittzSteps
-id tV_gSchrittzYesterdaySteps
-id tV_googleFitEinleitung
-id tV_googleSchrittzEmail
-id tV_googleSchrittzName
 id tV_heutigeDiff
 id tV_kcalUebrig
 id tV_offTopic
 id tV_offTopicBrb
 id tV_offTopicBrbMain
-id tV_vortagDiff
-id tV_vortagKonsumKcal
-id tV_vortagSteps
-id tV_vortagVerbrKcal
 id tV_ziel
 id tVbrb_EintragBearbeiten
 id tVmain_KcalGes
@@ -3918,28 +3843,19 @@ id textView10
 id textView11
 id textView12
 id textView126
-id textView13
 id textView14
 id textView142
 id textView1422
-id textView15
 id textView16
 id textView17
 id textView172
-id textView18
 id textView19
 id textView2
-id textView20
-id textView22
-id textView222
-id textView2222
-id textView22222
 id textView23
 id textView233
 id textView2331
 id textView23311
 id textView23312
-id textView2335
 id textView234
 id textView4
 id textView5
@@ -3978,6 +3894,10 @@ id transition_position
 id transition_scene_layoutid_cache
 id transition_transform
 id triangle
+id tv_nextDate
+id tv_previousDate
+id tv_selectedDate
+id tv_weekBalance
 id unchecked
 id uniform
 id unlabeled
@@ -3993,7 +3913,6 @@ id view_tree_view_model_store_owner
 id visible
 id visible_removing_fragment_view_tag
 id west
-id wide
 id withText
 id with_icon
 id withinBounds
@@ -4025,7 +3944,6 @@ integer config_navAnimTime
 integer config_tooltipAnimTime
 integer design_snackbar_text_max_lines
 integer design_tab_indicator_anim_duration_ms
-integer google_play_services_version
 integer hide_password_duration
 integer m3_badge_max_number
 integer m3_btn_anim_delay_ms
@@ -4133,8 +4051,6 @@ layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_bearbeiten
-layout activity_google_schrittz_login_screen
-layout activity_google_schrittzaehler
 layout activity_internet_fail_popup
 layout activity_main
 layout activity_main_abschliessen_popup
@@ -4240,8 +4156,6 @@ mipmap ic_launcher_round
 navigation mobile_navigation
 plurals mtrl_badge_content_description
 raw zxing_beep
-string Google_API_KEY
-string Google_API_KEY_SignIn
 string YourFitnessDiary
 string abc_action_bar_home_description
 string abc_action_bar_up_description
@@ -4283,25 +4197,6 @@ string character_counter_content_description
 string character_counter_overflowed_content_description
 string character_counter_pattern
 string clear_text_end_icon_content_description
-string common_google_play_services_enable_button
-string common_google_play_services_enable_text
-string common_google_play_services_enable_title
-string common_google_play_services_install_button
-string common_google_play_services_install_text
-string common_google_play_services_install_title
-string common_google_play_services_notification_channel_name
-string common_google_play_services_notification_ticker
-string common_google_play_services_unknown_issue
-string common_google_play_services_unsupported_text
-string common_google_play_services_update_button
-string common_google_play_services_update_text
-string common_google_play_services_update_title
-string common_google_play_services_updating_text
-string common_google_play_services_wear_update_text
-string common_open_on_phone
-string common_signin_button_text
-string common_signin_button_text_long
-string default_web_client_id
 string define_zxingandroidembedded
 string dest_title
 string error_a11y_label
@@ -4435,7 +4330,6 @@ string searchview_navigation_content_description
 string side_sheet_accessibility_pane_title
 string side_sheet_behavior
 string status_bar_notification_info_overflow
-string title_activity_google_userdata_popup
 string title_dashboard
 string title_home
 string title_notifications
@@ -5642,7 +5536,6 @@ styleable LinearLayoutCompat android_gravity android_orientation android_baselin
 styleable LinearLayoutCompat_Layout android_layout_gravity android_layout_width android_layout_height android_layout_weight
 styleable LinearProgressIndicator indeterminateAnimationType indicatorDirectionLinear
 styleable ListPopupWindow android_dropDownHorizontalOffset android_dropDownVerticalOffset
-styleable LoadingImageView circleCrop imageAspectRatio imageAspectRatioAdjust
 styleable MaterialAlertDialog backgroundInsetBottom backgroundInsetEnd backgroundInsetStart backgroundInsetTop backgroundTint
 styleable MaterialAlertDialogTheme materialAlertDialogBodyTextStyle materialAlertDialogButtonSpacerVisibility materialAlertDialogTheme materialAlertDialogTitleIconStyle materialAlertDialogTitlePanelStyle materialAlertDialogTitleTextStyle
 styleable MaterialAutoCompleteTextView android_inputType android_popupElevation dropDownBackgroundTint simpleItemLayout simpleItemSelectedColor simpleItemSelectedRippleColor simpleItems
@@ -5700,7 +5593,6 @@ styleable SearchView android_textAppearance android_focusable android_maxWidth a
 styleable ShapeAppearance cornerFamily cornerFamilyBottomLeft cornerFamilyBottomRight cornerFamilyTopLeft cornerFamilyTopRight cornerSize cornerSizeBottomLeft cornerSizeBottomRight cornerSizeTopLeft cornerSizeTopRight
 styleable ShapeableImageView contentPadding contentPaddingBottom contentPaddingEnd contentPaddingLeft contentPaddingRight contentPaddingStart contentPaddingTop shapeAppearance shapeAppearanceOverlay strokeColor strokeWidth
 styleable SideSheetBehavior_Layout android_maxWidth android_maxHeight android_elevation backgroundTint behavior_draggable coplanarSiblingViewId shapeAppearance shapeAppearanceOverlay
-styleable SignInButton buttonSize colorScheme scopeUris
 styleable Slider android_enabled android_value android_stepSize android_valueFrom android_valueTo haloColor haloRadius labelBehavior labelStyle minTouchTargetSize thumbColor thumbElevation thumbRadius thumbStrokeColor thumbStrokeWidth tickColor tickColorActive tickColorInactive tickRadiusActive tickRadiusInactive tickVisible trackColor trackColorActive trackColorInactive trackHeight
 styleable Snackbar snackbarButtonStyle snackbarStyle snackbarTextViewStyle
 styleable SnackbarLayout android_maxWidth actionTextColorAlpha animationMode backgroundOverlayColorAlpha backgroundTint backgroundTintMode elevation maxActionInlineWidth shapeAppearance shapeAppearanceOverlay

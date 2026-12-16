@@ -235,6 +235,7 @@ public class NahrungsmittelBearbeitenOFFActivity extends AppCompatActivity imple
                         portionsgroesseLetters, portionsmenge, dd_EinheitenBrb.getText().toString());
 
                 Intent intent = new Intent(this, NahrungslisteActivity.class);
+                intent.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
                 startActivity(intent);
                 this.finish();
             } else {
@@ -248,6 +249,7 @@ public class NahrungsmittelBearbeitenOFFActivity extends AppCompatActivity imple
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, NahrungslisteActivity.class);
+        intent.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));
         startActivity(intent);
         finish();
     }

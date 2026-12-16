@@ -13,9 +13,11 @@ import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.R;
 
 public class InternetFailPopup extends Dialog implements View.OnClickListener {
+    private final String selectedDate;
 
-    public InternetFailPopup(@NonNull Context context) {
+    public InternetFailPopup(@NonNull Context context, String selectedDate) {
         super(context);
+        this.selectedDate = selectedDate;
     }
 
     @Override
@@ -32,6 +34,7 @@ public class InternetFailPopup extends Dialog implements View.OnClickListener {
     public void onClick(View v) {
         if (v.getId() == R.id.btn_internetFailClose) {
             Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
+            intent.putExtra("selectedDate", selectedDate);
             getContext().startActivity(intent);
         }
     }
@@ -39,8 +42,8 @@ public class InternetFailPopup extends Dialog implements View.OnClickListener {
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
+        intent.putExtra("selectedDate", selectedDate);
         getContext().startActivity(intent);
     }
 
 }
-

@@ -62,12 +62,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
   public final TextView kalorienzufuhrTv;
 
   @NonNull
-  public final TextView schritteEt;
-
-  @NonNull
-  public final TextView schritteTv;
-
-  @NonNull
   public final TextView sportEt;
 
   @NonNull
@@ -95,9 +89,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
   public final TextView textView23312;
 
   @NonNull
-  public final TextView textView2335;
-
-  @NonNull
   public final TextView textView234;
 
   @NonNull
@@ -109,11 +100,10 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
       @NonNull TextView ergebnisTv, @NonNull TextView geschlechtTv, @NonNull EditText gewichtEt,
       @NonNull TextView gewichtTv, @NonNull EditText groesseEt, @NonNull TextView groesseTv,
       @NonNull TextView kalorienzufuhrEt, @NonNull TextView kalorienzufuhrTv,
-      @NonNull TextView schritteEt, @NonNull TextView schritteTv, @NonNull TextView sportEt,
-      @NonNull TextView sportTv, @NonNull TextView textView0001, @NonNull TextView textView10,
-      @NonNull TextView textView23, @NonNull TextView textView233, @NonNull TextView textView2331,
-      @NonNull TextView textView23311, @NonNull TextView textView23312,
-      @NonNull TextView textView2335, @NonNull TextView textView234, @NonNull TextView textView9) {
+      @NonNull TextView sportEt, @NonNull TextView sportTv, @NonNull TextView textView0001,
+      @NonNull TextView textView10, @NonNull TextView textView23, @NonNull TextView textView233,
+      @NonNull TextView textView2331, @NonNull TextView textView23311,
+      @NonNull TextView textView23312, @NonNull TextView textView234, @NonNull TextView textView9) {
     this.rootView = rootView;
     this.alterEt = alterEt;
     this.alterTv = alterTv;
@@ -128,8 +118,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
     this.groesseTv = groesseTv;
     this.kalorienzufuhrEt = kalorienzufuhrEt;
     this.kalorienzufuhrTv = kalorienzufuhrTv;
-    this.schritteEt = schritteEt;
-    this.schritteTv = schritteTv;
     this.sportEt = sportEt;
     this.sportTv = sportTv;
     this.textView0001 = textView0001;
@@ -139,7 +127,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
     this.textView2331 = textView2331;
     this.textView23311 = textView23311;
     this.textView23312 = textView23312;
-    this.textView2335 = textView2335;
     this.textView234 = textView234;
     this.textView9 = textView9;
   }
@@ -249,18 +236,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.schritteEt;
-      TextView schritteEt = ViewBindings.findChildViewById(rootView, id);
-      if (schritteEt == null) {
-        break missingId;
-      }
-
-      id = R.id.schritteTv;
-      TextView schritteTv = ViewBindings.findChildViewById(rootView, id);
-      if (schritteTv == null) {
-        break missingId;
-      }
-
       id = R.id.sportEt;
       TextView sportEt = ViewBindings.findChildViewById(rootView, id);
       if (sportEt == null) {
@@ -315,12 +290,6 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.textView2335;
-      TextView textView2335 = ViewBindings.findChildViewById(rootView, id);
-      if (textView2335 == null) {
-        break missingId;
-      }
-
       id = R.id.textView234;
       TextView textView234 = ViewBindings.findChildViewById(rootView, id);
       if (textView234 == null) {
@@ -335,10 +304,9 @@ public final class MainKcalrechnerPopupBinding implements ViewBinding {
 
       return new MainKcalrechnerPopupBinding((ScrollView) rootView, alterEt, alterTv,
           btnMainPopupClose, btnMainPopupSpeichern, ddGeschlecht, ergebnisTv, geschlechtTv,
-          gewichtEt, gewichtTv, groesseEt, groesseTv, kalorienzufuhrEt, kalorienzufuhrTv,
-          schritteEt, schritteTv, sportEt, sportTv, textView0001, textView10, textView23,
-          textView233, textView2331, textView23311, textView23312, textView2335, textView234,
-          textView9);
+          gewichtEt, gewichtTv, groesseEt, groesseTv, kalorienzufuhrEt, kalorienzufuhrTv, sportEt,
+          sportTv, textView0001, textView10, textView23, textView233, textView2331, textView23311,
+          textView23312, textView234, textView9);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

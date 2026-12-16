@@ -14,6 +14,7 @@ import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.R;
 
 public class ScannerActivity extends CaptureActivity implements View.OnClickListener {
+    private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +57,7 @@ public class ScannerActivity extends CaptureActivity implements View.OnClickList
                 Log.w("creation", barcode + " ScannerActivity Intent");
                 Intent intent = new Intent(ScannerActivity.this, OpenFoodFactsActivity.class);
                 intent.putExtra("barcode", barcode);
+                intent.putExtra(EXTRA_SELECTED_DATE, getIntent().getStringExtra(EXTRA_SELECTED_DATE));
                 startActivity(intent);
                 this.finish();
             } else {
@@ -68,11 +70,11 @@ public class ScannerActivity extends CaptureActivity implements View.OnClickList
     @Override
     public void onBackPressed() {
         Intent intent = new Intent(this, NahrungslisteActivity.class);
+        intent.putExtra(EXTRA_SELECTED_DATE, getIntent().getStringExtra(EXTRA_SELECTED_DATE));
         startActivity(intent);
         finish();
     }
 }
-
 
 
 
