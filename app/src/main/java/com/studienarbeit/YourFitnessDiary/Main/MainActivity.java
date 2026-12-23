@@ -395,35 +395,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 dbHelper.deleteOneRow_main(selectedDate, newID);
                 mainAdapter.removeItem(viewHolder.getBindingAdapterPosition());  // Methode in MainAdapter
 
-                try (Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate)) {
-                    kalorienArray = new double[cursor.getCount()];
-                    carbsArray = new double[cursor.getCount()];
-                    fetteArray = new double[cursor.getCount()];
-                    eiweissArray = new double[cursor.getCount()];
-                    portionenArray = new double[cursor.getCount()];
-                    int i = 0;
-                    if (cursor.moveToFirst()) {
-                        do {
-                            // new*-Werte sind bereits auf die gewählte Portionsmenge skaliert.
-                            kalorienArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(0), 0);
-                            carbsArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(1), 0);
-                            fetteArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(2), 0);
-                            eiweissArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(3), 0);
-                            portionenArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(4), 0);
-                            i++;
-                        } while (cursor.moveToNext());
-                    }
-                }
-
-                kcalKonsum = sumAndFormat(kalorienArray);
-                carbs = sumAndFormat(carbsArray);
-                fette = sumAndFormat(fetteArray);
-                eiweiss = sumAndFormat(eiweissArray);
-
-                tVmain_KcalGes.setText(kcalKonsum);
-                tVmain_carbs.setText(carbs);
-                tVmain_fette.setText(fette);
-                tVmain_eiweiss.setText(eiweiss);
+                readNaehrwerteAndSet();
 
                 kalorienverbrauchsrechner();
                 kaloriendifferenzenrechner();

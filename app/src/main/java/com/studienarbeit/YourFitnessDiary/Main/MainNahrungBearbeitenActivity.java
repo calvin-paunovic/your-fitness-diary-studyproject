@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.OnBackPressedCallback;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
@@ -35,6 +36,15 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_bearbeiten);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(MainNahrungBearbeitenActivity.this, MainActivity.class);
+                intent.putExtra("selectedDate", selectedDate);
+                startActivity(intent);
+                finish();
+            }
+        });
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.hide();
@@ -171,11 +181,4 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
 
 
 
-    @Override
-    public void onBackPressed() {
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.putExtra("selectedDate", selectedDate);
-        startActivity(intent);
-        finish();
-    }
 }

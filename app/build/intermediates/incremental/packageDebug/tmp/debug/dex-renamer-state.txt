@@ -1,6 +1,7 @@
-#Wed Dec 23 17:34:34 CET 2026
+#Wed Dec 23 18:08:35 CET 2026
 base.0=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.10=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
 base.2=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
 base.3=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\13\\classes.dex
 base.4=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
@@ -8,9 +9,10 @@ base.5=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyprojec
 base.6=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\3\\classes.dex
 base.7=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
 base.8=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\6\\classes.dex
-base.9=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+base.9=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
 path.0=classes.dex
 path.1=0/classes.dex
+path.10=classes2.dex
 path.2=10/classes.dex
 path.3=13/classes.dex
 path.4=14/classes.dex
@@ -18,9 +20,10 @@ path.5=2/classes.dex
 path.6=3/classes.dex
 path.7=4/classes.dex
 path.8=6/classes.dex
-path.9=classes2.dex
+path.9=classes.dex
 renamed.0=classes.dex
 renamed.1=classes2.dex
+renamed.10=classes11.dex
 renamed.2=classes3.dex
 renamed.3=classes4.dex
 renamed.4=classes5.dex

@@ -4,7 +4,7 @@
             "outputFile": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-43:/values-en-rAU/values-en-rAU.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\8.9\\transforms\\4de6a13b7311931110e864595ac75290\\transformed\\appcompat-1.6.1\\res\\values-en-rAU\\values-en-rAU.xml",
+                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\9.9.4\\transforms\\733b8b5dd55dbdeba84ad1eda43728a1\\transformed\\appcompat-1.6.1\\res\\values-en-rAU\\values-en-rAU.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\8.9\\transforms\\9c488386aba995660ff9558f47af2e68\\transformed\\navigation-ui-2.7.7\\res\\values-en-rAU\\values-en-rAU.xml",
+                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\9.9.4\\transforms\\0f48bec74f76d2e0db0ee8ede7f3fc5a\\transformed\\navigation-ui-2.7.7\\res\\values-en-rAU\\values-en-rAU.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\8.9\\transforms\\b30d9d7c2325ab749dcf67df9c767a5d\\transformed\\core-1.9.0\\res\\values-en-rAU\\values-en-rAU.xml",
+                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\9.9.4\\transforms\\3bc88c06eb3ee2064faf8f3cb58fd63c\\transformed\\core-1.9.0\\res\\values-en-rAU\\values-en-rAU.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

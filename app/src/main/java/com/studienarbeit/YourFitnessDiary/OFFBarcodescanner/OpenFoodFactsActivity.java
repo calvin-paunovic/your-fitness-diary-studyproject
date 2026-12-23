@@ -17,6 +17,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.OnBackPressedCallback;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -66,6 +67,15 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_open_food_facts);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(OpenFoodFactsActivity.this, NahrungslisteActivity.class);
+                intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
+                startActivity(intent);
+                finish();
+            }
+        });
         selectedDate = getIntent().getStringExtra(EXTRA_SELECTED_DATE);
         if (selectedDate == null || selectedDate.isEmpty()) {
             selectedDate = DBHelper.getTodayDate();
@@ -407,13 +417,5 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
         }
     }
 
-
-    @Override
-    public void onBackPressed() {
-        Intent intent = new Intent(this, NahrungslisteActivity.class);
-        intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
-        startActivity(intent);
-        finish();
-    }
 
 }

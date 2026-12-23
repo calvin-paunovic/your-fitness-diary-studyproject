@@ -14,6 +14,7 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
@@ -61,6 +62,15 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nahrungsliste);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(NahrungslisteActivity.this, MainActivity.class);
+                intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
+                startActivity(intent);
+                finish();
+            }
+        });
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.hide();
@@ -175,7 +185,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
 
     // RecyclerView sortieren
     private void sortList() {
-        nahrungList.sort(new Comparator<GetterSetterNahrungsmittel>() {
+        Collections.sort(nahrungList, new Comparator<GetterSetterNahrungsmittel>() {
             @Override
             public int compare(GetterSetterNahrungsmittel n1, GetterSetterNahrungsmittel n2) {
                 //return n1.getBeschreibung().compareToIgnoreCase(n2.getBeschreibung());
@@ -330,13 +340,5 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
     }
 
 
-
-    @Override
-    public void onBackPressed() {
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
-        startActivity(intent);
-        finish();
-    }
 
 }

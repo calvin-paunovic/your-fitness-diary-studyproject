@@ -4,7 +4,7 @@
             "outputFile": "com.studienarbeit.YourFitnessDiary.app-mergeDebugResources-43:/values-he/values-he.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\8.9\\transforms\\082a49f1d14420083edf49dc9ee25a39\\transformed\\zxing-android-embedded-4.3.0\\res\\values-he\\values-he.xml",
+                    "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\caches\\9.9.4\\transforms\\04a2a13a377fdfd99a1581b7d292b288\\transformed\\zxing-android-embedded-4.3.0\\res\\values-he\\values-he.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",
