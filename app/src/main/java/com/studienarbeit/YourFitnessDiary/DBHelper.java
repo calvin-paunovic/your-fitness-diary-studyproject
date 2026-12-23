@@ -665,6 +665,52 @@ public class DBHelper extends SQLiteOpenHelper {
                 new String[]{startDate, endDate, startDate, endDate, startDate, endDate});
     }
 
+    public Cursor readNahrungslisteByBarcode(String barcode) {
+        String[] columns = {
+                COLUMN_Markenname,
+                COLUMN_Beschreibung,
+                COLUMN_Barcode,
+                COLUMN_ServingSize,
+                COLUMN_QuantitySize,
+                COLUMN_kcal100g,
+                COLUMN_carbs100g,
+                COLUMN_fette100g,
+                COLUMN_eiweiss100g
+        };
+        return getReadableDatabase().query(
+                TABLE_Nahrungsliste,
+                columns,
+                COLUMN_Barcode + " = ?",
+                new String[]{barcode},
+                null,
+                null,
+                COLUMN_ID + " ASC",
+                "1");
+    }
+
+    public Cursor readTageslisteOffByBarcode(String barcode) {
+        String[] columns = {
+                COLUMN_Markenname_main + " AS " + COLUMN_Markenname,
+                COLUMN_Beschreibung_main + " AS " + COLUMN_Beschreibung,
+                COLUMN_Barcode_main + " AS " + COLUMN_Barcode,
+                COLUMN_ServingSize_main + " AS " + COLUMN_ServingSize,
+                COLUMN_QuantitySize_main + " AS " + COLUMN_QuantitySize,
+                COLUMN_kcal100g_main + " AS " + COLUMN_kcal100g,
+                COLUMN_carbs100g_main + " AS " + COLUMN_carbs100g,
+                COLUMN_fette100g_main + " AS " + COLUMN_fette100g,
+                COLUMN_eiweiss100g_main + " AS " + COLUMN_eiweiss100g
+        };
+        return getReadableDatabase().query(
+                TABLE_Tagesliste,
+                columns,
+                COLUMN_Barcode_main + " = ?",
+                new String[]{barcode},
+                null,
+                null,
+                COLUMN_Datum + " DESC, " + COLUMN_newID_main + " DESC",
+                "1");
+    }
+
     // Sucht nach übergebenem Barcode und gibt  1 zurück, wenn dieser existiert. Sonst 0
     public int checkIfBarcodeExists(String barcode) {
         SQLiteDatabase db = this.getReadableDatabase();

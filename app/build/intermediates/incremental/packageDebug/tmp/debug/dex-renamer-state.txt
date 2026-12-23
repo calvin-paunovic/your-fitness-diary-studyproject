@@ -1,4 +1,4 @@
-#Wed Dec 23 18:28:08 CET 2026
+#Wed Dec 23 18:45:19 CET 2026
 base.0=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=C\:\\Users\\cpaun_7ivh6e0\\StudioProjects\\your-fitness-diary-studyproject\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex

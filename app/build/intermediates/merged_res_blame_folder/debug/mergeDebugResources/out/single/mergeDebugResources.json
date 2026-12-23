@@ -268,6 +268,10 @@
         "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\9.9.4\\com.studienarbeit.YourFitnessDiary.app-main-47:\\drawable\\bg_rounded_holo_red_light.xml"
     },
     {
+        "merged": "com.studienarbeit.YourFitnessDiary.app-debug-45:/layout-xhdpi_activity_open_food_facts.xml.flat",
+        "source": "com.studienarbeit.YourFitnessDiary.app-main-47:/layout-xhdpi/activity_open_food_facts.xml"
+    },
+    {
         "merged": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\9.9.4\\com.studienarbeit.YourFitnessDiary.app-debug-45:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\cpaun_7ivh6e0\\.gradle\\daemon\\9.9.4\\com.studienarbeit.YourFitnessDiary.app-main-47:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
     },

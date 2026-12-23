@@ -2,13 +2,13 @@
 
 YourFitnessDiary is an Android fitness and nutrition tracking application developed as part of a university software engineering project (circa 2024–2025).
 
-The app combines three core areas:
+The app combines food and activity tracking with a date-based history and a rolling 7-day balance:
 
 - Food tracking via barcode scanning and manual input  
-- Step tracking via Google Fit  
-- Daily calorie balance and goal management  
+- Activity tracking via manual entries
+- Daily calorie balance, goals, and history
 
-It helps users track what they eat, how active they are, and how their daily calorie balance evolves in a single, offline-capable workflow.
+Food product data can be looked up through Open Food Facts; the app does not integrate Google Fit.
 
 ---
 
@@ -38,6 +38,8 @@ It helps users track what they eat, how active they are, and how their daily cal
 
 ### Daily Tracking
 
+- Browse entries by date in the daily history
+- Review the 7-day calorie balance
 - Track today’s:
   - Consumed calories  
   - Burned calories  
@@ -54,12 +56,10 @@ It helps users track what they eat, how active they are, and how their daily cal
   - Reset all daily entries  
   - Prepare the app for the next day  
 
-### Activity & Steps
+### Activities
 
-- Optional Google login  
-- Automatic step tracking via Google Fit  
-- Display of current step count  
-- Step-based calorie burn estimation  
+- Add activities and their calorie burn manually
+- Review activity entries by date
 
 ### User Experience
 
@@ -78,7 +78,6 @@ It helps users track what they eat, how active they are, and how their daily cal
 - Device with:
   - Camera (for barcode scanning)  
   - Internet access  
-  - Motion sensors (for steps via Google Fit)  
 
 ### Development
 
@@ -109,7 +108,7 @@ It helps users track what they eat, how active they are, and how their daily cal
 
 6) Run on:
    - Physical device (recommended)  
-   - Emulator with Google Play Services  
+   - Emulator
 
 ---
 
@@ -117,16 +116,16 @@ It helps users track what they eat, how active they are, and how their daily cal
 
 1. Launch the app.  
 2. Set your daily calorie goal.  
-3. (Optional) Sign in with Google to enable step tracking.  
-4. Add foods:
+3. Add foods:
    - Scan barcodes  
    - Create custom items  
-5. Add consumed items to the daily list.  
-6. Add activities if needed.  
-7. View:
+4. Add consumed items to the daily list.
+5. Add activities if needed.
+6. View:
    - Calories consumed  
    - Calories burned  
    - Remaining balance  
+7. Browse the date-based history and 7-day balance.
 8. At the end of the day:
    - Use Close Day to reset and archive values.  
 

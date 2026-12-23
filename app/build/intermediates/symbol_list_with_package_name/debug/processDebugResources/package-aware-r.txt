@@ -3754,6 +3754,8 @@ id tV_eiweiss
 id tV_fette
 id tV_heutigeDiff
 id tV_kcalUebrig
+id tV_offDataSource
+id tV_offNeuLaden
 id tV_offTopic
 id tV_offTopicBrb
 id tV_offTopicBrbMain
@@ -4262,6 +4264,9 @@ string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
 string nav_app_bar_navigate_up_description
 string nav_app_bar_open_drawer_description
+string off_data_source
+string off_reload
+string off_source_message
 string password_toggle_content_description
 string path_password_eye
 string path_password_eye_mask_strike_through

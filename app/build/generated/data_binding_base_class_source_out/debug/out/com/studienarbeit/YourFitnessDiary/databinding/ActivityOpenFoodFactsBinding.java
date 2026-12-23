@@ -91,6 +91,12 @@ public final class ActivityOpenFoodFactsBinding implements ViewBinding {
   public final TextView tVMarkenname;
 
   @NonNull
+  public final TextView tVOffDataSource;
+
+  @NonNull
+  public final TextView tVOffNeuLaden;
+
+  @NonNull
   public final TextView tVOffTopic;
 
   @NonNull
@@ -112,7 +118,8 @@ public final class ActivityOpenFoodFactsBinding implements ViewBinding {
       @NonNull TextView pTOffEiweiss, @NonNull TextView pTOffFette, @NonNull TextView pTOffKcal,
       @NonNull TextView pTOffMarke, @NonNull ProgressBar progressBar, @NonNull TextView tVCarbs,
       @NonNull TextView tVEiweissGes, @NonNull TextView tVFette, @NonNull TextView tVKcal,
-      @NonNull TextView tVMarkenname, @NonNull TextView tVOffTopic, @NonNull TextView tVPortionen,
+      @NonNull TextView tVMarkenname, @NonNull TextView tVOffDataSource,
+      @NonNull TextView tVOffNeuLaden, @NonNull TextView tVOffTopic, @NonNull TextView tVPortionen,
       @NonNull TextView tVPortionsgrE, @NonNull TextView textViewKcal) {
     this.rootView = rootView;
     this.Marke = Marke;
@@ -137,6 +144,8 @@ public final class ActivityOpenFoodFactsBinding implements ViewBinding {
     this.tVFette = tVFette;
     this.tVKcal = tVKcal;
     this.tVMarkenname = tVMarkenname;
+    this.tVOffDataSource = tVOffDataSource;
+    this.tVOffNeuLaden = tVOffNeuLaden;
     this.tVOffTopic = tVOffTopic;
     this.tVPortionen = tVPortionen;
     this.tVPortionsgrE = tVPortionsgrE;
@@ -302,6 +311,18 @@ public final class ActivityOpenFoodFactsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tV_offDataSource;
+      TextView tVOffDataSource = ViewBindings.findChildViewById(rootView, id);
+      if (tVOffDataSource == null) {
+        break missingId;
+      }
+
+      id = R.id.tV_offNeuLaden;
+      TextView tVOffNeuLaden = ViewBindings.findChildViewById(rootView, id);
+      if (tVOffNeuLaden == null) {
+        break missingId;
+      }
+
       id = R.id.tV_offTopic;
       TextView tVOffTopic = ViewBindings.findChildViewById(rootView, id);
       if (tVOffTopic == null) {
@@ -330,7 +351,8 @@ public final class ActivityOpenFoodFactsBinding implements ViewBinding {
           PortionenProPackung, Portionsgroesse, btnOffAufzeichnen, ddEinheiten, erfoderlich2,
           erfoderlich3, freiwillig, layoutLadescreen, layoutOff, pTOffAnzahlPrt, pTOffCarbs,
           pTOffEiweiss, pTOffFette, pTOffKcal, pTOffMarke, progressBar, tVCarbs, tVEiweissGes,
-          tVFette, tVKcal, tVMarkenname, tVOffTopic, tVPortionen, tVPortionsgrE, textViewKcal);
+          tVFette, tVKcal, tVMarkenname, tVOffDataSource, tVOffNeuLaden, tVOffTopic, tVPortionen,
+          tVPortionsgrE, textViewKcal);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

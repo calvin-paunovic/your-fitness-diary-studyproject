@@ -1,6 +1,7 @@
 package com.studienarbeit.YourFitnessDiary.OFFBarcodescanner;
 
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -15,6 +16,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.URLSpan;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.OnBackPressedCallback;
@@ -42,11 +48,15 @@ import java.util.Map;
 
 public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnClickListener {
     private static final String EXTRA_SELECTED_DATE = "selectedDate";
+    private static final String EXTRA_FORCE_REFRESH = "forceRefreshOpenFoodFacts";
+    private static final String OPEN_FOOD_FACTS_URL = "https://world.openfoodfacts.org/";
+    private static final String ODBL_URL = "https://opendatacommons.org/licenses/odbl/";
 
     public final String TAG = "creation";
     public final String TEST = "test";
 
     private TextView tV_offTopic, pT_offKcal, pT_offCarbs, pT_offFette, pT_offEiweiss, pT_offMarke;
+    private TextView tV_offDataSource, tV_offNeuLaden;
     private EditText pT_offAnzahlPrt;
     private Button btn_offAufzeichnen;
 
@@ -93,8 +103,12 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
         pT_offEiweiss = findViewById(R.id.pT_offEiweiss);
         pT_offMarke = findViewById(R.id.pT_offMarke);
         btn_offAufzeichnen = findViewById(R.id.btn_offAufzeichnen);
+        tV_offDataSource = findViewById(R.id.tV_offDataSource);
+        tV_offNeuLaden = findViewById(R.id.tV_offNeuLaden);
         dd_Einheiten = findViewById(R.id.dd_Einheiten);
         btn_offAufzeichnen.setOnClickListener(this);
+        tV_offDataSource.setOnClickListener(v -> showOpenFoodFactsAttribution());
+        tV_offNeuLaden.setOnClickListener(v -> reloadFromOpenFoodFacts());
         Log.w("creation", "21");
 
         // Ladescreen anzeigen
@@ -103,7 +117,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
 
         openFoodFactsJSONRequest(new OpenFoodFactsCallback() {
             @Override
-            public void onSuccess(JSONObject response) {
+            public void onSuccess() {
                 layout_ladescreen.setVisibility(View.GONE);
                 layout_off.setVisibility(View.VISIBLE);
 
@@ -141,8 +155,44 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
             @Override
             public void onError(VolleyError error) {
             }
-        });
+        }, getIntent().getBooleanExtra(EXTRA_FORCE_REFRESH, false));
 
+    }
+
+    private void reloadFromOpenFoodFacts() {
+        Intent intent = new Intent(this, OpenFoodFactsActivity.class);
+        intent.putExtra("barcode", barcode);
+        intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
+        intent.putExtra(EXTRA_FORCE_REFRESH, true);
+        startActivity(intent);
+        finish();
+    }
+
+    private void showOpenFoodFactsAttribution() {
+        String messageText = getString(R.string.off_source_message);
+        SpannableString message = new SpannableString(messageText);
+        addLink(message, OPEN_FOOD_FACTS_URL);
+        addLink(message, ODBL_URL);
+
+        TextView messageView = new TextView(this);
+        messageView.setText(message);
+        messageView.setMovementMethod(LinkMovementMethod.getInstance());
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        messageView.setPadding(padding, padding, padding, padding);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.off_data_source)
+                .setView(messageView)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void addLink(SpannableString text, String url) {
+        int start = text.toString().indexOf(url);
+        if (start >= 0) {
+            text.setSpan(new URLSpan(url), start, start + url.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
     }
 
     private void TextWatcher100g() {
@@ -174,7 +224,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
 
 
     public interface OpenFoodFactsCallback {
-        void onSuccess(JSONObject response);
+        void onSuccess();
         void onError(VolleyError error);
     }
 
@@ -207,7 +257,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     }
 
 
-    private void openFoodFactsJSONRequest(OpenFoodFactsCallback callback) {
+    private void openFoodFactsJSONRequest(OpenFoodFactsCallback callback, boolean forceRefresh) {
         //barcode = "8712429350100";
 
         /*https://jsonformatter.org/json-viewer
@@ -220,6 +270,19 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                                           HTTP-Anfrage zu verarbeiten, empfangene Antwort kann hier verarbeitet werden */
         Intent intent = getIntent();
         barcode = intent.getStringExtra("barcode");
+        DBHelper dbHelper = new DBHelper(this);
+        boolean hasCachedProduct = barcode != null && !barcode.isEmpty()
+                && loadCachedProduct(dbHelper, !forceRefresh);
+        if (hasCachedProduct) {
+            tV_offNeuLaden.setVisibility(View.VISIBLE);
+            if (!forceRefresh) {
+                callback.onSuccess();
+                return;
+            }
+        } else {
+            tV_offNeuLaden.setVisibility(View.GONE);
+        }
+
         String url = "https://world.openfoodfacts.org/api/v2/product/" + barcode + ".json";
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
             @Override
@@ -274,17 +337,13 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                             getNutrientValue(nutriments, "proteins_serving")
                     };
 
-                    if (nutriments == null || !nutriments.has("energy-kcal_serving")
-                            || nutriments.isNull("energy-kcal_serving")) {
+                    boolean hasServing = nutriments != null && nutriments.has("energy-kcal_serving")
+                            && !nutriments.isNull("energy-kcal_serving");
+                    if (!hasServing) {
                         serving = "null";
-                        adapterItems = new ArrayAdapter<String>(OpenFoodFactsActivity.this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, dd_items100g);
-                        dd_Einheiten.setAdapter(adapterItems);
-                    } else {
-                        dd_items100gUndServing[1] = serving;
-                        adapterItems = new ArrayAdapter<String>(OpenFoodFactsActivity.this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, dd_items100gUndServing);
-                        dd_Einheiten.setAdapter(adapterItems);
                     }
 
+                    setUnitAdapter(hasServing);
                     setData(brands, productName, serving, nutri100g, nutriServing);
 
                 } catch (JSONException error) {  // Wenn kein Strichcode zur Anfrage gefunden wurde
@@ -294,7 +353,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                             new UngueltigerStrichcodePopup(OpenFoodFactsActivity.this, selectedDate);
                     ungueltigerStrichcodePopup.show();
                 }
-                callback.onSuccess(response);
+                callback.onSuccess();
             }  // onResponse
         }, new Response.ErrorListener() {
             @Override
@@ -325,6 +384,73 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
         // 2) queue.add(stringRequest); sendet HTTP-Anfrage an Server (RequestQueue prüft Warteschlange regelmäßig)
         // 3) Callback-Methode 'onResponse' oder 'onErrorResponse' wird aufgerufen
 
+    }
+
+    private boolean loadCachedProduct(DBHelper dbHelper, boolean useCachedData) {
+        try (Cursor cachedProduct = dbHelper.readNahrungslisteByBarcode(barcode)) {
+            if (cachedProduct.moveToFirst()) {
+                if (useCachedData) {
+                    populateCachedProduct(cachedProduct);
+                }
+                return true;
+            }
+        }
+        try (Cursor cachedProduct = dbHelper.readTageslisteOffByBarcode(barcode)) {
+            if (cachedProduct.moveToFirst()) {
+                if (useCachedData) {
+                    populateCachedProduct(cachedProduct);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void populateCachedProduct(Cursor cachedProduct) {
+        brands = cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_Markenname));
+        productName = cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_Beschreibung));
+        barcodeAbfrage = cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_Barcode));
+        serving = cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_ServingSize));
+        quantitySize = cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_QuantitySize));
+        nutri100g = new String[]{
+                cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_carbs100g)),
+                cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_kcal100g)),
+                cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_fette100g)),
+                cachedProduct.getString(cachedProduct.getColumnIndexOrThrow(DBHelper.COLUMN_eiweiss100g))
+        };
+
+        double servingAmount = serving == null || "null".equalsIgnoreCase(serving)
+                ? Double.NaN
+                : NumericUtils.parseDoubleSafe(
+                        serving.replaceAll("[^\\d.,-]", "").replace(',', '.'), Double.NaN);
+        boolean hasServing = Double.isFinite(servingAmount) && servingAmount > 0;
+        if (hasServing) {
+            nutriServing = new String[nutri100g.length];
+            for (int i = 0; i < nutri100g.length; i++) {
+                double per100g = NumericUtils.parseDoubleSafe(nutri100g[i], 0);
+                nutriServing[i] = String.valueOf(per100g * servingAmount / 100);
+            }
+        } else {
+            serving = "null";
+            nutriServing = new String[]{"0", "0", "0", "0"};
+        }
+
+        setUnitAdapter(hasServing);
+        setData(brands, productName, serving, nutri100g, nutriServing);
+    }
+
+    private void setUnitAdapter(boolean hasServing) {
+        if (hasServing) {
+            dd_items100gUndServing[1] = serving;
+            adapterItems = new ArrayAdapter<>(this,
+                    androidx.appcompat.R.layout.support_simple_spinner_dropdown_item,
+                    dd_items100gUndServing);
+        } else {
+            adapterItems = new ArrayAdapter<>(this,
+                    androidx.appcompat.R.layout.support_simple_spinner_dropdown_item,
+                    dd_items100g);
+        }
+        dd_Einheiten.setAdapter(adapterItems);
     }
 
 
