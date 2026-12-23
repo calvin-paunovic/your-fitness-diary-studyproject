@@ -15,6 +15,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 
 import java.util.Locale;
@@ -51,8 +52,8 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
         btnBrbMain_aktualisieren = findViewById(R.id.btnBrbMain_aktualisieren);
         btnBrbMain_aktualisieren.setOnClickListener(this);
 
-        getAndSetIntentData();
         TextWatcher();
+        getAndSetIntentData();
     }
 
     private void TextWatcher() {
@@ -62,16 +63,21 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                if (!pTbrbMain_Portionen.getText().toString().trim().equals("") &&
-                        (!pTbrbMain_Portionen.getText().toString().trim().equals("."))) {
-                    double PrtProPackung = Double.parseDouble(pTbrbMain_Portionen.getText().toString().trim());
-                    double newKcal = Double.parseDouble(kcal) * PrtProPackung;
+                double portionen = NumericUtils.parseDoubleSafe(charSequence.toString(), Double.NaN);
+                double basisKcal = NumericUtils.parseDoubleSafe(kcal, Double.NaN);
+                double basisCarbs = NumericUtils.parseDoubleSafe(carbs, Double.NaN);
+                double basisFette = NumericUtils.parseDoubleSafe(fette, Double.NaN);
+                double basisEiweiss = NumericUtils.parseDoubleSafe(eiweiss, Double.NaN);
+                if (Double.isFinite(portionen) && Double.isFinite(basisKcal)
+                        && Double.isFinite(basisCarbs) && Double.isFinite(basisFette)
+                        && Double.isFinite(basisEiweiss)) {
+                    double newKcal = basisKcal * portionen;
                     pTbrbMain_Kcal.setText(String.format(Locale.US, "%.2f", newKcal));
-                    double newCarbs = Double.parseDouble(carbs) * PrtProPackung;
+                    double newCarbs = basisCarbs * portionen;
                     pTbrbMain_carbs.setText(String.format(Locale.US, "%.2f", newCarbs));
-                    double newFette = Double.parseDouble(fette) * PrtProPackung;
+                    double newFette = basisFette * portionen;
                     pTbrbMain_fette.setText(String.format(Locale.US, "%.2f", newFette));
-                    double newEiweiss = Double.parseDouble(eiweiss) * PrtProPackung;
+                    double newEiweiss = basisEiweiss * portionen;
                     pTbrbMain_eiweiss.setText(String.format(Locale.US, "%.2f", newEiweiss));
                 }
             }
@@ -131,20 +137,22 @@ public class MainNahrungBearbeitenActivity extends AppCompatActivity implements 
 
     private void safeData() {
         DBHelper dbHelper = new DBHelper(MainNahrungBearbeitenActivity.this);
-        if (!pTbrbMain_Portionen.getText().toString().trim().equals("") && !pTbrbMain_Portionen.getText().toString().trim().equals(".")) {
+        double portionenWert = NumericUtils.parseDoubleSafe(
+                pTbrbMain_Portionen.getText().toString(), Double.NaN);
+        double portionsgroesseWert = NumericUtils.parseDoubleSafe(portionsgroesse, Double.NaN);
+        if (Double.isFinite(portionenWert) && Double.isFinite(portionsgroesseWert)) {
             // Rechnet Portionsmenge (anzahl Portionen * ausgewählte Portionseinheit)
-            Double portionsmengeD = Double.parseDouble(pTbrbMain_Portionen.getText().toString()) *
-                    Double.parseDouble(portionsgroesse);
+            double portionsmengeD = portionenWert * portionsgroesseWert;
 
             // Schneidet ggf. ".0" ab und fügt in beiden Fällen Portionsmenge mit Einheit zusammen
             if (String.valueOf(portionsmengeD).matches("\\d+\\.0")) {
-                int portionsmengeInteger = portionsmengeD.intValue();
+                int portionsmengeInteger = (int) portionsmengeD;
                 portionsmenge = portionsmengeInteger + " " + einheit;
             } else {
                 portionsmenge = portionsmengeD + " " + einheit;
             }
 
-            portionen = pTbrbMain_Portionen.getText().toString().trim();
+            portionen = String.valueOf(portionenWert);
             newKcal = pTbrbMain_Kcal.getText().toString().trim();
             newCarbs = pTbrbMain_carbs.getText().toString().trim();
             newFette = pTbrbMain_fette.getText().toString().trim();

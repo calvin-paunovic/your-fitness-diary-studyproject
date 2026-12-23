@@ -14,6 +14,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 
 import java.text.DecimalFormat;
@@ -69,8 +70,8 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
     // Schneidet Kommazahl ab, wenn ".0"
     // Fügt Portionsmenge mit Einheit zusammen als einzelner String
     private String PortionsmengeRechner() {
-        double portionsgroesse = Double.parseDouble(pT_Portionsgroesse.getText().toString());
-        double portionenProPackung = Double.parseDouble(pT_Portionen.getText().toString());
+        double portionsgroesse = NumericUtils.parseDoubleSafe(pT_Portionsgroesse.getText().toString(), Double.NaN);
+        double portionenProPackung = NumericUtils.parseDoubleSafe(pT_Portionen.getText().toString(), Double.NaN);
         String einheit = dd_Einheiten.getText().toString();
         double portionsmenge_zahl = portionsgroesse * portionenProPackung;
         String portionsmenge_zahlString = String.valueOf(portionsmenge_zahl);
@@ -99,35 +100,26 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
     @Override
     public void onClick(View v) {
         if (v.getId() == R.id.btn_Speichern) {   // die eingegeben Werte werden an addNahrung übergeben
-            if (pT_Beschreibung.getText().toString().equals("") || pT_Portionsgroesse.getText().toString().equals("")
-                    || pT_Portionen.getText().toString().equals("") || pT_Kcal.getText().toString().equals("")
+            double portionsgroesse = NumericUtils.parseDoubleSafe(pT_Portionsgroesse.getText().toString(), Double.NaN);
+            double portionen = NumericUtils.parseDoubleSafe(pT_Portionen.getText().toString(), Double.NaN);
+            double kcal = NumericUtils.parseDoubleSafe(pT_Kcal.getText().toString(), Double.NaN);
+            if (pT_Beschreibung.getText().toString().trim().isEmpty()
+                    || !Double.isFinite(portionsgroesse) || !Double.isFinite(portionen) || !Double.isFinite(kcal)
                     || dd_Einheiten.getText().toString().equals("Einheiten")
-                    || (pT_Portionsgroesse.getText().toString().trim().equals("."))
-                    || (pT_Portionen.getText().toString().trim().equals("."))
-                    || (pT_Kcal.getText().toString().trim().equals("."))) {
+                    || dd_Einheiten.getText().toString().trim().isEmpty()) {
                 Toast.makeText(this, "Bitte die erforderlichen Felder ausfüllen", Toast.LENGTH_SHORT).show();
             } else {
                 DBHelper dbHelper = new DBHelper(NahrungErstellenActivity.this);
                 String portionsmenge = PortionsmengeRechner();
 
-                carbsS = pT_carbs.getText().toString();
-                fetteS = pT_carbs.getText().toString();
-                eiweissS = pT_carbs.getText().toString();
-
-                if (carbsS.equals("") || carbsS.equals(".") || carbsS.equals(" ")) {
-                    carbsS = "0";
-                }
-                if (fetteS.equals("") || fetteS.equals(".") || fetteS.equals(" ")) {
-                    fetteS = "0";
-                }
-                if (eiweissS.equals("") || eiweissS.equals(".") || eiweissS.equals(" ")) {
-                    eiweissS = "0";
-                }
+                carbsS = String.valueOf(NumericUtils.parseDoubleSafe(pT_carbs.getText().toString(), 0));
+                fetteS = String.valueOf(NumericUtils.parseDoubleSafe(pT_fette.getText().toString(), 0));
+                eiweissS = String.valueOf(NumericUtils.parseDoubleSafe(pT_eiweiss.getText().toString(), 0));
 
                 dbHelper.addNahrung(pT_Marke.getText().toString().trim(), pT_Beschreibung.getText().toString().trim(),
-                        pT_Portionsgroesse.getText().toString().trim(), pT_Portionen.getText().toString().trim(),
-                        pT_Kcal.getText().toString().trim(), carbsS, fetteS, eiweissS,
-                        dd_Einheiten.getText().toString(), portionsmenge, pT_Kcal.getText().toString().trim(),
+                        String.valueOf(portionsgroesse), String.valueOf(portionen),
+                        String.valueOf(kcal), carbsS, fetteS, eiweissS,
+                        dd_Einheiten.getText().toString(), portionsmenge, String.valueOf(kcal),
                         carbsS, fetteS, eiweissS);
                 Intent zuNahrungsliste = new Intent(this, NahrungslisteActivity.class);
                 zuNahrungsliste.putExtra("selectedDate", getIntent().getStringExtra("selectedDate"));

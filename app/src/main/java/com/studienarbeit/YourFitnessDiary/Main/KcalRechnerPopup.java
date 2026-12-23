@@ -19,6 +19,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 
 import java.util.Locale;
@@ -110,7 +111,7 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         String[] sportA = dbHelper.getAllVerbrKcalMainTaet(selectedDate);
         sportD = 0.0;
         for (String value : sportA) {
-            double num = Double.parseDouble(value);
+            double num = NumericUtils.parseDoubleSafe(value, 0);
             sportD += num;
         }
         sportS = String.valueOf(sportD);
@@ -118,47 +119,31 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
     }
 
 
-    private void kalorienverbrauchsrechner() {
+    private boolean kalorienverbrauchsrechner() {
         // Kalorienverbrauchsrechner
         gewichtS = gewichtEt.getText().toString().trim();
         alterS = alterEt.getText().toString().trim();
         groesseS = groesseEt.getText().toString().trim();
         kalorienzufuhrS = kalorienzufuhrEt.getText().toString().trim();
         sportS = sportEt.getText().toString().trim();
-        if (dd_geschlecht.getText().toString().equals("Männlich")) {
-            if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals(".")))
-                    && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
-                    && (!sportS.equals("") && (!sportS.equals(".")))) {
-                gewichtD = Double.parseDouble(gewichtS);
-                alterD = Double.parseDouble(alterS);
-                groesseD = Double.parseDouble(groesseS);
-                kalorienzufuhrD = Double.parseDouble(kalorienzufuhrS);
-                sportD = Double.parseDouble(sportS);
-                // Mifflin-St.Jeor-Formel Männer
-                // Grundumsatz = (10 x Gewicht in kg) + (6,25 x Körpergröße in cm) - (5 x Alter in Jahren) + 5
-                ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) + 5
-                        + kalorienzufuhrD/10 + sportD;
-                ergebnisTv.setText(String.format(Locale.US, "%.1f", ergebnisD));
-            }
+        gewichtD = NumericUtils.parseDoubleSafe(gewichtS, Double.NaN);
+        alterD = NumericUtils.parseDoubleSafe(alterS, Double.NaN);
+        groesseD = NumericUtils.parseDoubleSafe(groesseS, Double.NaN);
+        kalorienzufuhrD = NumericUtils.parseDoubleSafe(kalorienzufuhrS, Double.NaN);
+        sportD = NumericUtils.parseDoubleSafe(sportS, Double.NaN);
+        String geschlecht = dd_geschlecht.getText().toString();
+        if (!Double.isFinite(gewichtD) || !Double.isFinite(alterD) || !Double.isFinite(groesseD)
+                || !Double.isFinite(kalorienzufuhrD) || !Double.isFinite(sportD)
+                || (!geschlecht.equals("Männlich") && !geschlecht.equals("Weiblich"))) {
+            ergebnisTv.setText("");
+            return false;
         }
-        if (dd_geschlecht.getText().toString().equals("Weiblich")) {
-            if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals(".")))
-                    && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
-                    && (!sportS.equals("") && (!sportS.equals(".")))) {
-                gewichtD = Double.parseDouble(gewichtS);
-                alterD = Double.parseDouble(alterS);
-                groesseD = Double.parseDouble(groesseS);
-                kalorienzufuhrD = Double.parseDouble(kalorienzufuhrS);
-                sportD = Double.parseDouble(sportS);
-                // Mifflin-St.Jeor-Formel Frauen
-                // Grundumsatz = (10 x Gewicht in kg) + (6,25 x Körpergröße in cm) - (5 x Alter in Jahren) - 161
-                ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) - 161
-                        + kalorienzufuhrD/10 + sportD;
-                ergebnisTv.setText(String.format(Locale.US, "%.1f", ergebnisD));
-            }
-        }
+
+        double geschlechtsFaktor = geschlecht.equals("Männlich") ? 5 : -161;
+        ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) + geschlechtsFaktor
+                + kalorienzufuhrD / 10 + sportD;
+        ergebnisTv.setText(String.format(Locale.US, "%.1f", ergebnisD));
+        return true;
     }
 
 
@@ -190,17 +175,14 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
             cancel();
         }
         if (v.getId() == R.id.btn_mainPopupSpeichern) {
-            if ((!gewichtS.equals("") && (!gewichtS.equals("."))) && (!alterS.equals("") && (!alterS.equals(".")))
-                    && (!groesseS.equals("") && (!groesseS.equals(".")))
-                    && (!kalorienzufuhrS.equals("") && (!kalorienzufuhrS.equals(".")))
-                    && (!sportS.equals("") && (!sportS.equals(".")))) {
+            if (kalorienverbrauchsrechner()) {
                 DBHelper dbHelper = new DBHelper(getContext());
                 geschlechtS = dd_geschlecht.getText().toString();
-                gewichtS = gewichtEt.getText().toString().trim();
-                alterS = alterEt.getText().toString().trim();
-                groesseS = groesseEt.getText().toString().trim();
-                kalorienzufuhrS = kalorienzufuhrEt.getText().toString().trim();
-                sportS = sportEt.getText().toString().trim();
+                gewichtS = String.valueOf(gewichtD);
+                alterS = String.valueOf(alterD);
+                groesseS = String.valueOf(groesseD);
+                kalorienzufuhrS = String.valueOf(kalorienzufuhrD);
+                sportS = String.valueOf(sportD);
                 ergebnisS = ergebnisTv.getText().toString().trim();
                 dbHelper.updateUserdata(idUd ,geschlechtS, gewichtS, alterS, groesseS, kalorienzufuhrS,
                         sportS, ergebnisS);

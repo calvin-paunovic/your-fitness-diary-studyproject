@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterNahrungsmittel;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungsmittelBearbeitenActivity;
 import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungsmittelBearbeitenOFFActivity;
 import com.studienarbeit.YourFitnessDiary.R;
@@ -154,8 +155,12 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                 } else {
                     // Kein Barcode-Artikel
                     Log.i("creation", "Nahrungsliste zu main, KEIN Barcode-Artikel");
+                    double portionen = NumericUtils.parseDoubleSafe(nList.getPortionen(), Double.NaN);
+                    if (!Double.isFinite(portionen)) {
+                        Log.e("creation", "Ungültige Portionsanzahl für Nahrungsmittel " + nList.getId());
+                        return;
+                    }
                     dbHelper.addNahrungMain(selectedDate, String.valueOf(nList.getId()),
-                            // newKcal werden bei mainBearbeiten aktualisiert
                             String.valueOf(nList.getMarke()),
                             String.valueOf(nList.getBeschreibung()),
                             String.valueOf(nList.getPortionsgroesse()),
@@ -166,13 +171,18 @@ public class NahrungslisteAdapter extends RecyclerView.Adapter<NahrungslisteAdap
                             String.valueOf(nList.geteiweiss()),
                             String.valueOf(nList.getEinheit()),
                             String.valueOf(nList.getPortionsmenge()),
-                            String.valueOf(nList.getKcal()),
-                            String.valueOf(nList.getcarbs()),
-                            String.valueOf(nList.getfette()),
-                            String.valueOf(nList.geteiweiss()));
+                            scaledNutrient(nList.getKcal(), portionen),
+                            scaledNutrient(nList.getcarbs(), portionen),
+                            scaledNutrient(nList.getfette(), portionen),
+                            scaledNutrient(nList.geteiweiss(), portionen));
                 }
             }
         });
+    }
+
+    private String scaledNutrient(String baseValue, double portionen) {
+        double base = NumericUtils.parseDoubleSafe(baseValue, 0);
+        return String.valueOf(base * portionen);
     }
 
 

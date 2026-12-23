@@ -29,6 +29,7 @@ import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterNahrungsmitte
 import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterTaetigkeiten;
 import com.studienarbeit.YourFitnessDiary.Adapter.MainAdapter;
 import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 import com.studienarbeit.YourFitnessDiary.Adapter.TaetigkeitenlisteAdapter;
 
@@ -394,24 +395,25 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 dbHelper.deleteOneRow_main(selectedDate, newID);
                 mainAdapter.removeItem(viewHolder.getBindingAdapterPosition());  // Methode in MainAdapter
 
-                Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate);
-                kalorienArray = new double[cursor.getCount()];
-                carbsArray = new double[cursor.getCount()];
-                fetteArray = new double[cursor.getCount()];
-                eiweissArray = new double[cursor.getCount()];
-                portionenArray = new double[cursor.getCount()];
-                int i = 0;
-                if (cursor.moveToFirst()) {
-                    do {
-                        kalorienArray[i] = Double.parseDouble(cursor.getString(0));
-                        carbsArray[i] = Double.parseDouble(cursor.getString(1));
-                        fetteArray[i] = Double.parseDouble(cursor.getString(2));
-                        eiweissArray[i] = Double.parseDouble(cursor.getString(3));
-                        portionenArray[i] = Double.parseDouble(cursor.getString(4));
-                        i++;
-                    } while (cursor.moveToNext());
+                try (Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate)) {
+                    kalorienArray = new double[cursor.getCount()];
+                    carbsArray = new double[cursor.getCount()];
+                    fetteArray = new double[cursor.getCount()];
+                    eiweissArray = new double[cursor.getCount()];
+                    portionenArray = new double[cursor.getCount()];
+                    int i = 0;
+                    if (cursor.moveToFirst()) {
+                        do {
+                            // new*-Werte sind bereits auf die gewählte Portionsmenge skaliert.
+                            kalorienArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(0), 0);
+                            carbsArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(1), 0);
+                            fetteArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(2), 0);
+                            eiweissArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(3), 0);
+                            portionenArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(4), 0);
+                            i++;
+                        } while (cursor.moveToNext());
+                    }
                 }
-                cursor.close();
 
                 kcalKonsum = sumAndFormat(kalorienArray);
                 carbs = sumAndFormat(carbsArray);
@@ -471,24 +473,25 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private void readNaehrwerteAndSet() {
         // Nährwerte und ProPortion ablesen
-        Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate);
-        kalorienArray = new double[cursor.getCount()];  // getCount() = Länge von size of cursor
-        carbsArray = new double[cursor.getCount()];
-        fetteArray = new double[cursor.getCount()];
-        eiweissArray = new double[cursor.getCount()];
-        portionenArray = new double[cursor.getCount()];
-        int i = 0;
-        if (cursor.moveToFirst()) {
-            do {
-                kalorienArray[i] = Double.parseDouble(cursor.getString(0));
-                carbsArray[i] = Double.parseDouble(cursor.getString(1));
-                fetteArray[i] = Double.parseDouble(cursor.getString(2));
-                eiweissArray[i] = Double.parseDouble(cursor.getString(3));
-                portionenArray[i] = Double.parseDouble(cursor.getString(4));
-                i++;
-            } while (cursor.moveToNext());
+        try (Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate)) {
+            kalorienArray = new double[cursor.getCount()];  // getCount() = Länge von size of cursor
+            carbsArray = new double[cursor.getCount()];
+            fetteArray = new double[cursor.getCount()];
+            eiweissArray = new double[cursor.getCount()];
+            portionenArray = new double[cursor.getCount()];
+            int i = 0;
+            if (cursor.moveToFirst()) {
+                do {
+                    // new*-Werte sind bereits auf die gewählte Portionsmenge skaliert.
+                    kalorienArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(0), 0);
+                    carbsArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(1), 0);
+                    fetteArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(2), 0);
+                    eiweissArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(3), 0);
+                    portionenArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(4), 0);
+                    i++;
+                } while (cursor.moveToNext());
+            }
         }
-        cursor.close();
 
         kcalKonsum = sumAndFormat(kalorienArray);
         carbs = sumAndFormat(carbsArray);
@@ -582,9 +585,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         String startDate = formatDate(start);
         try (Cursor balance = dbHelper.getWeeklyBalance(startDate, selectedDate)) {
             if (balance.moveToFirst()) {
-                double average = balance.getDouble(1);
-                double difference = balance.getDouble(2);
-                tvWeekBalance.setText("7 Tage: Ø " + sumAndFormat(new double[]{average})
+                int days = balance.getInt(0);
+                double average = days == 0 ? 0 : balance.getDouble(1);
+                double difference = days == 0 ? 0 : balance.getDouble(2);
+                tvWeekBalance.setText(days + "/7 Tage: Ø " + sumAndFormat(new double[]{average})
                         + " kcal/Tag · " + sumAndFormat(new double[]{difference}) + " kcal");
             }
         }

@@ -138,19 +138,16 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
                 filteredList.add(nahrungList1); // nahrungList1 = gefilterte Liste
             }
         }
-        if (filteredList.isEmpty()) {
-            //Toast.makeText(this, "Keine Einträge gefunden", Toast.LENGTH_SHORT).show();
-        } else {
-            nahrungslisteAdapter.setFilterList(filteredList);
-        }
+        nahrungslisteAdapter.setFilterList(filteredList);
     }
 
     // Daten von Methode readAllData (DBHelper) in cursor speichern
     // An NahrungList.java Konstruktor geben
     private void storeDataInArrays() {
-        Cursor cursor = dbHelper.readAllData();
-        if (cursor.getCount() == 0) {  // Wenn keine Daten da sind
-        } else {
+        try (Cursor cursor = dbHelper.readAllData()) {
+            if (cursor.getCount() == 0) {
+                return;
+            }
             while (cursor.moveToNext()) {  // Liest alle Daten vom cursor
                 nahrungList.add(new GetterSetterNahrungsmittel(cursor.getInt(0),
                         cursor.getString(1),

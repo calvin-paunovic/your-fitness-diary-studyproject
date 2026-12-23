@@ -14,6 +14,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterNahrungsmittel;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.Main.MainNahrungBearbeitenActivity;
 import com.studienarbeit.YourFitnessDiary.Main.MainNahrungBearbeitenOFFActivity;
 import com.studienarbeit.YourFitnessDiary.R;
@@ -49,10 +50,10 @@ public class MainAdapter extends RecyclerView.Adapter<MainAdapter.MyViewHolder> 
 
         holder.tV2main_Beschreibung.setText(String.valueOf(nList.getBeschreibung()));
         holder.tV2main_Portionsmenge.setText(String.valueOf(nList.getPortionsmenge()));
-        holder.tV2main_Kcal.setText(String.valueOf(nList.getNewKcal()));
-        holder.tV2main_Carbs.setText(String.valueOf(nList.getNewCarbs()));
-        holder.tV2main_Fette.setText(String.valueOf(nList.getNewFette()));
-        holder.tV2main_Eiweiss.setText(String.valueOf(nList.getNewEiweiss()));
+        holder.tV2main_Kcal.setText(String.valueOf(NumericUtils.parseDoubleSafe(nList.getNewKcal(), 0)));
+        holder.tV2main_Carbs.setText(String.valueOf(NumericUtils.parseDoubleSafe(nList.getNewCarbs(), 0)));
+        holder.tV2main_Fette.setText(String.valueOf(NumericUtils.parseDoubleSafe(nList.getNewFette(), 0)));
+        holder.tV2main_Eiweiss.setText(String.valueOf(NumericUtils.parseDoubleSafe(nList.getNewEiweiss(), 0)));
         holder.mainLayoutMainActivity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

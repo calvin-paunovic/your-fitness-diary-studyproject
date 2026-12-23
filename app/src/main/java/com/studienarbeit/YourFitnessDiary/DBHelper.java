@@ -21,7 +21,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
     private Context context;
     public static final String DATABASE_NAME = "YourFitnessDiary.db";  // Name der Datenbank
-    public static final int DATABASE_VERSION = 100;
+    public static final int DATABASE_VERSION = 101;
     public static final String TABLE_Nahrungsliste = "Nahrungsliste";
     public static final String COLUMN_ID = "ID";
     public static final String COLUMN_Markenname = "marke";
@@ -201,6 +201,47 @@ public class DBHelper extends SQLiteOpenHelper {
                 + COLUMN_Datum + " IS NULL OR " + COLUMN_Datum + " = ''", new Object[]{today});
         createDailyMetaTable(db);
         createDailyIndexes(db);
+        migrateUnscaledMainNutrients(db);
+    }
+
+    private void migrateUnscaledMainNutrients(SQLiteDatabase db) {
+        String[] columns = {
+                COLUMN_newID_main, COLUMN_Portionen_main,
+                COLUMN_Kalorien_main, COLUMN_carbs_main, COLUMN_fette_main, COLUMN_eiweiss_main,
+                COLUMN_newKalorien_main, COLUMN_newCarbs_main, COLUMN_newFette_main, COLUMN_newEiweiss_main
+        };
+        try (Cursor cursor = db.query(TABLE_Tagesliste, columns, COLUMN_Barcode_main + " IS NULL",
+                null, null, null, null)) {
+            while (cursor.moveToNext()) {
+                double portionen = NumericUtils.parseDoubleSafe(cursor.getString(1), Double.NaN);
+                if (!Double.isFinite(portionen)) {
+                    continue;
+                }
+
+                double[] basiswerte = new double[4];
+                double[] gespeicherteWerte = new double[4];
+                boolean nochUnskaliert = true;
+                for (int i = 0; i < basiswerte.length; i++) {
+                    basiswerte[i] = NumericUtils.parseDoubleSafe(cursor.getString(i + 2), 0);
+                    gespeicherteWerte[i] = NumericUtils.parseDoubleSafe(cursor.getString(i + 6), 0);
+                    if (Double.compare(basiswerte[i], gespeicherteWerte[i]) != 0) {
+                        nochUnskaliert = false;
+                        break;
+                    }
+                }
+                if (!nochUnskaliert) {
+                    continue;
+                }
+
+                ContentValues values = new ContentValues();
+                values.put(COLUMN_newKalorien_main, String.valueOf(basiswerte[0] * portionen));
+                values.put(COLUMN_newCarbs_main, String.valueOf(basiswerte[1] * portionen));
+                values.put(COLUMN_newFette_main, String.valueOf(basiswerte[2] * portionen));
+                values.put(COLUMN_newEiweiss_main, String.valueOf(basiswerte[3] * portionen));
+                db.update(TABLE_Tagesliste, values, COLUMN_newID_main + " = ?",
+                        new String[]{cursor.getString(0)});
+            }
+        }
     }
 
     private void createDailyMetaTable(SQLiteDatabase db) {
@@ -474,9 +515,9 @@ public class DBHelper extends SQLiteOpenHelper {
 
         long result = db.insert(TABLE_Userdata, null, cv);  // Daten von cv in db einfügen
         if (result == -1) {  // Bei -1 heißt das, dass die Daten nicht eingefügt worden konnten (weil nichts eingegeben wurde)
-            Log.i("creation", "addUserdata fehlgeschlagen");
-        } else {
             Log.e("creation", "addUserdata fehlgeschlagen");
+        } else {
+            Log.i("creation", "addUserdata erfolgreich");
         }
     }
 
@@ -493,10 +534,10 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_Ergebnis, ergebnis);
 
         long result = db.update(TABLE_Userdata, cv, COLUMN_IDUd + "=" + rowID, new String[]{});
-        if (result == -1) {
-            Log.i("creation", "updateUserdata erfolgreich");
-        } else {
+        if (result == 0) {
             Log.e("creation", "updateUserdata gescheitert");
+        } else {
+            Log.i("creation", "updateUserdata erfolgreich");
         }
     }
 
@@ -506,10 +547,10 @@ public class DBHelper extends SQLiteOpenHelper {
         ContentValues cv = new ContentValues();
         cv.put(COLUMN_Ziel, ziel);
         int result = db.update(TABLE_Userdata, cv, COLUMN_IDUd + " = ?", new String[]{String.valueOf(rowID)});
-        if (result == 1) {
-            Log.i("update", "Ziel erfolgreich aktualisiert");
-        } else {
+        if (result == 0) {
             Log.e("update", "Fehler beim Aktualisieren des Ziels");
+        } else {
+            Log.i("update", "Ziel erfolgreich aktualisiert");
         }
     }
 
@@ -534,7 +575,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_fette100g, fette100g);
         cv.put(COLUMN_eiweiss100g, eiweiss100g);
         long result = db.update(TABLE_Nahrungsliste, cv, COLUMN_ID + "=" + row_id, new String[]{});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Aktualisierung des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Aktualisiert", Toast.LENGTH_LONG).show();
@@ -614,9 +655,14 @@ public class DBHelper extends SQLiteOpenHelper {
                 + ", SUM(CAST(" + COLUMN_newKalorien_main + " AS REAL)) AS konsum FROM "
                 + TABLE_Tagesliste + " WHERE " + COLUMN_Datum + " BETWEEN ? AND ? GROUP BY "
                 + COLUMN_Datum + ") AS food ON food."
-                + COLUMN_Datum + " = meta." + COLUMN_Datum + " WHERE meta." + COLUMN_Datum
-                + " BETWEEN ? AND ?";
-        return getReadableDatabase().rawQuery(query, new String[]{startDate, endDate, startDate, endDate});
+                + COLUMN_Datum + " = meta." + COLUMN_Datum + " LEFT JOIN (SELECT "
+                + COLUMN_Datum + " FROM " + TABLE_TaetigkeitenTagesliste + " WHERE "
+                + COLUMN_Datum + " BETWEEN ? AND ? GROUP BY " + COLUMN_Datum
+                + ") AS activity ON activity." + COLUMN_Datum + " = meta." + COLUMN_Datum
+                + " WHERE meta." + COLUMN_Datum + " BETWEEN ? AND ? AND (food."
+                + COLUMN_Datum + " IS NOT NULL OR activity." + COLUMN_Datum + " IS NOT NULL)";
+        return getReadableDatabase().rawQuery(query,
+                new String[]{startDate, endDate, startDate, endDate, startDate, endDate});
     }
 
     // Sucht nach übergebenem Barcode und gibt  1 zurück, wenn dieser existiert. Sonst 0
@@ -706,7 +752,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_Portionsmenge, portionsmenge);
         cv.put(COLUMN_AusgewSize, ausgewSize);
         long result = db.update(TABLE_Nahrungsliste, cv, COLUMN_ID + "=" + row_id, new String[]{});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Aktualisierung des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Aktualisiert", Toast.LENGTH_LONG).show();
@@ -724,7 +770,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_newEiweiss_main, newEiweiss);
         long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + " = ? AND "
                 + COLUMN_Datum + " = ?", new String[]{newIDMain, datum});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Aktualisieren des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Aktualisiert", Toast.LENGTH_LONG).show();
@@ -748,7 +794,7 @@ public class DBHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_AusgewSize_main, ausgewSize);
         long result = db.update(TABLE_Tagesliste, cv, COLUMN_newID_main + " = ? AND "
                 + COLUMN_Datum + " = ?", new String[]{newIDMain, datum});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Aktualisieren des Nahrungsmittels gescheitert", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Aktualisiert", Toast.LENGTH_LONG).show();
@@ -760,7 +806,7 @@ public class DBHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         long result = db.delete(TABLE_Nahrungsliste, COLUMN_ID + "=" + row_id, null);  // Wird gelöscht, wenn COLUMN_ID der übergebenen row_id entspricht
         // long result = db.delete(TABLE_NAME, "_id=?", new String[]{row_id});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Konnte nicht gelöscht werden", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Gelöscht", Toast.LENGTH_SHORT).show();
@@ -772,7 +818,7 @@ public class DBHelper extends SQLiteOpenHelper {
         long result = db.delete(TABLE_Tagesliste, COLUMN_newID_main + " = ? AND "
                 + COLUMN_Datum + " = ?", new String[] {row_id, datum});
         // long result = db.delete(TABLE_NAME, "_id=?", new String[]{row_id});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Konnte nicht gelöscht werden", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, " Gelöscht", Toast.LENGTH_SHORT).show();
@@ -784,7 +830,7 @@ public class DBHelper extends SQLiteOpenHelper {
         long result = db.delete(TABLE_TaetigkeitenTagesliste, COLUMN_newIDMainTaet + " = ? AND "
                 + COLUMN_Datum + " = ?", new String[] {row_id, datum});
         // long result = db.delete(TABLE_NAME, "_id=?", new String[]{row_id});
-        if (result == -1) {
+        if (result == 0) {
             Toast.makeText(context, "Konnte nicht gelöscht werden", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(context, "Gelöscht", Toast.LENGTH_SHORT).show();

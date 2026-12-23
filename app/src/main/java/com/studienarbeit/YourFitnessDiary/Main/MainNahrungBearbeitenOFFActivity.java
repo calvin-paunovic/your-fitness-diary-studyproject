@@ -18,6 +18,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
+import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 
 import java.util.Locale;
@@ -71,11 +72,12 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
 
         // servingSize Nährwerte berechnen
         if (!Objects.equals(servingSize, "null")) {
-            servingSizeNumber = servingSize.replaceAll("[^\\d]", "");
-            kcalServing = Double.parseDouble(servingSizeNumber)/100 * Double.parseDouble(kcal100g);
-            carbsServing = Double.parseDouble(servingSizeNumber)/100 * Double.parseDouble(carbs100g);
-            fetteServing = Double.parseDouble(servingSizeNumber)/100 * Double.parseDouble(fette100g);
-            eiweissServing = Double.parseDouble(servingSizeNumber)/100 * Double.parseDouble(eiweiss100g);
+            servingSizeNumber = servingSize.replaceAll("[^\\d.,-]", "").replace(',', '.');
+            double servingAmount = NumericUtils.parseDoubleSafe(servingSizeNumber, 0);
+            kcalServing = servingAmount / 100 * NumericUtils.parseDoubleSafe(kcal100g, 0);
+            carbsServing = servingAmount / 100 * NumericUtils.parseDoubleSafe(carbs100g, 0);
+            fetteServing = servingAmount / 100 * NumericUtils.parseDoubleSafe(fette100g, 0);
+            eiweissServing = servingAmount / 100 * NumericUtils.parseDoubleSafe(eiweiss100g, 0);
         }
 
         TextWatcher100gBrbMain();
@@ -103,12 +105,16 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
                 String item = adapterView.getItemAtPosition(position).toString();
-                double anzahlPrt = Double.parseDouble(pT_offAnzahlPrtBrbMain.getText().toString());
+                double anzahlPrt = NumericUtils.parseDoubleSafe(
+                        pT_offAnzahlPrtBrbMain.getText().toString(), Double.NaN);
+                if (!Double.isFinite(anzahlPrt)) {
+                    return;
+                }
                 if (item.equals("100 g")) {
-                    pT_offKcalBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(kcal100g)));
-                    pT_offCarbsBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(carbs100g)));
-                    pT_offFetteBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(fette100g)));
-                    pT_offEiweissBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(eiweiss100g)));
+                    pT_offKcalBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(kcal100g, 0)));
+                    pT_offCarbsBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(carbs100g, 0)));
+                    pT_offFetteBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(fette100g, 0)));
+                    pT_offEiweissBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(eiweiss100g, 0)));
                     TextWatcher100gBrbMain();
                 }
                 if (item.equals(servingSize)) {
@@ -130,13 +136,13 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (dd_EinheitenBrbMain.getText().toString().equals("100 g")) {
-                    if (!pT_offAnzahlPrtBrbMain.getText().toString().trim().equals("") &&
-                            (!pT_offAnzahlPrtBrbMain.getText().toString().trim().equals("."))) {
-                        double anzahlPrt = Double.parseDouble(pT_offAnzahlPrtBrbMain.getText().toString());
-                        pT_offKcalBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(kcal100g)));
-                        pT_offCarbsBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(carbs100g)));
-                        pT_offFetteBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(fette100g)));
-                        pT_offEiweissBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * Double.parseDouble(eiweiss100g)));
+                    double anzahlPrt = NumericUtils.parseDoubleSafe(
+                            pT_offAnzahlPrtBrbMain.getText().toString(), Double.NaN);
+                    if (Double.isFinite(anzahlPrt)) {
+                        pT_offKcalBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(kcal100g, 0)));
+                        pT_offCarbsBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(carbs100g, 0)));
+                        pT_offFetteBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(fette100g, 0)));
+                        pT_offEiweissBrbMain.setText(String.format(Locale.US, "%.2f", anzahlPrt * NumericUtils.parseDoubleSafe(eiweiss100g, 0)));
                     }
                 }
             }
@@ -153,9 +159,9 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (dd_EinheitenBrbMain.getText().toString().equals(servingSize)) {
-                    if (!pT_offAnzahlPrtBrbMain.getText().toString().trim().equals("") &&
-                            (!pT_offAnzahlPrtBrbMain.getText().toString().trim().equals("."))) {
-                        double anzahlPrt = Double.parseDouble(pT_offAnzahlPrtBrbMain.getText().toString());
+                    double anzahlPrt = NumericUtils.parseDoubleSafe(
+                            pT_offAnzahlPrtBrbMain.getText().toString(), Double.NaN);
+                    if (Double.isFinite(anzahlPrt)) {
                         pT_offKcalBrbMain.setText(String.format(Locale.US, "%.2f", kcalServing * anzahlPrt));
                         pT_offCarbsBrbMain.setText(String.format(Locale.US, "%.2f", carbsServing * anzahlPrt));
                         pT_offFetteBrbMain.setText(String.format(Locale.US, "%.2f", fetteServing * anzahlPrt));
@@ -221,14 +227,16 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
         if (v.getId() == R.id.btn_offSpeichernBrbMain) {
             DBHelper dbHelper = new DBHelper(MainNahrungBearbeitenOFFActivity.this);
 
-            if (!pT_offAnzahlPrtBrbMain.getText().toString().trim().equals("") && !pT_offAnzahlPrtBrbMain.getText().toString().trim().equals(".")) {
+            double amount = NumericUtils.parseDoubleSafe(
+                    pT_offAnzahlPrtBrbMain.getText().toString().trim(), Double.NaN);
+            if (Double.isFinite(amount)) {
                 // Teilt ausgewählte Einheit in Zahl und Buchstaben auf
                 String portionsgroesse = dd_EinheitenBrbMain.getText().toString().trim();
-                String portionsgroesseNumber = portionsgroesse.replaceAll("[^\\d.]+", "");  // Entfernt alle Zeichen
-                String portionsgroesseLetters = portionsgroesse.replaceAll("[\\d.]", "").replaceAll("\\s+", ""); // Entfernt alle Zahlen und Leerzeichen
+                String portionsgroesseNumber = portionsgroesse.replaceAll("[^\\d.,-]+", "").replace(',', '.');
+                String portionsgroesseLetters = portionsgroesse.replaceAll("[\\d.,-]", "").replaceAll("\\s+", ""); // Entfernt alle Zahlen und Leerzeichen
 
                 // Rechnet Portionsmenge (anzahl Portionen * ausgewählte Portionseinheit)
-                Double portionsmengeD = Double.parseDouble(portionsgroesseNumber) * Double.parseDouble(pT_offAnzahlPrtBrbMain.getText().toString());
+                Double portionsmengeD = NumericUtils.parseDoubleSafe(portionsgroesseNumber, 0) * amount;
                 String portionsmengeString = String.valueOf(portionsmengeD);
 
                 // Schneidet ggf. ".0" ab und fügt in beiden Fällen Portionsmenge mit Einheit zusammen
@@ -240,7 +248,7 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
                 }
 
                 dbHelper.updateDataMainOff(selectedDate, portionsgroesseNumber,
-                        pT_offAnzahlPrtBrbMain.getText().toString(),
+                        String.valueOf(amount),
                         portionsgroesseLetters, portionsmenge, mainID, pT_offKcalBrbMain.getText().toString(),
                         pT_offCarbsBrbMain.getText().toString(), pT_offFetteBrbMain.getText().toString(),
                         pT_offEiweissBrbMain.getText().toString(), dd_EinheitenBrbMain.getText().toString());
