@@ -1,6 +1,5 @@
 package com.studienarbeit.YourFitnessDiary.Main;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -11,10 +10,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.activity.ComponentDialog;
+import androidx.activity.OnBackPressedCallback;
 
 import com.studienarbeit.YourFitnessDiary.R;
 
-public class ZielSetzenPopup extends Dialog implements View.OnClickListener {
+public class ZielSetzenPopup extends ComponentDialog implements View.OnClickListener {
 
     private TextView eT_taeglichesZiel;
     private Button btn_zielClose, btn_zielSpeichern;
@@ -29,6 +30,13 @@ public class ZielSetzenPopup extends Dialog implements View.OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_popup_ziel_setzen);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                setOnDismissListener(null);
+                cancel();
+            }
+        });
 
         eT_taeglichesZiel = findViewById(R.id.eT_taeglichesZiel);
         btn_zielClose = findViewById(R.id.btn_zielClose);
@@ -70,9 +78,4 @@ public class ZielSetzenPopup extends Dialog implements View.OnClickListener {
         }
 
 
-    @Override
-    public void onBackPressed() {
-        setOnDismissListener(null);
-        cancel();
-    }
 }

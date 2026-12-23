@@ -37,6 +37,7 @@ import com.studienarbeit.YourFitnessDiary.Main.MainActivity;
 import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
+import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -77,6 +78,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_open_food_facts);
+        WindowInsetsHelper.applyToActivity(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

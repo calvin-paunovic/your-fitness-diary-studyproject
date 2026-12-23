@@ -21,6 +21,7 @@ import androidx.activity.OnBackPressedCallback;
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
+import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -52,6 +53,7 @@ public class MainNahrungBearbeitenOFFActivity extends AppCompatActivity implemen
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_bearbeiten_off);
+        WindowInsetsHelper.applyToActivity(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

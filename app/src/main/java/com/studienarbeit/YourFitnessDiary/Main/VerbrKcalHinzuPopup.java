@@ -1,6 +1,5 @@
 package com.studienarbeit.YourFitnessDiary.Main;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,11 +8,13 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.annotation.NonNull;
+import androidx.activity.ComponentDialog;
+import androidx.activity.OnBackPressedCallback;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.R;
 
-public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener {
+public class VerbrKcalHinzuPopup extends ComponentDialog implements View.OnClickListener {
     private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
     private final String selectedDate;
@@ -35,6 +36,13 @@ public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_verbr_kcal_hinzu_popup);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                setOnDismissListener(null);
+                cancel();
+            }
+        });
 
         pT_verbrKcalBeschr = findViewById(R.id.pT_verbrKcalBeschr);
         pT_verbrKcalAnzahl = findViewById(R.id.pT_verbrKcalAnzahl);
@@ -66,9 +74,4 @@ public class VerbrKcalHinzuPopup extends Dialog implements View.OnClickListener 
         dbHelper.addNahrungMainTaet(selectedDate, id, beschreibung, laenge, anzahl, startzeit);
     }
 
-    @Override
-    public void onBackPressed() {
-        setOnDismissListener(null);
-        cancel();
-    }
 }

@@ -36,6 +36,7 @@ import com.studienarbeit.YourFitnessDiary.Main.MainActivity;
 import com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.OpenFoodFactsActivity;
 import com.studienarbeit.YourFitnessDiary.OFFBarcodescanner.ScannerActivity;
 import com.studienarbeit.YourFitnessDiary.R;
+import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -62,6 +63,7 @@ public class NahrungslisteActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nahrungsliste);
+        WindowInsetsHelper.applyToActivity(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

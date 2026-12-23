@@ -1,0 +1,2043 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.5.0" type="conditional_incidents">
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="12"
+            column="5"
+            startOffset="489"
+            endLine="12"
+            endColumn="70"
+            endOffset="554"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="13"
+            column="5"
+            startOffset="560"
+            endLine="13"
+            endColumn="67"
+            endOffset="622"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="23"
+            column="9"
+            startOffset="1030"
+            endLine="23"
+            endColumn="74"
+            endOffset="1095"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="24"
+            column="9"
+            startOffset="1105"
+            endLine="24"
+            endColumn="71"
+            endOffset="1167"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="12"
+            column="5"
+            startOffset="477"
+            endLine="12"
+            endColumn="70"
+            endOffset="542"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="13"
+            column="5"
+            startOffset="548"
+            endLine="13"
+            endColumn="67"
+            endOffset="610"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="23"
+            column="9"
+            startOffset="1018"
+            endLine="23"
+            endColumn="74"
+            endOffset="1083"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="24"
+            column="9"
+            startOffset="1093"
+            endLine="24"
+            endColumn="71"
+            endOffset="1155"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_taet_main.xml"
+            line="10"
+            column="5"
+            startOffset="391"
+            endLine="10"
+            endColumn="70"
+            endOffset="456"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_taet_main.xml"
+            line="11"
+            column="5"
+            startOffset="462"
+            endLine="11"
+            endColumn="67"
+            endOffset="524"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_taet_main.xml"
+            line="22"
+            column="9"
+            startOffset="934"
+            endLine="22"
+            endColumn="74"
+            endOffset="999"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineAmbientShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="23-∞" requiresApi="28-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_taet_main.xml"
+            line="23"
+            column="9"
+            startOffset="1009"
+            endLine="23"
+            endColumn="71"
+            endOffset="1071"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `outlineSpotShadowColor` is only used in API level 28 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="23-∞"/>
+            <api-levels id="requiresApi"
+                value="28-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_add_task_24.xml"
+            line="1"
+            column="45"
+            startOffset="44"
+            endLine="1"
+            endColumn="65"
+            endOffset="64"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_add_task_24.xml"
+            line="4"
+            column="30"
+            startOffset="242"
+            endLine="4"
+            endColumn="50"
+            endOffset="262"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_adjust_24.xml"
+            line="1"
+            column="45"
+            startOffset="44"
+            endLine="1"
+            endColumn="56"
+            endOffset="55"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_adjust_24.xml"
+            line="4"
+            column="30"
+            startOffset="233"
+            endLine="4"
+            endColumn="50"
+            endOffset="253"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_done_24.xml"
+            line="4"
+            column="30"
+            startOffset="229"
+            endLine="4"
+            endColumn="50"
+            endOffset="249"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_local_fire_department_24.xml"
+            line="1"
+            column="45"
+            startOffset="44"
+            endLine="1"
+            endColumn="74"
+            endOffset="73"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_local_fire_department_24.xml"
+            line="4"
+            column="30"
+            startOffset="251"
+            endLine="4"
+            endColumn="50"
+            endOffset="271"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_baseline_local_fire_department_24.xml"
+            line="5"
+            column="30"
+            startOffset="451"
+            endLine="5"
+            endColumn="50"
+            endOffset="471"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_flash_off.xml"
+            line="4"
+            column="30"
+            startOffset="229"
+            endLine="4"
+            endColumn="50"
+            endOffset="249"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_flash_off.xml"
+            line="5"
+            column="30"
+            startOffset="337"
+            endLine="5"
+            endColumn="50"
+            endOffset="357"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_flash_off.xml"
+            line="6"
+            column="30"
+            startOffset="446"
+            endLine="6"
+            endColumn="50"
+            endOffset="466"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_flash_on.xml"
+            line="4"
+            column="30"
+            startOffset="229"
+            endLine="4"
+            endColumn="50"
+            endOffset="249"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_flash_on.xml"
+            line="5"
+            column="30"
+            startOffset="317"
+            endLine="5"
+            endColumn="50"
+            endOffset="337"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_loading_circle.xml"
+            line="8"
+            column="28"
+            startOffset="231"
+            endLine="8"
+            endColumn="48"
+            endOffset="251"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_loading_circle.xml"
+            line="16"
+            column="28"
+            startOffset="643"
+            endLine="16"
+            endColumn="40"
+            endOffset="655"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LockedOrientationActivity"
+        severity="warning"
+        message="Expecting `android:screenOrientation=&quot;unspecified&quot;` or `&quot;fullSensor&quot;` for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices">
+        <fix-attribute
+            description="Set screenOrientation=&quot;fullSensor&quot;"
+            robot="true"
+            independent="true"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="screenOrientation"
+            value="fullSensor"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="64"
+            column="13"
+            startOffset="2574"
+            endLine="64"
+            endColumn="49"
+            endOffset="2610"/>
+        <map>
+            <condition library="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 31">
+        <fix-replace
+            description="Delete tools:targetApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+                startOffset="1144"
+                endOffset="1164"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="27"
+            column="9"
+            startOffset="1144"
+            endLine="27"
+            endColumn="29"
+            endOffset="1164"/>
+        <map>
+            <condition minGE="31-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="KeyboardInaccessibleWidget"
+        severity="warning"
+        message="&apos;clickable&apos; attribute found, please also add &apos;focusable&apos;">
+        <fix-attribute
+            description="Set focusable=&quot;true&quot;"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="focusable"
+            value="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="34"
+            column="13"
+            startOffset="1498"
+            endLine="34"
+            endColumn="37"
+            endOffset="1522"/>
+        <map>
+            <condition minLT="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main_bearbeiten_off.xml"
+            line="171"
+            column="30"
+            startOffset="7870"
+            endLine="171"
+            endColumn="50"
+            endOffset="7890"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="88"
+            column="18"
+            startOffset="3883"
+            endLine="88"
+            endColumn="26"
+            endOffset="3891"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_offbearbeiten.xml"
+            line="171"
+            column="30"
+            startOffset="7874"
+            endLine="171"
+            endColumn="50"
+            endOffset="7894"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_open_food_facts.xml"
+            line="234"
+            column="26"
+            startOffset="9822"
+            endLine="234"
+            endColumn="46"
+            endOffset="9842"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="181"
+            column="22"
+            startOffset="7742"
+            endLine="181"
+            endColumn="42"
+            endOffset="7762"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="207"
+            column="22"
+            startOffset="9066"
+            endLine="207"
+            endColumn="30"
+            endOffset="9074"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="240"
+            column="22"
+            startOffset="10570"
+            endLine="240"
+            endColumn="30"
+            endOffset="10578"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="274"
+            column="22"
+            startOffset="12127"
+            endLine="274"
+            endColumn="30"
+            endOffset="12135"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="80"
+            column="21"
+            startOffset="3494"
+            endLine="80"
+            endColumn="40"
+            endOffset="3513"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingRight` you should probably also define `paddingLeft` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="115"
+            column="21"
+            startOffset="5274"
+            endLine="115"
+            endColumn="41"
+            endOffset="5294"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="156"
+            column="25"
+            startOffset="6539"
+            endLine="156"
+            endColumn="44"
+            endOffset="6558"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="215"
+            column="25"
+            startOffset="9508"
+            endLine="215"
+            endColumn="44"
+            endOffset="9527"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="248"
+            column="25"
+            startOffset="11010"
+            endLine="248"
+            endColumn="44"
+            endOffset="11029"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="282"
+            column="25"
+            startOffset="12569"
+            endLine="282"
+            endColumn="44"
+            endOffset="12588"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="316"
+            column="25"
+            startOffset="14135"
+            endLine="316"
+            endColumn="44"
+            endOffset="14154"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="351"
+            column="25"
+            startOffset="15765"
+            endLine="351"
+            endColumn="44"
+            endOffset="15784"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;35dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;35dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main.xml"
+            line="478"
+            column="13"
+            startOffset="20633"
+            endLine="478"
+            endColumn="39"
+            endOffset="20659"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main.xml"
+            line="493"
+            column="17"
+            startOffset="21182"
+            endLine="493"
+            endColumn="42"
+            endOffset="21207"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main.xml"
+            line="503"
+            column="17"
+            startOffset="21637"
+            endLine="503"
+            endColumn="42"
+            endOffset="21662"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main.xml"
+            line="513"
+            column="17"
+            startOffset="22093"
+            endLine="513"
+            endColumn="42"
+            endOffset="22118"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;35dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;35dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main.xml"
+            line="541"
+            column="13"
+            startOffset="23219"
+            endLine="541"
+            endColumn="39"
+            endOffset="23245"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_main_bearbeiten_off.xml"
+            line="168"
+            column="29"
+            startOffset="7742"
+            endLine="168"
+            endColumn="54"
+            endOffset="7767"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;10dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="80"
+            column="21"
+            startOffset="3494"
+            endLine="80"
+            endColumn="40"
+            endOffset="3513"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Use &quot;`start`&quot; instead of &quot;`left`&quot; to ensure correct behavior in right-to-left locales">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="112"
+            column="38"
+            startOffset="5145"
+            endLine="112"
+            endColumn="49"
+            endOffset="5156"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingRight` with `android:paddingEnd=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingEnd=&quot;10dp&quot;"
+            oldString="paddingRight"
+            replacement="paddingEnd"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main_popup_ziel_setzen.xml"
+            line="115"
+            column="21"
+            startOffset="5274"
+            endLine="115"
+            endColumn="41"
+            endOffset="5294"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_nahrung_erstellen.xml"
+            line="222"
+            column="29"
+            startOffset="10541"
+            endLine="222"
+            endColumn="54"
+            endOffset="10566"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_nahrungsliste.xml"
+            line="105"
+            column="21"
+            startOffset="4550"
+            endLine="105"
+            endColumn="46"
+            endOffset="4575"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_offbearbeiten.xml"
+            line="168"
+            column="29"
+            startOffset="7746"
+            endLine="168"
+            endColumn="54"
+            endOffset="7771"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_open_food_facts.xml"
+            line="231"
+            column="25"
+            startOffset="9702"
+            endLine="231"
+            endColumn="50"
+            endOffset="9727"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;5dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_verbr_kcal_hinzu_popup.xml"
+            line="79"
+            column="17"
+            startOffset="3204"
+            endLine="79"
+            endColumn="43"
+            endOffset="3230"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/activity_verbr_kcal_hinzu_popup.xml"
+            line="97"
+            column="17"
+            startOffset="3916"
+            endLine="97"
+            endColumn="42"
+            endOffset="3941"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;15dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;15dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="156"
+            column="25"
+            startOffset="6539"
+            endLine="156"
+            endColumn="44"
+            endOffset="6558"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="164"
+            column="25"
+            startOffset="6923"
+            endLine="164"
+            endColumn="50"
+            endOffset="6948"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;5dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="215"
+            column="25"
+            startOffset="9508"
+            endLine="215"
+            endColumn="44"
+            endOffset="9527"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="223"
+            column="25"
+            startOffset="9856"
+            endLine="223"
+            endColumn="50"
+            endOffset="9881"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;5dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="248"
+            column="25"
+            startOffset="11010"
+            endLine="248"
+            endColumn="44"
+            endOffset="11029"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="256"
+            column="25"
+            startOffset="11359"
+            endLine="256"
+            endColumn="50"
+            endOffset="11384"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;5dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="282"
+            column="25"
+            startOffset="12569"
+            endLine="282"
+            endColumn="44"
+            endOffset="12588"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="290"
+            column="25"
+            startOffset="12919"
+            endLine="290"
+            endColumn="50"
+            endOffset="12944"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;5dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="316"
+            column="25"
+            startOffset="14135"
+            endLine="316"
+            endColumn="44"
+            endOffset="14154"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="325"
+            column="25"
+            startOffset="14549"
+            endLine="325"
+            endColumn="50"
+            endOffset="14574"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;5dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="351"
+            column="25"
+            startOffset="15765"
+            endLine="351"
+            endColumn="44"
+            endOffset="15784"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="360"
+            column="25"
+            startOffset="16180"
+            endLine="360"
+            endColumn="50"
+            endOffset="16205"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;5dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="393"
+            column="17"
+            startOffset="17299"
+            endLine="393"
+            endColumn="43"
+            endOffset="17325"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;0dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;0dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/main_kcalrechner_popup.xml"
+            line="415"
+            column="17"
+            startOffset="18229"
+            endLine="415"
+            endColumn="42"
+            endOffset="18254"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="49"
+            column="17"
+            startOffset="2155"
+            endLine="49"
+            endColumn="42"
+            endOffset="2180"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;3dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;3dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="93"
+            column="17"
+            startOffset="3855"
+            endLine="93"
+            endColumn="42"
+            endOffset="3880"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;3dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;3dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="142"
+            column="17"
+            startOffset="5792"
+            endLine="142"
+            endColumn="42"
+            endOffset="5817"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;3dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;3dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="175"
+            column="17"
+            startOffset="7024"
+            endLine="175"
+            endColumn="42"
+            endOffset="7049"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;3dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;3dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_main.xml"
+            line="208"
+            column="17"
+            startOffset="8261"
+            endLine="208"
+            endColumn="42"
+            endOffset="8286"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="103"
+            column="17"
+            startOffset="4248"
+            endLine="103"
+            endColumn="42"
+            endOffset="4273"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="113"
+            column="17"
+            startOffset="4640"
+            endLine="113"
+            endColumn="42"
+            endOffset="4665"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="122"
+            column="17"
+            startOffset="5000"
+            endLine="122"
+            endColumn="42"
+            endOffset="5025"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_nahrungsliste.xml"
+            line="132"
+            column="17"
+            startOffset="5401"
+            endLine="132"
+            endColumn="42"
+            endOffset="5426"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;10dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout-xhdpi/recyclerview_taet_main.xml"
+            line="29"
+            column="13"
+            startOffset="1252"
+            endLine="29"
+            endColumn="38"
+            endOffset="1277"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+</incidents>

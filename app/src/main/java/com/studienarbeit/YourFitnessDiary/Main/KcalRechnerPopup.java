@@ -1,6 +1,5 @@
 package com.studienarbeit.YourFitnessDiary.Main;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.database.Cursor;
 import android.os.Bundle;
@@ -17,6 +16,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.activity.ComponentDialog;
+import androidx.activity.OnBackPressedCallback;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
@@ -24,7 +25,7 @@ import com.studienarbeit.YourFitnessDiary.R;
 
 import java.util.Locale;
 
-public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
+public class KcalRechnerPopup extends ComponentDialog implements View.OnClickListener {
 
     private final String selectedDate;
 
@@ -51,6 +52,13 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main_kcalrechner_popup);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                setOnDismissListener(null);
+                cancel();
+            }
+        });
 
         btn_mainPopupClose = findViewById(R.id.btn_mainPopupClose);
         sportEt = findViewById(R.id.sportEt);
@@ -200,9 +208,4 @@ public class KcalRechnerPopup extends Dialog implements View.OnClickListener {
         }
     }
 
-    @Override
-    public void onBackPressed() {
-        setOnDismissListener(null);
-        cancel();
-    }
 }

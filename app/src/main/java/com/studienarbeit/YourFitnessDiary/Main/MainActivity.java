@@ -31,6 +31,7 @@ import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
 import com.studienarbeit.YourFitnessDiary.Adapter.TaetigkeitenlisteAdapter;
+import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
 import java.util.ArrayList;
 import java.text.ParseException;
@@ -68,6 +69,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        WindowInsetsHelper.applyToActivity(this);
         dbHelper = new DBHelper(this);
         String today = DBHelper.getTodayDate();
         selectedDate = savedInstanceState == null

@@ -17,6 +17,7 @@ import androidx.activity.OnBackPressedCallback;
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
+import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
 import java.text.DecimalFormat;
 
@@ -41,6 +42,7 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nahrung_erstellen);
+        WindowInsetsHelper.applyToActivity(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

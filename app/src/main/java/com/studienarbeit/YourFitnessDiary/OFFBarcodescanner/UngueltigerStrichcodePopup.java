@@ -1,6 +1,5 @@
 package com.studienarbeit.YourFitnessDiary.OFFBarcodescanner;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,11 +7,13 @@ import android.view.View;
 import android.widget.Button;
 
 import androidx.annotation.NonNull;
+import androidx.activity.ComponentDialog;
+import androidx.activity.OnBackPressedCallback;
 
 import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
 import com.studienarbeit.YourFitnessDiary.R;
 
-public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickListener {
+public class UngueltigerStrichcodePopup extends ComponentDialog implements View.OnClickListener {
     private final String selectedDate;
 
     public UngueltigerStrichcodePopup(@NonNull Context context, String selectedDate) {
@@ -24,6 +25,12 @@ public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickLi
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ungueltiger_strichcode_pop_up);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                returnToNahrungsliste();
+            }
+        });
 
         Button btn_ungueltigerStrichcodePopupZurueck = findViewById(R.id.btn_ungueltigerStrichcodePopupZurueck);
         btn_ungueltigerStrichcodePopupZurueck.setOnClickListener(this);
@@ -33,14 +40,11 @@ public class UngueltigerStrichcodePopup extends Dialog implements View.OnClickLi
 
     public void onClick(View v) {
         if (v.getId() == R.id.btn_ungueltigerStrichcodePopupZurueck) {
-            Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
-            intent.putExtra("selectedDate", selectedDate);
-            getContext().startActivity(intent);
+            returnToNahrungsliste();
         }
     }
 
-    @Override
-    public void onBackPressed() {
+    private void returnToNahrungsliste() {
         Intent intent = new Intent(getContext(), NahrungslisteActivity.class);
         intent.putExtra("selectedDate", selectedDate);
         getContext().startActivity(intent);

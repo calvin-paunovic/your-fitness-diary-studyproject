@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="Durchschnitt">#AADBFF</color>
+    <color name="background_theme_color">#FF333333</color>
+    <color name="blue">#00AEFF</color>
+    <color name="dark_theme">#333333</color>
+    <color name="green_general">#43e97b</color>
+    <color name="grey_hint">#666666</color>
+    <color name="grey_hint_25">#808080</color>
+    <color name="light_grey">#666666</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="YourFitnessDiary">YourFitnessDiary</string>
+    <string name="off_data_source">Quelle &amp; Lizenz</string>
+    <string name="off_reload">Neu laden</string>
+    <string name="off_source_message">Produktdaten stammen von Open Food Facts und stehen unter ODbL 1.0. Einzelne Inhalte können unter DbCL und Produktbilder ggf. unter CC BY-SA stehen.\n\nQuelle: https://world.openfoodfacts.org/\nLizenz: https://opendatacommons.org/licenses/odbl/</string>
+    <style name="Theme.YourFitnessDiary" parent="Theme.MaterialComponents.Bridge">
+        
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/light_grey</item>
+        <item name="colorOnPrimary">@color/white</item>
+        
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/white</item>
+        
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        
+    </style>
+</resources>
