@@ -7,7 +7,7 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.studienarbeit.YourFitnessDiary'
+        applicationId 'de.paunovic.yourfitnessdiary'
         minSdk 23
         targetSdk 36
         versionCode 1

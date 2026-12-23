@@ -1,5 +1,5 @@
 <resources>
-    <string name="YourFitnessDiary">YourFitnessDiary</string>/>
+    <string name="YourFitnessDiary">FitnessDiary</string>
     <string name="off_data_source">Quelle &amp; Lizenz</string>
     <string name="off_reload">Neu laden</string>
     <string name="off_source_message">Produktdaten stammen von Open Food Facts und stehen unter ODbL 1.0. Einzelne Inhalte können unter DbCL und Produktbilder ggf. unter CC BY-SA stehen.\n\nQuelle: https://world.openfoodfacts.org/\nLizenz: https://opendatacommons.org/licenses/odbl/</string>

@@ -177,7 +177,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         // Gesamtkaloriendifferenz berechnen und anzeigen (ist GONE)
         String kcalVerbrauch = tVmain_kcalverbrauch.getText().toString().trim();
         double kcaldifferenzD = 0;
-        if (kcalVerbrauch.length() > 0) {
+        if (!kcalVerbrauch.isEmpty()) {
             kcaldifferenzD = (Double.parseDouble(kcalKonsum) - Double.parseDouble(kcalVerbrauch));
         }
         kcaldifferenzD = Math.round(kcaldifferenzD * 100.0) / 100.0;

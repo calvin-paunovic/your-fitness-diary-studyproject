@@ -35,7 +35,6 @@ public class KcalRechnerPopup extends ComponentDialog implements View.OnClickLis
     }
 
     private static final String TAG = "creation";
-    private static final String TEST = "Test";
 
     private Button btn_mainPopupClose, btn_mainPopupSpeichern;
     private EditText gewichtEt, alterEt, groesseEt;

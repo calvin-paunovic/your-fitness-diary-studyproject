@@ -54,7 +54,6 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
     private static final String ODBL_URL = "https://opendatacommons.org/licenses/odbl/";
 
     public final String TAG = "creation";
-    public final String TEST = "test";
 
     private TextView tV_offTopic, pT_offKcal, pT_offCarbs, pT_offFette, pT_offEiweiss, pT_offMarke;
     private TextView tV_offDataSource, tV_offNeuLaden;
@@ -260,7 +259,6 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
 
 
     private void openFoodFactsJSONRequest(OpenFoodFactsCallback callback, boolean forceRefresh) {
-        //barcode = "8712429350100";
 
         /*https://jsonformatter.org/json-viewer
         https://world.openfoodfacts.org/api/v2/product/*/
@@ -372,8 +370,7 @@ public class OpenFoodFactsActivity extends AppCompatActivity implements View.OnC
                 if (headers == null || headers.equals(Collections.emptyMap())) {
                     headers = new HashMap<>();
                 }
-                // Schlüssel = "User-Agent", Wert = "YourFitnessDiary (Study work) - Android - Version 1.0"
-                headers.put("User-Agent", "YourFitnessDiary (Study work) - Android - Version 1.0");
+                headers.put("User-Agent", "FitnessDiary/1.0 (calvin.paunovic@web.de)");
                 return headers;
             }
         };
