@@ -12,7 +12,6 @@ import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -46,42 +45,24 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private static final String STATE_LAST_TODAY_DATE = "lastTodayDate";
     private DBHelper dbHelper;
 
-    private TextView tVmain_carbs, tVmain_fette, tVmain_eiweiss, tVmain_KcalGes, tV_kcalUebrig;
-    private Button btn_Nahrunghinzu, btn_verbrKcalHinzu;
+    private TextView tVmain_KcalGes;
     private RecyclerView rV_main, rV_TaetigkeitenMain;
-    private ArrayList<GetterSetterNahrungsmittel> nahrungList= new ArrayList<>();
+    private final ArrayList<GetterSetterNahrungsmittel> nahrungList = new ArrayList<>();
     private MainAdapter mainAdapter;
     private TaetigkeitenlisteAdapter taetigkeitenlisteAdapter;
-    private ArrayList<GetterSetterTaetigkeiten> taetigkeitenlist = new ArrayList<>();
-    private ImageView imgV_kcalRechner, imgV_ziel;
-    private LinearLayout layout_emptyDataMain;
-    private ScrollView scrollview_main;
-    private TextView tVmain_kcalverbrauch, tVmain_differenz, tvSelectedDate, tvWeekBalance;
-    private TextView tvPreviousDate, tvNextDate;
+    private final ArrayList<GetterSetterTaetigkeiten> taetigkeitenlist = new ArrayList<>();
+    private TextView tVmain_kcalverbrauch, tvSelectedDate;
 
     // Für Nährwerterechner
     private String kcalKonsum;
-    private String carbs;
-    private String fette;
-    private String eiweiss;
-    private String kcalVerbrauch;
-    private String kcaldifferenz;
-    double[] kalorienArray, carbsArray, fetteArray, eiweissArray, portionenArray;
-    double kcaldifferenzD = 0;
-    double uebrigeKcalD = 0;
 
     // Für passiven Verbrauchsrechner:
-    private String idUd="null", geschlechtS="null", gewichtS="null", alterS="null", groesseS="null",
-            kalorienzufuhrS="null", sportS="null";
-    double gewichtD, alterD, groesseD, kalorienzufuhrD, sportD, ergebnisD;
+    private String geschlechtS="null", gewichtS="null", alterS="null", groesseS="null";
 
     private TextView tV_ziel;
     private String selectedDate;
     private String lastTodayDate;
     private String selectedWeight;
-
-    private static final String TAG = "creation";
-    String ziel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,24 +82,16 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             actionBar.hide();
         }
         tV_ziel = findViewById(R.id.tV_ziel);
-        tV_kcalUebrig = findViewById(R.id.tV_kcalUebrig);
-        imgV_ziel = findViewById(R.id.imgV_ziel);
+        ImageView imgV_ziel = findViewById(R.id.imgV_ziel);
         tvSelectedDate = findViewById(R.id.tv_selectedDate);
-        tvWeekBalance = findViewById(R.id.tv_weekBalance);
-        tvPreviousDate = findViewById(R.id.tv_previousDate);
-        tvNextDate = findViewById(R.id.tv_nextDate);
-        scrollview_main = findViewById(R.id.scrollview_main);
-        layout_emptyDataMain = findViewById(R.id.layout_emptyDataMain);
-        tVmain_differenz = findViewById(R.id.tVmain_differenz);
-        tVmain_carbs = findViewById(R.id.tVmain_carbs);
-        tVmain_fette = findViewById(R.id.tVmain_fette);
-        tVmain_eiweiss = findViewById(R.id.tVmain_eiweiss);
+        TextView tvPreviousDate = findViewById(R.id.tv_previousDate);
+        TextView tvNextDate = findViewById(R.id.tv_nextDate);
         tVmain_KcalGes = findViewById(R.id.tVmain_KcalGes);
-        btn_Nahrunghinzu = findViewById(R.id.btnMain_Nahrunghinzu);
+        Button btn_Nahrunghinzu = findViewById(R.id.btnMain_Nahrunghinzu);
         rV_main = findViewById(R.id.rV_main);
         rV_TaetigkeitenMain = findViewById(R.id.rV_TaetigkeitenMain);
-        btn_verbrKcalHinzu = findViewById(R.id.btn_verbrKcalHinzu);
-        imgV_kcalRechner = findViewById(R.id.imgV_kcalRechner);
+        Button btn_verbrKcalHinzu = findViewById(R.id.btn_verbrKcalHinzu);
+        ImageView imgV_kcalRechner = findViewById(R.id.imgV_kcalRechner);
         tVmain_kcalverbrauch = findViewById(R.id.tVmain_kcalverbrauch);
         imgV_ziel.setOnClickListener(this);
         btn_verbrKcalHinzu.setOnClickListener(this);
@@ -151,13 +124,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         int s = 0;
         if (cursor3.moveToFirst()) {
             do {
-                idUd = cursor3.getString(0); // ID
                 geschlechtS = cursor3.getString(1); // geschlecht
                 gewichtS = cursor3.getString(2); // gewicht
                 alterS = cursor3.getString(3); // alter
                 groesseS = cursor3.getString(4); // groesse
-                kalorienzufuhrS = cursor3.getString(5); // kalorienzufuhr
-                sportS = cursor3.getString(6); // sport
                 s++;
             } while (cursor3.moveToNext());
         }
@@ -169,25 +139,24 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             gewichtS = "80";
             alterS = "25";
             groesseS = "180";
-            kalorienzufuhrS = "0";
-            sportS = "0";
         }
         //  Alle Strings zu Double konvertieren
-        gewichtD = Double.parseDouble(selectedWeight == null ? gewichtS : selectedWeight);
-        alterD = Double.parseDouble(alterS);
-        groesseD = Double.parseDouble(groesseS);
-        kalorienzufuhrD = Double.parseDouble(kcalKonsum);
+        double gewichtD = Double.parseDouble(selectedWeight == null ? gewichtS : selectedWeight);
+        double alterD = Double.parseDouble(alterS);
+        double groesseD = Double.parseDouble(groesseS);
+        double kalorienzufuhrD = Double.parseDouble(kcalKonsum);
         // Aktivitäten von Datenbank abfragen und aufsummieren
         String[] sportA = dbHelper.getAllVerbrKcalMainTaet(selectedDate);
-        sportD = 0.0;
+        double sportD = 0.0;
         for (String value : sportA) {
             double num = Double.parseDouble(value);
             sportD += num;
         }
-        sportS = String.valueOf(sportD);
+        String sportS = String.valueOf(sportD);
         sportD = Double.parseDouble(sportS);
 
         // Formeln zur Berechnung des Gesamtverbrauchs
+        double ergebnisD = 0;
         if (geschlechtS.equals("Männlich")) {
             ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) + 5
                     + kalorienzufuhrD / 10 + sportD;
@@ -204,12 +173,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     // Bedingungen: Kalorienverbrauch (Display), Zielkaloriendifferenz (Display), Kalorienkonsum (onCreate)
     private void kaloriendifferenzenrechner() {
         // Gesamtkaloriendifferenz berechnen und anzeigen (ist GONE)
-        kcalVerbrauch = tVmain_kcalverbrauch.getText().toString().trim();
+        String kcalVerbrauch = tVmain_kcalverbrauch.getText().toString().trim();
+        double kcaldifferenzD = 0;
         if (kcalVerbrauch.length() > 0) {
             kcaldifferenzD = (Double.parseDouble(kcalKonsum) - Double.parseDouble(kcalVerbrauch));
         }
         kcaldifferenzD = Math.round(kcaldifferenzD * 100.0) / 100.0;
-        kcaldifferenz = String.valueOf(kcaldifferenzD);
+        String kcaldifferenz = String.valueOf(kcaldifferenzD);
+        TextView tVmain_differenz = findViewById(R.id.tVmain_differenz);
+        TextView tV_kcalUebrig = findViewById(R.id.tV_kcalUebrig);
         tVmain_differenz.setText(kcaldifferenz);
         if (tVmain_differenz.getText().toString().equals("0.0")) {
             tVmain_differenz.setText("0");
@@ -225,7 +197,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             double zielDiffD = Double.parseDouble(zielDiff);
 
             // Noch zu essen
-            uebrigeKcalD = Double.parseDouble(kcalVerbrauch) + zielDiffD - Double.parseDouble(kcalKonsum);
+            double uebrigeKcalD = Double.parseDouble(kcalVerbrauch) + zielDiffD - Double.parseDouble(kcalKonsum);
             uebrigeKcalD = Math.round(uebrigeKcalD * 100.0) / 100.0;
             tV_kcalUebrig.setText(String.valueOf(uebrigeKcalD));
         } else {
@@ -281,7 +253,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     // Variable von MainPopupZielSetzen.class empfangen
                     SharedPreferences prefs = MainActivity.this.getSharedPreferences
                             ("MyPrefs.MainPopupZielSetzen", MainActivity.MODE_PRIVATE);
-                    ziel = prefs.getString("schlüsselZiel", "nichts");
+                    String ziel = prefs.getString("schlüsselZiel", "nichts");
                     tV_ziel.setText(ziel);
 
                     String maxID = dbHelper.getMaxIdUserdata();
@@ -445,12 +417,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private void readNaehrwerteAndSet() {
         // Nährwerte und ProPortion ablesen
+        double[] kalorienArray;
+        double[] carbsArray;
+        double[] fetteArray;
+        double[] eiweissArray;
         try (Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate)) {
             kalorienArray = new double[cursor.getCount()];  // getCount() = Länge von size of cursor
             carbsArray = new double[cursor.getCount()];
             fetteArray = new double[cursor.getCount()];
             eiweissArray = new double[cursor.getCount()];
-            portionenArray = new double[cursor.getCount()];
             int i = 0;
             if (cursor.moveToFirst()) {
                 do {
@@ -459,17 +434,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                     carbsArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(1), 0);
                     fetteArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(2), 0);
                     eiweissArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(3), 0);
-                    portionenArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(4), 0);
                     i++;
                 } while (cursor.moveToNext());
             }
         }
 
         kcalKonsum = sumAndFormat(kalorienArray);
-        carbs = sumAndFormat(carbsArray);
-        fette = sumAndFormat(fetteArray);
-        eiweiss = sumAndFormat(eiweissArray);
+        String carbs = sumAndFormat(carbsArray);
+        String fette = sumAndFormat(fetteArray);
+        String eiweiss = sumAndFormat(eiweissArray);
 
+        TextView tVmain_carbs = findViewById(R.id.tVmain_carbs);
+        TextView tVmain_fette = findViewById(R.id.tVmain_fette);
+        TextView tVmain_eiweiss = findViewById(R.id.tVmain_eiweiss);
         tVmain_KcalGes.setText(kcalKonsum);
         tVmain_carbs.setText(carbs);
         tVmain_fette.setText(fette);
@@ -477,6 +454,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void createDummyUser() {
+        String TAG = "creation";
         SharedPreferences prefs = MainActivity.this.getSharedPreferences
                 ("MyPrefs.MainCustomPopupFirstStart19", Context.MODE_PRIVATE);
         boolean addUserdataLeer = prefs.getBoolean("addUserdataLeer", true);  // true, wenn kein Wert in "addUserdata" gefunden
@@ -548,10 +526,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void updateEmptyState() {
+        LinearLayout layout_emptyDataMain = findViewById(R.id.layout_emptyDataMain);
         layout_emptyDataMain.setVisibility(nahrungList.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void updateWeekBalance() {
+        TextView tvWeekBalance = findViewById(R.id.tv_weekBalance);
         Calendar start = calendarForDate(selectedDate);
         start.add(Calendar.DAY_OF_MONTH, -6);
         String startDate = formatDate(start);
