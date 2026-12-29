@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_margin="10dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/fd_bg_dialog"
+    android:padding="@dimen/fd_card_padding"
     tools:context=".Main.ZielSetzenPopup">
-
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,53 +19,44 @@
         <TextView
             android:id="@+id/textView19"
             android:layout_width="match_parent"
-            android:layout_height="35dp"
-            android:layout_gravity="center"
-            android:background="@drawable/bg_maintopic"
-            android:foregroundGravity="center"
-            android:gravity="center"
+            android:layout_height="wrap_content"
             android:text="Ziel setzen"
-            android:textColor="@color/white"
-            android:textSize="18dp"
-            android:textStyle="bold"
-            tools:ignore="TouchTargetSizeCheck" />
+            android:textColor="@color/fd_text_primary"
+            android:textSize="@dimen/fd_text_title"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/textView126"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="10dp"
-            android:gravity="center"
-            android:text="Bestimme hier deinen täglichen Kalorienüberschuss oder Kaloriendefizit."
-            android:textColor="@color/white"
-            android:textSize="16dp" />
+            android:layout_marginTop="@dimen/fd_gap_md"
+            android:text="Bestimme hier deinen täglichen Kalorienüberschuss oder dein Kaloriendefizit."
+            android:textColor="@color/fd_text_secondary"
+            android:textSize="@dimen/fd_text_body" />
 
         <TextView
             android:id="@+id/textview4527"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="10dp"
-            android:gravity="center"
-            android:text="Hinweis: 1kg Köperfett entspechen 7000 Kcal. Dementsprechen würdest du bei einem leichten Kaloriendefizit von 200 Kcal pro Tag in 35 Tagen 1kg Körperfett verlieren."
-            android:textColor="@color/white"
-            android:textSize="16dp" />
+            android:layout_marginTop="@dimen/fd_gap_sm"
+            android:text="1 kg Körperfett entspricht ca. 7.000 kcal. Gib ein Defizit mit Minuszeichen ein (z. B. −200 kcal); ein Überschuss ist positiv."
+            android:textColor="@color/fd_text_secondary"
+            android:textSize="@dimen/fd_text_caption" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="30dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/fd_gap_lg"
+            android:layout_marginBottom="@dimen/fd_gap_lg">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_rounded_green"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fd_bg_input"
+                android:minHeight="@dimen/fd_touch_min"
+                android:paddingStart="@dimen/fd_gap_md"
+                android:paddingEnd="@dimen/fd_gap_md"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -75,12 +64,11 @@
                 <TextView
                     android:id="@+id/textView172"
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:gravity="center"
-                    android:paddingLeft="10dp"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/eT_taeglichesZiel"
                     android:text="Ziel"
-                    android:textColor="@color/white"
-                    android:textSize="18dp"
+                    android:textColor="@color/fd_text_secondary"
+                    android:textSize="@dimen/fd_text_body"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -88,105 +76,67 @@
                 <EditText
                     android:id="@+id/eT_taeglichesZiel"
                     android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_rounded_transparent"
-                    android:gravity="center"
-                    android:paddingLeft="5dp"
-                    android:paddingRight="5dp"
-                    android:text="0"
-                    android:textColor="@color/white"
-                    android:textSize="20dp"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@android:color/transparent"
+                    android:gravity="end|center_vertical"
                     android:inputType="numberSigned"
+                    android:paddingStart="@dimen/fd_gap_sm"
+                    android:paddingEnd="@dimen/fd_gap_sm"
+                    android:text="0"
+                    android:textColor="@color/fd_text_primary"
+                    android:textSize="@dimen/fd_text_body"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/tV_differenzZiel32"
                     app:layout_constraintStart_toEndOf="@+id/textView172"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+                    tools:ignore="SpeakableTextPresentCheck" />
 
                 <TextView
                     android:id="@+id/tV_differenzZiel32"
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    android:gravity="center|left"
-                    android:hint="Ziel"
-                    android:inputType="numberSigned"
-                    android:paddingRight="10dp"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:gravity="center_vertical"
                     android:text="kcal"
-                    android:textColor="@color/white"
-                    android:textColorHint="@color/grey_hint"
-                    android:textSize="20dp"
+                    android:textColor="@color/fd_text_secondary"
+                    android:textSize="@dimen/fd_text_body"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <Space
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_zielClose"
-                android:layout_width="wrap_content"
+                style="@style/FdButton.Text"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-
-                android:layout_gravity="center"
-
-                android:layout_marginStart="20dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_general"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
                 android:text="Zurück"
-                android:textAllCaps="false"
-                android:textColor="@color/green_general"
-                android:textSize="14dp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:textSize="@dimen/fd_text_body"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="@dimen/fd_radius_button"
+                app:strokeColor="@android:color/transparent"
+                app:strokeWidth="0dp" />
 
-            <Space
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_zielSpeichern"
-                android:layout_width="wrap_content"
+                style="@style/FdButton.Primary"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/fd_gap_sm"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_general"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
                 android:text="Speichern"
-                android:textAllCaps="false"
-                android:textColor="@color/green_general"
-                android:textSize="14dp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <Space
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
+                android:textSize="@dimen/fd_text_body"
+                app:backgroundTint="@color/fd_primary"
+                app:cornerRadius="@dimen/fd_radius_button"
+                app:strokeColor="@color/fd_primary"
+                app:strokeWidth="0dp" />
         </LinearLayout>
-
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

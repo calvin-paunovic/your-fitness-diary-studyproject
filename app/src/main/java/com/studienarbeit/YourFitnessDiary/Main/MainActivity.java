@@ -1,604 +1,366 @@
 package com.studienarbeit.YourFitnessDiary.Main;
 
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.database.Cursor;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
-import android.widget.Button;
-import android.widget.DatePicker;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
 
-import android.app.DatePickerDialog;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.studienarbeit.YourFitnessDiary.DBHelper;
-import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterNahrungsmittel;
-import com.studienarbeit.YourFitnessDiary.GetterSetter.GetterSetterTaetigkeiten;
-import com.studienarbeit.YourFitnessDiary.Adapter.MainAdapter;
-import com.studienarbeit.YourFitnessDiary.Nahrungsliste.NahrungslisteActivity;
-import com.studienarbeit.YourFitnessDiary.NumericUtils;
 import com.studienarbeit.YourFitnessDiary.R;
-import com.studienarbeit.YourFitnessDiary.Adapter.TaetigkeitenlisteAdapter;
 import com.studienarbeit.YourFitnessDiary.WindowInsetsHelper;
 
-import java.util.ArrayList;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Locale;
-import java.util.TimeZone;
+public class MainActivity extends AppCompatActivity {
+    public static final String EXTRA_SELECTED_DATE = "selectedDate";
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener {
-    private static final String EXTRA_SELECTED_DATE = "selectedDate";
     private static final String STATE_SELECTED_DATE = "selectedDate";
     private static final String STATE_LAST_TODAY_DATE = "lastTodayDate";
-    private DBHelper dbHelper;
+    private static final String STATE_ACTIVE_TAB = "activeTab";
+    private static final String TAG_DIARY = "tab_tagebuch";
+    private static final String TAG_HISTORY = "tab_verlauf";
+    private static final String TAG_GOAL = "tab_ziel";
+    private static final long EXIT_FADE_DURATION_MS = 90L;
+    private static final long ENTER_FADE_DURATION_MS = 170L;
+    private static final Interpolator TAB_INTERPOLATOR =
+            new PathInterpolator(0.4f, 0f, 0.2f, 1f);
 
-    private TextView tVmain_KcalGes;
-    private RecyclerView rV_main, rV_TaetigkeitenMain;
-    private final ArrayList<GetterSetterNahrungsmittel> nahrungList = new ArrayList<>();
-    private MainAdapter mainAdapter;
-    private TaetigkeitenlisteAdapter taetigkeitenlisteAdapter;
-    private final ArrayList<GetterSetterTaetigkeiten> taetigkeitenlist = new ArrayList<>();
-    private TextView tVmain_kcalverbrauch, tvSelectedDate;
-
-    // Für Nährwerterechner
-    private String kcalKonsum;
-
-    // Für passiven Verbrauchsrechner:
-    private String geschlechtS="null", gewichtS="null", alterS="null", groesseS="null";
-
-    private TextView tV_ziel;
+    private BottomNavigationView bottomNavigation;
     private String selectedDate;
     private String lastTodayDate;
-    private String selectedWeight;
+    private int activeTabId = R.id.navigation_diary;
+    private int displayedTabId = R.id.navigation_diary;
+    private int pendingTabId = View.NO_ID;
+    private int transitionGeneration;
+    private boolean diaryDirty = true;
+    private boolean historyDirty = true;
+    private boolean goalDirty = true;
+
+    private TagebuchFragment diaryFragment;
+    private VerlaufFragment historyFragment;
+    private KalorienzielFragment goalFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.hide();
+        }
+        setContentView(R.layout.activity_main_host);
+        bottomNavigation = findViewById(R.id.bottom_navigation);
         WindowInsetsHelper.applyToActivity(this);
-        dbHelper = new DBHelper(this);
+
         String today = DBHelper.getTodayDate();
         selectedDate = savedInstanceState == null
-                ? getIntent().getStringExtra(EXTRA_SELECTED_DATE) : savedInstanceState.getString(STATE_SELECTED_DATE);
+                ? getIntent().getStringExtra(EXTRA_SELECTED_DATE)
+                : savedInstanceState.getString(STATE_SELECTED_DATE);
         if (!isValidDate(selectedDate)) {
             selectedDate = today;
         }
         lastTodayDate = savedInstanceState == null
                 ? today : savedInstanceState.getString(STATE_LAST_TODAY_DATE, today);
-        ActionBar actionBar = getSupportActionBar();
-        if (actionBar != null) {
-            actionBar.hide();
+        if (savedInstanceState != null) {
+            activeTabId = savedInstanceState.getInt(STATE_ACTIVE_TAB, R.id.navigation_diary);
         }
-        tV_ziel = findViewById(R.id.tV_ziel);
-        ImageView imgV_ziel = findViewById(R.id.imgV_ziel);
-        tvSelectedDate = findViewById(R.id.tv_selectedDate);
-        TextView tvPreviousDate = findViewById(R.id.tv_previousDate);
-        TextView tvNextDate = findViewById(R.id.tv_nextDate);
-        tVmain_KcalGes = findViewById(R.id.tVmain_KcalGes);
-        Button btn_Nahrunghinzu = findViewById(R.id.btnMain_Nahrunghinzu);
-        rV_main = findViewById(R.id.rV_main);
-        rV_TaetigkeitenMain = findViewById(R.id.rV_TaetigkeitenMain);
-        Button btn_verbrKcalHinzu = findViewById(R.id.btn_verbrKcalHinzu);
-        ImageView imgV_kcalRechner = findViewById(R.id.imgV_kcalRechner);
-        tVmain_kcalverbrauch = findViewById(R.id.tVmain_kcalverbrauch);
-        imgV_ziel.setOnClickListener(this);
-        btn_verbrKcalHinzu.setOnClickListener(this);
-        btn_Nahrunghinzu.setOnClickListener(this);
-        imgV_kcalRechner.setOnClickListener(this);
-        tvPreviousDate.setOnClickListener(v -> changeSelectedDate(-1));
-        tvNextDate.setOnClickListener(v -> changeSelectedDate(1));
-        tvSelectedDate.setOnClickListener(v -> showDatePicker());
+        displayedTabId = activeTabId;
 
-        mainAdapter = new MainAdapter(MainActivity.this, this, nahrungList, selectedDate);
-        rV_main.setAdapter(mainAdapter);
-        rV_main.setLayoutManager(new LinearLayoutManager(MainActivity.this));
-        taetigkeitenlisteAdapter = new TaetigkeitenlisteAdapter(MainActivity.this, this, taetigkeitenlist);
-        rV_TaetigkeitenMain.setAdapter(taetigkeitenlisteAdapter);
-        rV_TaetigkeitenMain.setLayoutManager(new LinearLayoutManager(MainActivity.this));
-
-        createDummyUser();
-        swipeToDelete();
-        swipeToDeleteTaet();
-        refreshSelectedDate();
+        initializeFragments();
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            selectTab(item.getItemId(), true);
+            return true;
+        });
+        bottomNavigation.setOnItemReselectedListener(item -> { });
+        markActiveTab();
+        refreshVisibleFragmentIfDirty();
     }
 
+    private void initializeFragments() {
+        FragmentManager manager = getSupportFragmentManager();
+        diaryFragment = (TagebuchFragment) manager.findFragmentByTag(TAG_DIARY);
+        historyFragment = (VerlaufFragment) manager.findFragmentByTag(TAG_HISTORY);
+        goalFragment = (KalorienzielFragment) manager.findFragmentByTag(TAG_GOAL);
 
-    // Kalorienverbrauch berechnen und anzeigen
-    // Bedingungen: dummy-Userdata (onCreate) oder Userdata (Display), Kalorienkonsum (onCreate)
-    private void kalorienverbrauchsrechner() {
-        // Benutzerdaten von Datenbank abfragen
-        String maxID3 = dbHelper.getMaxIdUserdata();
-        Cursor cursor3 = dbHelper.readUserdataBody(maxID3);
-        int s = 0;
-        if (cursor3.moveToFirst()) {
-            do {
-                geschlechtS = cursor3.getString(1); // geschlecht
-                gewichtS = cursor3.getString(2); // gewicht
-                alterS = cursor3.getString(3); // alter
-                groesseS = cursor3.getString(4); // groesse
-                s++;
-            } while (cursor3.moveToNext());
+        FragmentTransaction transaction = manager.beginTransaction().setReorderingAllowed(true);
+        if (diaryFragment == null) {
+            diaryFragment = new TagebuchFragment();
+            transaction.add(R.id.main_fragment_container, diaryFragment, TAG_DIARY);
         }
-        cursor3.close();
+        if (historyFragment == null) {
+            historyFragment = new VerlaufFragment();
+            transaction.add(R.id.main_fragment_container, historyFragment, TAG_HISTORY);
+        }
+        if (goalFragment == null) {
+            goalFragment = new KalorienzielFragment();
+            transaction.add(R.id.main_fragment_container, goalFragment, TAG_GOAL);
+        }
 
-        // .addUserdata fehlgeschlagen, speichert trotzdem die Werte, aber beim Ersten abrufen sind sie null
-        if (geschlechtS.equals("null")) {
-            geschlechtS = "Männlich";
-            gewichtS = "80";
-            alterS = "25";
-            groesseS = "180";
-        }
-        //  Alle Strings zu Double konvertieren
-        double gewichtD = Double.parseDouble(selectedWeight == null ? gewichtS : selectedWeight);
-        double alterD = Double.parseDouble(alterS);
-        double groesseD = Double.parseDouble(groesseS);
-        double kalorienzufuhrD = Double.parseDouble(kcalKonsum);
-        // Aktivitäten von Datenbank abfragen und aufsummieren
-        String[] sportA = dbHelper.getAllVerbrKcalMainTaet(selectedDate);
-        double sportD = 0.0;
-        for (String value : sportA) {
-            double num = Double.parseDouble(value);
-            sportD += num;
-        }
-        String sportS = String.valueOf(sportD);
-        sportD = Double.parseDouble(sportS);
-
-        // Formeln zur Berechnung des Gesamtverbrauchs
-        double ergebnisD = 0;
-        if (geschlechtS.equals("Männlich")) {
-            ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) + 5
-                    + kalorienzufuhrD / 10 + sportD;
-        }
-        if (geschlechtS.equals("Weiblich")) {
-            ergebnisD = (10 * gewichtD) + (6.25 * groesseD) - (5 * alterD) - 161
-                    + kalorienzufuhrD/10 + sportD;
+        for (int tabId : new int[]{R.id.navigation_diary, R.id.navigation_history, R.id.navigation_goal}) {
+            Fragment fragment = fragmentFor(tabId);
+            if (tabId == activeTabId) {
+                transaction.show(fragment);
+            } else {
+                transaction.hide(fragment);
             }
-
-        tVmain_kcalverbrauch.setText(String.format(Locale.US, "%.1f", ergebnisD));
+        }
+        transaction.commitNow();
     }
 
-    // Kcaldiff, Zieldiff und uebrigeKcal berechnen und anzeigen
-    // Bedingungen: Kalorienverbrauch (Display), Zielkaloriendifferenz (Display), Kalorienkonsum (onCreate)
-    private void kaloriendifferenzenrechner() {
-        // Gesamtkaloriendifferenz berechnen und anzeigen (ist GONE)
-        String kcalVerbrauch = tVmain_kcalverbrauch.getText().toString().trim();
-        double kcaldifferenzD = 0;
-        if (!kcalVerbrauch.isEmpty()) {
-            kcaldifferenzD = (Double.parseDouble(kcalKonsum) - Double.parseDouble(kcalVerbrauch));
+    public void selectTab(int tabId, boolean animate) {
+        if (tabId != R.id.navigation_diary
+                && tabId != R.id.navigation_history
+                && tabId != R.id.navigation_goal) {
+            return;
         }
-        kcaldifferenzD = Math.round(kcaldifferenzD * 100.0) / 100.0;
-        String kcaldifferenz = String.valueOf(kcaldifferenzD);
-        TextView tVmain_differenz = findViewById(R.id.tVmain_differenz);
-        TextView tV_kcalUebrig = findViewById(R.id.tV_kcalUebrig);
-        tVmain_differenz.setText(kcaldifferenz);
-        if (tVmain_differenz.getText().toString().equals("0.0")) {
-            tVmain_differenz.setText("0");
-        } else {
-            tVmain_differenz.setText(kcaldifferenz);
+        activeTabId = tabId;
+        bottomNavigation.getMenu().findItem(tabId).setChecked(true);
+        showTab(tabId, animate);
+    }
+
+    private void showTab(int tabId, boolean animate) {
+        FragmentManager manager = getSupportFragmentManager();
+        if (manager.isStateSaved()) {
+            cancelFragmentAnimations();
+            pendingTabId = tabId;
+            return;
         }
 
-        // Übrige Kcal berechnen und setzen (Differenz + Zieldifferenz)
-        if (!tVmain_differenz.getText().toString().isEmpty() && !tV_ziel.getText().toString().isEmpty()) {
-            String diff = tVmain_differenz.getText().toString().trim();
-            String zielDiff = tV_ziel.getText().toString().trim();
-            double diffD = Double.parseDouble(diff);
-            double zielDiffD = Double.parseDouble(zielDiff);
+        cancelFragmentAnimations();
+        if (tabId == displayedTabId) {
+            refreshVisibleFragmentIfDirty();
+            return;
+        }
 
-            // Noch zu essen
-            double uebrigeKcalD = Double.parseDouble(kcalVerbrauch) + zielDiffD - Double.parseDouble(kcalKonsum);
-            uebrigeKcalD = Math.round(uebrigeKcalD * 100.0) / 100.0;
-            tV_kcalUebrig.setText(String.valueOf(uebrigeKcalD));
-        } else {
-            tV_kcalUebrig.setText("0");
+        Fragment outgoing = fragmentFor(displayedTabId);
+        Fragment incoming = fragmentFor(tabId);
+        View outgoingView = outgoing == null ? null : outgoing.getView();
+        View incomingView = incoming == null ? null : incoming.getView();
+        if (!animate || outgoingView == null || incomingView == null) {
+            showImmediately(tabId);
+            return;
+        }
+
+        final int generation = transitionGeneration;
+        outgoingView.animate()
+                .alpha(0f)
+                .setDuration(EXIT_FADE_DURATION_MS)
+                .setInterpolator(TAB_INTERPOLATOR)
+                .withEndAction(() -> {
+                    if (generation != transitionGeneration) {
+                        return;
+                    }
+                    FragmentManager currentManager = getSupportFragmentManager();
+                    if (currentManager.isStateSaved()) {
+                        outgoingView.setAlpha(1f);
+                        pendingTabId = tabId;
+                        return;
+                    }
+                    showFragments(currentManager, tabId);
+                    displayedTabId = tabId;
+                    incomingView.setAlpha(0f);
+                    incomingView.setTranslationY(dp(8));
+                    incomingView.animate()
+                            .alpha(1f)
+                            .translationY(0f)
+                            .setDuration(ENTER_FADE_DURATION_MS)
+                            .setInterpolator(TAB_INTERPOLATOR)
+                            .withEndAction(() -> {
+                                if (generation == transitionGeneration) {
+                                    incomingView.setAlpha(1f);
+                                    incomingView.setTranslationY(0f);
+                                    refreshVisibleFragmentIfDirty();
+                                }
+                            })
+                            .start();
+                })
+                .start();
+    }
+
+    private void showImmediately(int tabId) {
+        showFragments(getSupportFragmentManager(), tabId);
+        displayedTabId = tabId;
+        refreshVisibleFragmentIfDirty();
+    }
+
+    private void showFragments(FragmentManager manager, int tabId) {
+        FragmentTransaction transaction = manager.beginTransaction().setReorderingAllowed(true);
+        for (int id : new int[]{R.id.navigation_diary, R.id.navigation_history, R.id.navigation_goal}) {
+            Fragment fragment = fragmentFor(id);
+            if (id == tabId) {
+                transaction.show(fragment);
+            } else {
+                transaction.hide(fragment);
+            }
+        }
+        transaction.commitNow();
+    }
+
+    private void cancelFragmentAnimations() {
+        transitionGeneration++;
+        for (int id : new int[]{R.id.navigation_diary, R.id.navigation_history, R.id.navigation_goal}) {
+            Fragment fragment = fragmentFor(id);
+            View view = fragment == null ? null : fragment.getView();
+            if (view != null) {
+                view.animate().cancel();
+                view.setAlpha(1f);
+                view.setTranslationY(0f);
+            }
         }
     }
 
+    private Fragment fragmentFor(int tabId) {
+        if (tabId == R.id.navigation_diary) {
+            return diaryFragment;
+        }
+        if (tabId == R.id.navigation_history) {
+            return historyFragment;
+        }
+        if (tabId == R.id.navigation_goal) {
+            return goalFragment;
+        }
+        return null;
+    }
+
+    private void markActiveTab() {
+        bottomNavigation.getMenu().findItem(activeTabId).setChecked(true);
+    }
+
+    public void refreshVisibleFragmentIfDirty() {
+        if (displayedTabId != activeTabId) {
+            return;
+        }
+        if (displayedTabId == R.id.navigation_diary && diaryDirty) {
+            if (diaryFragment != null && diaryFragment.refreshForHost()) {
+                diaryDirty = false;
+            }
+        } else if (displayedTabId == R.id.navigation_history && historyDirty) {
+            if (historyFragment != null && historyFragment.refreshForHost()) {
+                historyDirty = false;
+            }
+        } else if (displayedTabId == R.id.navigation_goal && goalDirty) {
+            if (goalFragment != null && goalFragment.refreshForHost(true)) {
+                goalDirty = false;
+            }
+        }
+    }
+
+    public void markDiaryAndHistoryDirty() {
+        diaryDirty = true;
+        historyDirty = true;
+    }
+
+    public void markHistoryDirty() {
+        historyDirty = true;
+    }
+
+    void markGoalDirty() {
+        goalDirty = true;
+    }
+
+    void updateSelectedDate(String date) {
+        if (isValidDate(date) && !date.equals(selectedDate)) {
+            selectedDate = date;
+            historyDirty = true;
+            goalDirty = true;
+        }
+    }
+
+    public String getSelectedDate() {
+        return selectedDate;
+    }
+
+    public void openDateInTagebuch(String date) {
+        if (!isValidDate(date)) {
+            return;
+        }
+        updateSelectedDate(date);
+        diaryDirty = true;
+        if (diaryFragment != null) {
+            diaryFragment.openDate(date);
+        }
+        selectTab(R.id.navigation_diary, true);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String requestedDate = intent.getStringExtra(EXTRA_SELECTED_DATE);
+        if (isValidDate(requestedDate)) {
+            updateSelectedDate(requestedDate);
+            diaryDirty = true;
+            selectTab(R.id.navigation_diary, false);
+        }
+    }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (dbHelper == null) {
-            return;
-        }
         String today = DBHelper.getTodayDate();
         if (!today.equals(lastTodayDate)) {
             if (lastTodayDate.equals(selectedDate)) {
                 selectedDate = today;
             }
             lastTodayDate = today;
+            markDiaryAndHistoryDirty();
         }
-        refreshSelectedDate();
+        markActiveTab();
+        refreshVisibleFragmentIfDirty();
     }
 
+    @Override
+    protected void onPause() {
+        diaryDirty = true;
+        historyDirty = true;
+        super.onPause();
+    }
+
+    @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        if (pendingTabId != View.NO_ID) {
+            int tabToShow = pendingTabId;
+            pendingTabId = View.NO_ID;
+            showTab(tabToShow, false);
+        }
+        refreshVisibleFragmentIfDirty();
+    }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
+        if (activeTabId != displayedTabId && !getSupportFragmentManager().isStateSaved()) {
+            cancelFragmentAnimations();
+            showImmediately(activeTabId);
+        }
         outState.putString(STATE_SELECTED_DATE, selectedDate);
         outState.putString(STATE_LAST_TODAY_DATE, lastTodayDate);
+        outState.putInt(STATE_ACTIVE_TAB, activeTabId);
         super.onSaveInstanceState(outState);
     }
 
-
-    @Override
-    public void onClick(View v) {
-        if (v.getId() == R.id.btnMain_Nahrunghinzu) {
-            Intent intent = new Intent(this, NahrungslisteActivity.class);
-            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
-            startActivity(intent);
-        }
-        if (v.getId() == R.id.imgV_ziel) {
-            ZielSetzenPopup zielSetzenPopup = new ZielSetzenPopup
-                    (MainActivity.this, tV_ziel.getText().toString().trim());
-            zielSetzenPopup.show();
-            zielSetzenPopup.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public void onCancel(DialogInterface dialog) { }
-            });
-            zielSetzenPopup.setOnDismissListener(new DialogInterface.OnDismissListener() {
-                @Override
-                public void onDismiss(DialogInterface dialog) {
-                    // Variable von MainPopupZielSetzen.class empfangen
-                    SharedPreferences prefs = MainActivity.this.getSharedPreferences
-                            ("MyPrefs.MainPopupZielSetzen", MainActivity.MODE_PRIVATE);
-                    String ziel = prefs.getString("schlüsselZiel", "nichts");
-                    tV_ziel.setText(ziel);
-
-                    String maxID = dbHelper.getMaxIdUserdata();
-                    dbHelper.updateZielUserdata(maxID, ziel);
-                    dbHelper.saveDailyMeta(selectedDate, tVmain_kcalverbrauch.getText().toString(),
-                            ziel, selectedWeight);
-                    kalorienverbrauchsrechner();
-                    kaloriendifferenzenrechner();
-                    saveSelectedDayMeta();
-                    updateWeekBalance();
-                }
-            });
-
-
-        }
-        if (v.getId() == R.id.imgV_kcalRechner) {
-            String maxID = dbHelper.getMaxIdUserdata();
-            dbHelper.updateDailyKcal(maxID, tVmain_KcalGes.getText().toString().trim());
-            KcalRechnerPopup mainKcalrechnerPopup = new KcalRechnerPopup(MainActivity.this, selectedDate);
-            mainKcalrechnerPopup.show();
-
-            mainKcalrechnerPopup.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public void onCancel(DialogInterface dialog) { }
-            });
-            mainKcalrechnerPopup.setOnDismissListener(new DialogInterface.OnDismissListener() {
-                @Override
-                public void onDismiss(DialogInterface dialog) {
-                    refreshSelectedDate();
-                }
-            });
-        }
-
-        if (v.getId() == R.id.btn_verbrKcalHinzu) {
-            VerbrKcalHinzuPopup taetigkeitSchnellHinzufuegen =
-                    new VerbrKcalHinzuPopup(MainActivity.this, selectedDate);
-            taetigkeitSchnellHinzufuegen.show();
-
-            taetigkeitSchnellHinzufuegen.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public void onCancel(DialogInterface dialog) { }
-            });
-            taetigkeitSchnellHinzufuegen.setOnDismissListener(new DialogInterface.OnDismissListener() {
-                @Override
-                public void onDismiss(DialogInterface dialog) { }
-            });
-        }
-    }
-
-
-
-    private void storeDataInArraysMain() {
-        nahrungList.clear();
-        try (Cursor cursor = dbHelper.readAllDataMain(selectedDate)) {
-            while (cursor.moveToNext()) {  // Liest alle Daten vom cursor
-                nahrungList.add(new GetterSetterNahrungsmittel(cursor.getInt(0),
-                        cursor.getString(1),
-                        cursor.getString(2),
-                        cursor.getString(3),
-                        cursor.getString(4),
-                        cursor.getString(5),
-                        cursor.getString(6),
-                        cursor.getString(7),
-                        cursor.getString(8),
-                        cursor.getString(9),
-                        cursor.getString(10),
-                        cursor.getInt(11),
-                        cursor.getString(12),
-                        cursor.getString(13),
-                        cursor.getString(14),
-                        cursor.getString(15),
-                        cursor.getString(16),
-                        cursor.getString(17),
-                        cursor.getString(18),
-                        cursor.getString(19),
-                        cursor.getString(20),
-                        cursor.getString(21),
-                        cursor.getString(22),
-                        cursor.getString(23)));
-            }
-        }
-        mainAdapter.notifyDataSetChanged();
-        updateEmptyState();
-    }
-
-    private void storeDataInArraysMainTaet() {
-        taetigkeitenlist.clear();
-        try (Cursor cursor = dbHelper.readAllDataMainTaet(selectedDate)) {
-            while (cursor.moveToNext()) {  // Liest alle Daten vom cursor
-                taetigkeitenlist.add(new GetterSetterTaetigkeiten(cursor.getInt(0),
-                        cursor.getString(1),
-                        cursor.getString(2),
-                        cursor.getString(3),
-                        cursor.getString(4),
-                        cursor.getInt(5)));
-            }
-        }
-        taetigkeitenlisteAdapter.notifyDataSetChanged();
-    }
-
-
-    private void swipeToDelete() {
-        new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.RIGHT) {
-            @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
-            }
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                String newID = (String) viewHolder.itemView.getTag();
-                dbHelper.deleteOneRow_main(selectedDate, newID);
-                mainAdapter.removeItem(viewHolder.getBindingAdapterPosition());  // Methode in MainAdapter
-
-                readNaehrwerteAndSet();
-
-                kalorienverbrauchsrechner();
-                kaloriendifferenzenrechner();
-                saveSelectedDayMeta();
-                updateWeekBalance();
-                updateEmptyState();
-            }
-        }).attachToRecyclerView(rV_main);
-    }
-
-    private void swipeToDeleteTaet() {
-        new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.RIGHT) {
-            @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
-            }
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                String newID = (String) viewHolder.itemView.getTag();
-                dbHelper.deleteOneRow_mainTaet(selectedDate, newID);
-                taetigkeitenlisteAdapter.removeItem(viewHolder.getBindingAdapterPosition());
-
-                kalorienverbrauchsrechner();
-                kaloriendifferenzenrechner();
-                saveSelectedDayMeta();
-                updateWeekBalance();
-                updateEmptyState();
-            }
-        }).attachToRecyclerView(rV_TaetigkeitenMain);
-    }
-
-
-    private String sumAndFormat(double[] values) {
-        double sum = 0;
-        for (double value : values) {
-            sum += value;
-        }
-        double rounded = Math.round(sum * 10.0) / 10.0;
-        if (rounded == 0) {
-            return "0";
-        }
-        if (rounded == Math.rint(rounded)) {
-            return String.valueOf((long) rounded);
-        }
-        return String.format(Locale.US, "%.1f", rounded);
-    }
-
-    private void readNaehrwerteAndSet() {
-        // Nährwerte und ProPortion ablesen
-        double[] kalorienArray;
-        double[] carbsArray;
-        double[] fetteArray;
-        double[] eiweissArray;
-        try (Cursor cursor = dbHelper.readNaehrwerteMain(selectedDate)) {
-            kalorienArray = new double[cursor.getCount()];  // getCount() = Länge von size of cursor
-            carbsArray = new double[cursor.getCount()];
-            fetteArray = new double[cursor.getCount()];
-            eiweissArray = new double[cursor.getCount()];
-            int i = 0;
-            if (cursor.moveToFirst()) {
-                do {
-                    // new*-Werte sind bereits auf die gewählte Portionsmenge skaliert.
-                    kalorienArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(0), 0);
-                    carbsArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(1), 0);
-                    fetteArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(2), 0);
-                    eiweissArray[i] = NumericUtils.parseDoubleSafe(cursor.getString(3), 0);
-                    i++;
-                } while (cursor.moveToNext());
-            }
-        }
-
-        kcalKonsum = sumAndFormat(kalorienArray);
-        String carbs = sumAndFormat(carbsArray);
-        String fette = sumAndFormat(fetteArray);
-        String eiweiss = sumAndFormat(eiweissArray);
-
-        TextView tVmain_carbs = findViewById(R.id.tVmain_carbs);
-        TextView tVmain_fette = findViewById(R.id.tVmain_fette);
-        TextView tVmain_eiweiss = findViewById(R.id.tVmain_eiweiss);
-        tVmain_KcalGes.setText(kcalKonsum);
-        tVmain_carbs.setText(carbs);
-        tVmain_fette.setText(fette);
-        tVmain_eiweiss.setText(eiweiss);
-    }
-
-    private void createDummyUser() {
-        String TAG = "creation";
-        SharedPreferences prefs = MainActivity.this.getSharedPreferences
-                ("MyPrefs.MainCustomPopupFirstStart19", Context.MODE_PRIVATE);
-        boolean addUserdataLeer = prefs.getBoolean("addUserdataLeer", true);  // true, wenn kein Wert in "addUserdata" gefunden
-        if (addUserdataLeer) {
-            // Tabelle leer, Dummy Userdata-Zeile anlegen
-            Log.e(TAG, "SP addUserdataLeer ist true");
-            dbHelper.addUserdata("Männlich", "80", "25", "180",
-                    "0", "0", "0", "0", "0", "0", "0", "0");
-            SharedPreferences.Editor editor = prefs.edit();
-            editor.putBoolean("addUserdataLeer", false);  // SP auf false setzen
-            editor.apply();
-        } else {
-            Log.e(TAG, "SP addUserdataLeer ist false");
-        }
-
-        // Zieldifferenz von Datenbank abfragen und setzen
-        String maxxID = dbHelper.getMaxIdUserdata();
-        String ziel = dbHelper.getZielByID(maxxID);
-        if (ziel == null) {
-            tV_ziel.setText("0");
-        } else {
-            tV_ziel.setText(ziel);
-        }
-
-    }
-
-    private void refreshSelectedDate() {
-        mainAdapter.setSelectedDate(selectedDate);
-        refreshDateBar();
-        loadSelectedDayMeta();
-        storeDataInArraysMain();
-        storeDataInArraysMainTaet();
-        readNaehrwerteAndSet();
-        kalorienverbrauchsrechner();
-        kaloriendifferenzenrechner();
-        saveSelectedDayMeta();
-        updateWeekBalance();
-        updateEmptyState();
-    }
-
-    private void loadSelectedDayMeta() {
-        String maxId = dbHelper.getMaxIdUserdata();
-        try (Cursor user = dbHelper.readUserdataBody(maxId)) {
-            if (user != null && user.moveToFirst()) {
-                geschlechtS = user.getString(1);
-                gewichtS = user.getString(2);
-                alterS = user.getString(3);
-                groesseS = user.getString(4);
-            }
-        }
-        String currentGoal = dbHelper.getZielByID(maxId);
-        try (Cursor meta = dbHelper.readDailyMeta(selectedDate)) {
-            if (meta.moveToFirst()) {
-                tV_ziel.setText(meta.getString(1));
-                selectedWeight = meta.getString(2);
-            } else {
-                tV_ziel.setText(currentGoal == null ? "0" : currentGoal);
-                selectedWeight = gewichtS;
-            }
-        }
-        if (selectedWeight == null || selectedWeight.isEmpty()) {
-            selectedWeight = "0";
-        }
-    }
-
-    private void saveSelectedDayMeta() {
-        dbHelper.saveDailyMeta(selectedDate, tVmain_kcalverbrauch.getText().toString().trim(),
-                tV_ziel.getText().toString().trim(), selectedWeight);
-    }
-
-    private void updateEmptyState() {
-        LinearLayout layout_emptyDataMain = findViewById(R.id.layout_emptyDataMain);
-        layout_emptyDataMain.setVisibility(nahrungList.isEmpty() ? View.VISIBLE : View.GONE);
-    }
-
-    private void updateWeekBalance() {
-        TextView tvWeekBalance = findViewById(R.id.tv_weekBalance);
-        Calendar start = calendarForDate(selectedDate);
-        start.add(Calendar.DAY_OF_MONTH, -6);
-        String startDate = formatDate(start);
-        try (Cursor balance = dbHelper.getWeeklyBalance(startDate, selectedDate)) {
-            if (balance.moveToFirst()) {
-                int days = balance.getInt(0);
-                double average = days == 0 ? 0 : balance.getDouble(1);
-                double difference = days == 0 ? 0 : balance.getDouble(2);
-                tvWeekBalance.setText(days + "/7 Tage: Ø " + sumAndFormat(new double[]{average})
-                        + " kcal/Tag · " + sumAndFormat(new double[]{difference}) + " kcal");
-            }
-        }
-    }
-
-    private void refreshDateBar() {
-        tvSelectedDate.setText(selectedDate);
-    }
-
-    private void changeSelectedDate(int days) {
-        Calendar date = calendarForDate(selectedDate);
-        date.add(Calendar.DAY_OF_MONTH, days);
-        selectedDate = formatDate(date);
-        refreshSelectedDate();
-    }
-
-    private void showDatePicker() {
-        Calendar date = calendarForDate(selectedDate);
-        new DatePickerDialog(this, (DatePicker view, int year, int month, int dayOfMonth) -> {
-            Calendar selected = Calendar.getInstance();
-            selected.set(year, month, dayOfMonth);
-            selectedDate = formatDate(selected);
-            refreshSelectedDate();
-        }, date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH)).show();
-    }
-
-    private Calendar calendarForDate(String date) {
-        Calendar calendar = Calendar.getInstance();
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        format.setLenient(false);
-        format.setTimeZone(TimeZone.getDefault());
-        try {
-            calendar.setTime(format.parse(date));
-        } catch (ParseException e) {
-            calendar.setTimeInMillis(System.currentTimeMillis());
-        }
-        return calendar;
-    }
-
-    private String formatDate(Calendar date) {
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        format.setTimeZone(TimeZone.getDefault());
-        return format.format(date.getTime());
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private boolean isValidDate(String date) {
         if (date == null) {
             return false;
         }
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        java.text.SimpleDateFormat format =
+                new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
         format.setLenient(false);
-        format.setTimeZone(TimeZone.getDefault());
+        format.setTimeZone(java.util.TimeZone.getDefault());
         try {
             return format.parse(date) != null;
-        } catch (ParseException e) {
+        } catch (java.text.ParseException exception) {
             return false;
         }
     }
-
 }

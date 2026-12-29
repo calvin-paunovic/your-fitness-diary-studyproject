@@ -2,26 +2,39 @@ package com.studienarbeit.YourFitnessDiary.Main;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.annotation.NonNull;
-import androidx.activity.ComponentDialog;
-import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.studienarbeit.YourFitnessDiary.DBHelper;
 import com.studienarbeit.YourFitnessDiary.R;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
-public class VerbrKcalHinzuPopup extends ComponentDialog implements View.OnClickListener {
+public class VerbrKcalHinzuPopup extends BottomSheetDialog implements View.OnClickListener {
     private static final String EXTRA_SELECTED_DATE = "selectedDate";
 
     private final String selectedDate;
+    private final Runnable onSaved;
 
     public VerbrKcalHinzuPopup(@NonNull Context context, String selectedDate) {
+        this(context, selectedDate, null);
+    }
+
+    public VerbrKcalHinzuPopup(@NonNull Context context, String selectedDate, Runnable onSaved) {
         super(context);
         this.selectedDate = selectedDate;
+        this.onSaved = onSaved;
     }
 
     private Button btn_verbrKcalClose, btn_verbrKcalSpeichern;
@@ -36,13 +49,49 @@ public class VerbrKcalHinzuPopup extends ComponentDialog implements View.OnClick
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_verbr_kcal_hinzu_popup);
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                setOnDismissListener(null);
-                cancel();
+
+        Window window = getWindow();
+        if (window != null) {
+            window.setLayout(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT);
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            View bottomSheet = window.getDecorView().findViewById(
+                    com.google.android.material.R.id.design_bottom_sheet);
+            if (bottomSheet != null) {
+                bottomSheet.setBackgroundColor(Color.TRANSPARENT);
+                ViewGroup.LayoutParams bottomSheetLayoutParams = bottomSheet.getLayoutParams();
+                bottomSheetLayoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
+                bottomSheetLayoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                bottomSheet.setLayoutParams(bottomSheetLayoutParams);
+                BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheet);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+                behavior.setSkipCollapsed(true);
             }
-        });
+        }
+
+        View sheetContent = findViewById(R.id.verbrKcalSheetScroll);
+        if (sheetContent != null) {
+            int initialLeft = sheetContent.getPaddingLeft();
+            int initialTop = sheetContent.getPaddingTop();
+            int initialRight = sheetContent.getPaddingRight();
+            int initialBottom = sheetContent.getPaddingBottom();
+            ViewCompat.setOnApplyWindowInsetsListener(sheetContent, (view, windowInsets) -> {
+                Insets systemInsets = windowInsets.getInsets(
+                        WindowInsetsCompat.Type.navigationBars()
+                                | WindowInsetsCompat.Type.displayCutout());
+                view.setPadding(
+                        initialLeft,
+                        initialTop,
+                        initialRight,
+                        initialBottom + systemInsets.bottom);
+                return windowInsets;
+            });
+            ViewCompat.requestApplyInsets(sheetContent);
+        }
+
+        setCancelable(true);
+        setCanceledOnTouchOutside(true);
 
         pT_verbrKcalBeschr = findViewById(R.id.pT_verbrKcalBeschr);
         pT_verbrKcalAnzahl = findViewById(R.id.pT_verbrKcalAnzahl);
@@ -55,15 +104,18 @@ public class VerbrKcalHinzuPopup extends ComponentDialog implements View.OnClick
 
     public void onClick(View v) {
         if (v.getId() == R.id.btn_verbrKcalClose) {
-            setOnDismissListener(null);
             cancel();
         }
         if (v.getId() == R.id.btn_verbrKcalAbschliessen) {
             safeData();
-            Intent intent = new Intent(getContext(), MainActivity.class);
-            intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
-            getContext().startActivity(intent);
             dismiss();
+            if (onSaved != null) {
+                onSaved.run();
+            } else {
+                Intent intent = new Intent(getContext(), MainActivity.class);
+                intent.putExtra(EXTRA_SELECTED_DATE, selectedDate);
+                getContext().startActivity(intent);
+            }
         }
     }
 

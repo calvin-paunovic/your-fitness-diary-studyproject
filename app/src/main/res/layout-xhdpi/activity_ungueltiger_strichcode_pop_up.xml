@@ -1,68 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp"
-    android:gravity="center"
+    android:background="@drawable/fd_bg_dialog"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent">
+    android:padding="@dimen/fd_card_padding"
+    tools:context=".OFFBarcodescanner.UngueltigerStrichcodePopup">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/fd_bg_surface_elevated"
+        android:gravity="center"
+        android:paddingStart="@dimen/fd_gap_md"
+        android:paddingTop="@dimen/fd_gap_xs"
+        android:paddingEnd="@dimen/fd_gap_md"
+        android:paddingBottom="@dimen/fd_gap_xs"
+        android:text="!"
+        android:textColor="@color/fd_accent_fat"
+        android:textSize="@dimen/fd_text_hero"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/textView9"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:foregroundGravity="center"
+        android:layout_marginTop="@dimen/fd_gap_md"
         android:gravity="center"
         android:text="Ungültiger Strichcode"
-        android:textColor="@color/white"
-        android:textSize="18dp"
-        android:textStyle="bold"
-        tools:ignore="TouchTargetSizeCheck" />
+        android:textColor="@color/fd_text_primary"
+        android:textSize="@dimen/fd_text_title"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/textView11"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/fd_gap_sm"
         android:gravity="center"
-        android:text="Leider wurde keine Übereinstimmung mit diesem Strichcode gefunden"
-        android:textColor="@color/white"
-        android:textSize="16dp" />
+        android:text="Zu diesem Strichcode wurde kein passendes Nahrungsmittel gefunden."
+        android:textColor="@color/fd_text_secondary"
+        android:textSize="@dimen/fd_text_body" />
 
-    <LinearLayout
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_ungueltigerStrichcodePopupZurueck"
+        style="@style/FdButton.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="10dp"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btn_ungueltigerStrichcodePopupZurueck"
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-
-            android:layout_gravity="center"
-
-            android:background="@drawable/bg_button_general"
-            android:gravity="center"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:text="Schließen"
-            android:textAllCaps="false"
-            android:textColor="@color/green_general"
-            android:textSize="14dp"
-            android:textStyle="bold" />
-
-
-    </LinearLayout>
-
+        android:layout_marginTop="@dimen/fd_gap_lg"
+        android:text="Schließen"
+        android:textSize="@dimen/fd_text_body"
+        app:backgroundTint="@color/fd_primary"
+        app:cornerRadius="@dimen/fd_radius_button"
+        app:strokeColor="@color/fd_primary"
+        app:strokeWidth="0dp" />
 </LinearLayout>

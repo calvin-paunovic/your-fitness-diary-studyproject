@@ -68,7 +68,9 @@ public class NahrungErstellenActivity extends AppCompatActivity implements View.
         btn_speichern.setOnClickListener(this);
 
         dd_Einheiten = findViewById(R.id.dd_Einheiten);
-        adapterItems = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, dd_items);
+        dd_Einheiten.setDropDownBackgroundResource(R.drawable.fd_bg_surface_elevated);
+        adapterItems = new ArrayAdapter<String>(this, R.layout.fd_dropdown_item,
+                android.R.id.text1, dd_items);
         dd_Einheiten.setAdapter(adapterItems);
         dd_Einheiten.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override

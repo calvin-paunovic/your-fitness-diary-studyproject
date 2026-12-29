@@ -5,36 +5,41 @@
     android:id="@+id/ConstraintLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginLeft="10dp"
-    android:layout_marginTop="5dp"
-    android:layout_marginRight="10dp"
-    android:layout_marginBottom="10dp"
-    android:background="@drawable/bg_general"
+    android:background="@color/fd_bg"
+    android:backgroundTint="@color/fd_bg"
+    android:paddingStart="@dimen/fd_screen_padding"
+    android:paddingTop="@dimen/fd_screen_padding"
+    android:paddingEnd="@dimen/fd_screen_padding"
+    android:paddingBottom="@dimen/fd_screen_padding"
     tools:context=".Nahrungsliste.NahrungslisteActivity">
-
 
     <androidx.appcompat.widget.SearchView
         android:id="@+id/sV_Suchleiste"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:background="@drawable/bg_button_general"
+        android:minHeight="@dimen/fd_touch_min"
+        android:background="@drawable/fd_bg_input"
+        android:paddingStart="@dimen/fd_gap_sm"
+        android:paddingEnd="@dimen/fd_gap_sm"
+        android:textColor="@color/fd_text_primary"
+        android:textColorHint="@color/fd_text_tertiary"
         app:iconifiedByDefault="false"
         app:layout_constraintBottom_toTopOf="@+id/rV_Nahrungsliste"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:queryHint="Beschreibung suchen">
-
-    </androidx.appcompat.widget.SearchView>
+        app:queryHint="Beschreibung suchen"
+        app:queryBackground="@android:color/transparent"
+        app:submitBackground="@android:color/transparent"
+        app:searchIcon="@drawable/fd_ic_search" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rV_Nahrungsliste"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/fd_gap_md"
+        android:paddingBottom="@dimen/fd_gap_md"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -44,82 +49,40 @@
         android:id="@+id/linearLayout6"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginStart="5dp"
-        android:layout_marginEnd="5dp"
-        android:layout_marginBottom="8dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <LinearLayout
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_eigeneNahrunghinzu"
+            style="@style/FdButton.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="@dimen/fd_touch_min"
+            android:text="Nahrungsmittel erstellen"
+            app:backgroundTint="@color/fd_surface_elevated"
+            app:cornerRadius="@dimen/fd_radius_button"
+            app:strokeColor="@color/fd_stroke_subtle"
+            app:strokeWidth="1dp" />
 
-            <Button
-                android:id="@+id/btn_eigeneNahrunghinzu"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_button_general"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingTop="5dp"
-                android:paddingRight="20dp"
-                android:paddingBottom="5dp"
-                android:text="Nahrungsmittel erstellen"
-                android:textAllCaps="false"
-                android:textColor="@color/green_general"
-                android:textSize="16dp"
-                android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_BarcodeScannen"
+            style="@style/FdButton.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fd_touch_min"
+            android:layout_marginTop="@dimen/fd_gap_sm"
+            android:text="Barcode scannen"
+            app:backgroundTint="@color/fd_primary"
+            app:cornerRadius="@dimen/fd_radius_button" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btn_BarcodeScannen"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="10dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_general"
-                    android:gravity="center"
-                    android:paddingLeft="20dp"
-                    android:paddingTop="5dp"
-                    android:paddingRight="20dp"
-                    android:paddingBottom="5dp"
-                    android:text="Barcode scannen"
-                    android:textAllCaps="false"
-                    android:textColor="@color/green_general"
-                    android:textSize="16dp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/zuOFF"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_general"
-                    android:paddingLeft="20dp"
-                    android:paddingTop="5dp"
-                    android:paddingRight="20dp"
-                    android:paddingBottom="5dp"
-                    android:text="Open Food Facts"
-                    android:textAllCaps="false"
-                    android:textColor="@color/green_general"
-                    android:textSize="16dp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-        </LinearLayout>
-
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/zuOFF"
+            style="@style/FdButton.Text"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fd_touch_min"
+            android:layout_marginTop="@dimen/fd_gap_sm"
+            android:text="Open Food Facts"
+            android:visibility="gone"
+            app:backgroundTint="@android:color/transparent" />
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,111 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/verbrKcalSheetScroll"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_margin="15dp"
-    tools:context=".Main.VerbrKcalHinzuPopup"
-    >
+    android:layout_height="wrap_content"
+    android:background="@drawable/fd_bg_bottom_sheet"
+    android:clipToPadding="false"
+    android:fillViewport="false"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp"
+    android:scrollbars="vertical"
+    tools:context=".Main.VerbrKcalHinzuPopup">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/fd_bg_bottom_sheet_handle" />
 
         <TextView
             android:id="@+id/textView9"
             android:layout_width="match_parent"
-            android:layout_height="35dp"
-            android:layout_gravity="center"
-            android:background="@drawable/bg_maintopic"
-            android:foregroundGravity="center"
-            android:gravity="center"
-            android:text="Verbrannte Kalorien"
-            android:textColor="@color/white"
-            android:textSize="18dp"
-            android:textStyle="bold"
-            tools:ignore="TouchTargetSizeCheck" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fd_gap_lg"
+            android:fontFamily="sans-serif-medium"
+            android:text="Aktivität hinzufügen"
+            android:textColor="@color/fd_text_primary"
+            android:textSize="@dimen/fd_text_title" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fd_gap_lg"
+            android:labelFor="@id/pT_verbrKcalBeschr"
+            android:text="Beschreibung"
+            android:textColor="@color/fd_text_secondary"
+            android:textSize="@dimen/fd_text_meta" />
 
         <EditText
             android:id="@+id/pT_verbrKcalBeschr"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_marginLeft="30dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="30dp"
-            android:background="@drawable/bg_rounded_white"
-            android:gravity="center"
-            android:hint="Beschreibung"
-            android:textColor="@color/white"
-            android:textColorHint="@color/grey_hint"
-            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fd_gap_xs"
+            android:background="@drawable/fd_bg_input"
+            android:gravity="start|center_vertical"
+            android:inputType="textCapSentences"
+            android:minHeight="@dimen/fd_touch_min"
+            android:paddingStart="@dimen/fd_gap_md"
+            android:paddingEnd="@dimen/fd_gap_md"
+            android:textColor="@color/fd_text_primary"
+            android:textColorHint="@color/fd_text_tertiary"
+            android:textSize="@dimen/fd_text_body" />
 
-        <EditText
-            android:id="@+id/pT_verbrKcalAnzahl"
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_marginLeft="30dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="30dp"
-            android:background="@drawable/bg_rounded_white"
-            android:gravity="center"
-            android:hint="Anzahl"
-            android:inputType="numberDecimal"
-            android:textColor="@color/white"
-            android:textColorHint="@color/grey_hint"
-            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fd_gap_md"
+            android:labelFor="@id/pT_verbrKcalAnzahl"
+            android:text="Kalorienverbrauch (kcal)"
+            android:textColor="@color/fd_text_secondary"
+            android:textSize="@dimen/fd_text_meta" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/fd_gap_xs"
+            android:background="@drawable/fd_bg_input"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/fd_touch_min"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/fd_gap_md"
+            android:paddingEnd="@dimen/fd_gap_md">
 
-            <Button
-                android:id="@+id/btn_verbrKcalClose"
-                android:layout_width="120dp"
+            <EditText
+                android:id="@+id/pT_verbrKcalAnzahl"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="start|center_vertical"
+                android:inputType="numberDecimal"
+                android:minHeight="@dimen/fd_touch_min"
+                android:textColor="@color/fd_text_primary"
+                android:textColorHint="@color/fd_text_tertiary"
+                android:textSize="@dimen/fd_text_body" />
 
-                android:layout_gravity="center"
-
-                android:layout_marginRight="5dp"
-                android:background="@drawable/bg_button_general"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:text="Zurück"
-                android:textAllCaps="false"
-                android:textColor="@color/green_general"
-                android:textSize="14dp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_verbrKcalAbschliessen"
-                android:layout_width="120dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-
-                android:layout_gravity="center"
-
-                android:layout_marginLeft="5dp"
-                android:background="@drawable/bg_button_general"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:text="Speichern"
-                android:textAllCaps="false"
-                android:textColor="@color/green_general"
-                android:textSize="14dp"
-                android:textStyle="bold" />
-
+                android:layout_marginStart="@dimen/fd_gap_sm"
+                android:text="kcal"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_body" />
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fd_gap_lg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_verbrKcalClose"
+                style="@style/FdButton.Text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:text="Zurück"
+                android:textSize="@dimen/fd_text_body"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="@dimen/fd_radius_button"
+                app:strokeColor="@android:color/transparent"
+                app:strokeWidth="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_verbrKcalAbschliessen"
+                style="@style/FdButton.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/fd_gap_sm"
+                android:layout_weight="1.4"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:text="Speichern"
+                android:textSize="@dimen/fd_text_body"
+                app:backgroundTint="@color/fd_primary"
+                app:cornerRadius="@dimen/fd_radius_button"
+                app:strokeColor="@color/fd_primary"
+                app:strokeWidth="0dp" />
+        </LinearLayout>
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

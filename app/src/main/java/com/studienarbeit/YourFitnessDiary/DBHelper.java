@@ -648,6 +648,10 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     public Cursor getWeeklyBalance(String startDate, String endDate) {
+        return getBalanceForRange(startDate, endDate);
+    }
+
+    public Cursor getBalanceForRange(String startDate, String endDate) {
         String query = "SELECT COUNT(*) AS days, "
                 + "COALESCE(AVG(COALESCE(food.konsum, 0) - meta." + COLUMN_META_VERBRAUCH + "), 0) AS average, "
                 + "COALESCE(SUM(COALESCE(food.konsum, 0) - meta." + COLUMN_META_VERBRAUCH + "), 0) AS difference "
@@ -663,6 +667,26 @@ public class DBHelper extends SQLiteOpenHelper {
                 + COLUMN_Datum + " IS NOT NULL OR activity." + COLUMN_Datum + " IS NOT NULL)";
         return getReadableDatabase().rawQuery(query,
                 new String[]{startDate, endDate, startDate, endDate, startDate, endDate});
+    }
+
+    public Cursor getCalendarDaySummaries(String startDate, String endDate) {
+        String query = "SELECT entry_days." + COLUMN_Datum + ", "
+                + "COALESCE(food.konsum, 0), COALESCE(meta." + COLUMN_META_VERBRAUCH + ", 0), "
+                + "COALESCE(meta." + COLUMN_META_ZIEL + ", 0) "
+                + "FROM (SELECT " + COLUMN_Datum + " FROM " + TABLE_Tagesliste
+                + " WHERE " + COLUMN_Datum + " BETWEEN ? AND ? UNION SELECT " + COLUMN_Datum
+                + " FROM " + TABLE_TaetigkeitenTagesliste + " WHERE " + COLUMN_Datum
+                + " BETWEEN ? AND ?) AS entry_days "
+                + "LEFT JOIN (SELECT " + COLUMN_Datum + ", SUM(CAST("
+                + COLUMN_newKalorien_main + " AS REAL)) AS konsum FROM " + TABLE_Tagesliste
+                + " WHERE " + COLUMN_Datum + " BETWEEN ? AND ? GROUP BY " + COLUMN_Datum
+                + ") AS food ON food." + COLUMN_Datum + " = entry_days." + COLUMN_Datum
+                + " LEFT JOIN " + TABLE_DAILY_META + " AS meta ON meta." + COLUMN_Datum
+                + " = entry_days." + COLUMN_Datum
+                + " ORDER BY entry_days." + COLUMN_Datum;
+        return getReadableDatabase().rawQuery(query, new String[]{
+                startDate, endDate, startDate, endDate, startDate, endDate
+        });
     }
 
     public Cursor readNahrungslisteByBarcode(String barcode) {

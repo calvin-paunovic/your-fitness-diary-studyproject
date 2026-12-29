@@ -3,5 +3,21 @@
     <string name="off_data_source">Quelle &amp; Lizenz</string>
     <string name="off_reload">Neu laden</string>
     <string name="off_source_message">Produktdaten stammen von Open Food Facts und stehen unter ODbL 1.0. Einzelne Inhalte können unter DbCL und Produktbilder ggf. unter CC BY-SA stehen.\n\nQuelle: https://world.openfoodfacts.org/\nLizenz: https://opendatacommons.org/licenses/odbl/</string>
+    <string name="main_previous_day">Vorherige Woche</string>
+    <string name="main_next_day">Nächste Woche</string>
+    <string name="main_open_calorie_calculator">Kalorienrechner öffnen</string>
+    <string name="main_set_goal">Tagesziel festlegen</string>
+    <string name="navigation_diary">Tagebuch</string>
+    <string name="navigation_history">Verlauf</string>
+    <string name="navigation_goal">Ziel</string>
+    <string name="history_previous_month">Vorheriger Monat</string>
+    <string name="history_next_month">Nächster Monat</string>
+    <string name="history_balance_title">Bilanz</string>
+    <string name="history_week_period">Letzte 7 Tage</string>
+    <string name="history_open_day">Tag öffnen</string>
+    <string name="history_balance_summary">%1$d/%2$d Tage erfasst · Ø %3$s kcal/Tag\nGesamtbilanz %4$s kcal</string>
+    <string name="history_calories">Gegessen %1$s kcal · Verbrauch %2$s kcal</string>
+    <string name="history_nutrients">K %1$s g · F %2$s g · E %3$s g</string>
+    <string name="kalorienziel_saved">Gespeichert</string>
 
 </resources>

@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/kalorienziel_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/fd_screen_padding">
+
+    <TextView
+        android:id="@+id/kalorienziel_title"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fd_touch_min"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/fd_screen_padding"
+        android:paddingEnd="@dimen/fd_screen_padding"
+        android:text="Kalorienziel"
+        android:textColor="@color/fd_text_primary"
+        android:textSize="@dimen/fd_text_title"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:paddingStart="@dimen/fd_screen_padding"
+        android:paddingEnd="@dimen/fd_screen_padding"
+        android:paddingBottom="@dimen/fd_gap_md"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/FdCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/fd_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="Tagesziel"
+                        android:textColor="@color/fd_text_secondary"
+                        android:textSize="@dimen/fd_text_caption" />
+
+                    <TextView
+                        android:id="@+id/tv_kalorienziel_preview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0 kcal"
+                        android:textColor="@color/fd_primary"
+                        android:textSize="@dimen/fd_text_hero"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/fd_gap_sm"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Verbrauch"
+                                android:textColor="@color/fd_text_secondary"
+                                android:textSize="@dimen/fd_text_caption" />
+
+                            <TextView
+                                android:id="@+id/tv_kalorienziel_verbrauch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/fd_gap_xs"
+                                android:text="0 kcal"
+                                android:textColor="@color/fd_text_primary"
+                                android:textSize="@dimen/fd_text_body"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ziel"
+                                android:textColor="@color/fd_text_secondary"
+                                android:textSize="@dimen/fd_text_caption" />
+
+                            <TextView
+                                android:id="@+id/tv_kalorienziel_differenz"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/fd_gap_xs"
+                                android:text="0 kcal"
+                                android:textColor="@color/fd_text_primary"
+                                android:textSize="@dimen/fd_text_body"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/FdSectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_xl"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:text="Dein Tagesverbrauch" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/kalorienziel_gender"
+                android:text="Geschlecht"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_meta" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_xs"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/fd_surface_elevated"
+                app:boxStrokeColor="@color/fd_stroke_subtle"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="1dp"
+                app:boxCornerRadiusTopStart="@dimen/fd_radius_input"
+                app:boxCornerRadiusTopEnd="@dimen/fd_radius_input"
+                app:boxCornerRadiusBottomStart="@dimen/fd_radius_input"
+                app:boxCornerRadiusBottomEnd="@dimen/fd_radius_input"
+                app:hintEnabled="false"
+                app:endIconTint="@color/fd_text_secondary">
+
+                <AutoCompleteTextView
+                    android:id="@+id/kalorienziel_gender"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:gravity="start|center_vertical"
+                    android:inputType="none"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:popupBackground="@color/fd_surface_elevated"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_md"
+                android:labelFor="@id/kalorienziel_weight"
+                android:text="Gewicht (kg)"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_meta" />
+
+            <EditText
+                android:id="@+id/kalorienziel_weight"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fd_touch_min"
+                android:layout_marginTop="@dimen/fd_gap_xs"
+                android:background="@drawable/fd_bg_input"
+                android:gravity="start|center_vertical"
+                android:inputType="numberDecimal"
+                android:paddingStart="@dimen/fd_gap_md"
+                android:paddingEnd="@dimen/fd_gap_md"
+                android:textColor="@color/fd_text_primary"
+                android:textSize="@dimen/fd_text_body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_md"
+                android:labelFor="@id/kalorienziel_age"
+                android:text="Alter (Jahre)"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_meta" />
+
+            <EditText
+                android:id="@+id/kalorienziel_age"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fd_touch_min"
+                android:layout_marginTop="@dimen/fd_gap_xs"
+                android:background="@drawable/fd_bg_input"
+                android:gravity="start|center_vertical"
+                android:inputType="numberDecimal"
+                android:paddingStart="@dimen/fd_gap_md"
+                android:paddingEnd="@dimen/fd_gap_md"
+                android:textColor="@color/fd_text_primary"
+                android:textSize="@dimen/fd_text_body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_md"
+                android:labelFor="@id/kalorienziel_height"
+                android:text="Größe (cm)"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_meta" />
+
+            <EditText
+                android:id="@+id/kalorienziel_height"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fd_touch_min"
+                android:layout_marginTop="@dimen/fd_gap_xs"
+                android:background="@drawable/fd_bg_input"
+                android:gravity="start|center_vertical"
+                android:inputType="numberDecimal"
+                android:paddingStart="@dimen/fd_gap_md"
+                android:paddingEnd="@dimen/fd_gap_md"
+                android:textColor="@color/fd_text_primary"
+                android:textSize="@dimen/fd_text_body" />
+
+            <TextView
+                style="@style/FdSectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_xl"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:text="Dein tägliches Ziel" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_minus_500"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:layout_marginEnd="@dimen/fd_gap_xs"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="-500"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_minus_300"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:layout_marginEnd="@dimen/fd_gap_xs"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="-300"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_minus_200"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:layout_marginEnd="@dimen/fd_gap_xs"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="-200"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_zero"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:layout_marginEnd="@dimen/fd_gap_xs"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="0"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_plus_200"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:layout_marginEnd="@dimen/fd_gap_xs"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="+200"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_goal_plus_300"
+                        style="@style/FdButton.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/fd_gap_sm"
+                        android:paddingEnd="@dimen/fd_gap_sm"
+                        android:text="+300"
+                        android:textSize="@dimen/fd_text_caption"
+                        app:backgroundTint="@color/fd_surface_elevated"
+                        app:cornerRadius="@dimen/fd_radius_button"
+                        app:strokeColor="@color/fd_stroke_subtle"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_md"
+                android:labelFor="@id/kalorienziel_goal"
+                android:text="Zieldifferenz"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_meta" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_xs"
+                android:background="@drawable/fd_bg_input"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/fd_gap_md"
+                android:paddingEnd="@dimen/fd_gap_md">
+
+                <EditText
+                    android:id="@+id/kalorienziel_goal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:gravity="start|center_vertical"
+                    android:inputType="numberSigned|numberDecimal"
+                    android:textColor="@color/fd_text_primary"
+                    android:textSize="@dimen/fd_text_body" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/fd_gap_sm"
+                    android:text="kcal"
+                    android:textColor="@color/fd_text_secondary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fd_gap_sm"
+                android:text="1 kg Körperfett entspricht ca. 7.000 kcal. Bei −200 kcal pro Tag sind das rechnerisch etwa 1 kg in 35 Tagen."
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_caption" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_kalorienziel_save"
+        style="@style/FdButton.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fd_touch_min"
+        android:layout_marginStart="@dimen/fd_screen_padding"
+        android:layout_marginEnd="@dimen/fd_screen_padding"
+        android:layout_marginTop="@dimen/fd_gap_sm"
+        android:layout_marginBottom="@dimen/fd_gap_sm"
+        android:text="Speichern"
+        android:textSize="@dimen/fd_text_body"
+        app:backgroundTint="@color/fd_primary"
+        app:cornerRadius="@dimen/fd_radius_button"
+        app:strokeColor="@color/fd_primary"
+        app:strokeWidth="0dp" />
+
+</LinearLayout>

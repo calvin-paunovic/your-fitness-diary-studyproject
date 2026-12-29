@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_diary"
+        android:icon="@drawable/fd_ic_diary"
+        android:title="@string/navigation_diary" />
+    <item
+        android:id="@+id/navigation_history"
+        android:icon="@drawable/fd_ic_history"
+        android:title="@string/navigation_history" />
+    <item
+        android:id="@+id/navigation_goal"
+        android:icon="@drawable/fd_ic_goal"
+        android:title="@string/navigation_goal" />
+</menu>

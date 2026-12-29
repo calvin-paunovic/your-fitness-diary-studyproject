@@ -2,6 +2,8 @@ package com.studienarbeit.YourFitnessDiary.Main;
 
 import android.content.Context;
 import android.database.Cursor;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -51,6 +53,7 @@ public class KcalRechnerPopup extends ComponentDialog implements View.OnClickLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main_kcalrechner_popup);
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -78,7 +81,8 @@ public class KcalRechnerPopup extends ComponentDialog implements View.OnClickLis
         // Breite und Höhe des Popups einstellen
         WindowManager.LayoutParams params = getWindow().getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
-        params.height = WindowManager.LayoutParams.MATCH_PARENT;
+        params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+        getWindow().setAttributes(params);
 
         getAndSetUserdata();
         kalorienverbrauchsrechner();

@@ -1,29 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:scrollbars="vertical"
-    android:background="@drawable/bg_general">
+    android:background="@color/fd_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         tools:context=".Nahrungsliste.NahrungErstellenActivity">
-
 
         <LinearLayout
             android:id="@+id/linearLayout4"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="10dp"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:paddingStart="@dimen/fd_screen_padding"
+            android:paddingTop="@dimen/fd_screen_padding"
+            android:paddingEnd="@dimen/fd_screen_padding"
+            android:paddingBottom="@dimen/fd_gap_xl"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -31,412 +30,482 @@
             <TextView
                 android:id="@+id/tV_NahrungsmittelErstellen"
                 android:layout_width="match_parent"
-                android:layout_height="35dp"
-                android:layout_gravity="center"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_maintopic"
-                android:gravity="center"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_lg"
                 android:text="Nahrungsmittel erstellen"
-                android:textColor="@color/white"
-                android:textSize="16dp"
+                android:textColor="@color/fd_text_primary"
+                android:textSize="@dimen/fd_text_title"
                 android:textStyle="bold" />
 
             <LinearLayout
+                android:id="@+id/Marke"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tV_Markenname"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Marke"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
+
+                    <TextView
+                        android:id="@+id/freiwillig"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Optional"
+                        android:textColor="@color/fd_text_tertiary"
+                        android:textSize="@dimen/fd_text_caption" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_Marke"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. Marke"
+                    android:inputType="textPersonName"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/Beschreibung"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tV_Beschreibung"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Beschreibung"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
+
+                    <TextView
+                        android:id="@+id/erfoderlich1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Pflicht"
+                        android:textColor="@color/fd_primary"
+                        android:textSize="@dimen/fd_text_caption" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_Beschreibung"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. Hühnersuppe"
+                    android:inputType="textPersonName"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/Portionsgroesse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/fd_gap_sm"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <LinearLayout
-                        android:id="@+id/Marke"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tV_Markenname"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Markenname"
-                            android:textColor="@color/white"
-                            android:textSize="12dp" />
-
-                        <TextView
-                            android:id="@+id/freiwillig"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Freiwillig"
-                            android:textColor="@color/white"
-                            android:textSize="10dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/Beschreibung"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tV_Beschreibung"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:text="Beschreibung"
-                            android:textColor="@color/white"
-                            android:textSize="12dp" />
-
-                        <TextView
-                            android:id="@+id/erfoderlich1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Erfoderlich"
-                            android:textColor="@color/white"
-                            android:textSize="10dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/Portionsgroesse"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/fd_gap_xs"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/tV_Portionsgröße"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
                             android:text="Portionsgröße"
-                            android:textColor="@color/white"
-                            android:textSize="12dp" />
+                            android:textColor="@color/fd_text_primary"
+                            android:textSize="@dimen/fd_text_meta" />
 
                         <TextView
                             android:id="@+id/erfoderlich2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Erfoderlich"
-                            android:textColor="@color/white"
-                            android:textSize="10dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/PortionenProPackung"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tV_Portionen"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="Portionen"
-                            android:textColor="@color/white"
-                            android:textSize="14dp" />
-
-                        <TextView
-                            android:id="@+id/erfoderlich3"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Erfoderlich"
-                            android:textColor="@color/white"
-                            android:textSize="10dp" />
-
+                            android:layout_marginStart="@dimen/fd_gap_xs"
+                            android:text="Pflicht"
+                            android:textColor="@color/fd_primary"
+                            android:textSize="@dimen/fd_text_caption" />
                     </LinearLayout>
 
+                    <EditText
+                        android:id="@+id/pT_Portionsgroesse"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/fd_touch_min"
+                        android:background="@drawable/fd_bg_input"
+                        android:gravity="start|center_vertical"
+                        android:hint="z. B. 100"
+                        android:inputType="numberDecimal"
+                        android:paddingStart="@dimen/fd_gap_md"
+                        android:paddingEnd="@dimen/fd_gap_md"
+                        android:textColor="@color/fd_text_primary"
+                        android:textColorHint="@color/fd_text_tertiary"
+                        android:textSize="@dimen/fd_text_body" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/fd_gap_sm"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <EditText
-                        android:id="@+id/pT_Marke"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:layout_weight="0"
-                        android:background="@drawable/bg_rounded_white"
-                        android:ems="10"
-                        android:gravity="center"
-                        android:hint="z.B. Gut und Günstig"
-                        android:inputType="textPersonName"
-                        android:textColor="@color/white"
-                        android:textColorHint="#CACACA"
-                        android:textSize="16dp" />
-
-                    <EditText
-                        android:id="@+id/pT_Beschreibung"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_margin="4dp"
-                        android:background="@drawable/bg_rounded_white"
-                        android:ems="10"
-                        android:gravity="center"
-                        android:hint="z.B. Hühnersuppe"
-                        android:inputType="textPersonName"
-                        android:textColor="@color/white"
-                        android:textColorHint="#CACACA"
-                        android:textSize="16dp"
-                        tools:ignore="TouchTargetSizeCheck,TouchTargetSizeCheck,TouchTargetSizeCheck,TouchTargetSizeCheck" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_margin="4dp"
-                        android:layout_weight="0"
-                        android:gravity="center"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/fd_gap_xs"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/pT_Portionsgroesse"
+                        <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:background="@drawable/bg_rounded_white"
-                            android:ems="5"
-                            android:gravity="center"
-                            android:hint="z.B. 100 g"
-                            android:inputType="numberDecimal"
-                            android:textColor="@color/white"
-                            android:textColorHint="#CACACA"
-                            android:textSize="14dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginLeft="5dp"
-                            android:layout_marginBottom="3dp">
+                            android:text="Einheit"
+                            android:textColor="@color/fd_text_primary"
+                            android:textSize="@dimen/fd_text_meta" />
 
-                            <AutoCompleteTextView
-                                android:id="@+id/dd_Einheiten"
-                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/bg_rounded_white"
-                                android:focusable="false"
-                                android:inputType="none"
-                                android:text="Einheiten"
-                                android:textColorLink="@color/green_general"
-                                android:textSize="12dp" />
-
-                        </com.google.android.material.textfield.TextInputLayout>
-
-
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/fd_gap_sm"
+                            android:text="Pflicht"
+                            android:textColor="@color/fd_primary"
+                            android:textSize="@dimen/fd_text_caption" />
                     </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/pT_Portionen"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_gravity="center"
-                        android:layout_margin="4dp"
-                        android:background="@drawable/bg_rounded_white"
-                        android:ems="5"
-                        android:gravity="center"
-                        android:hint="z.B. 1"
-                        android:inputType="numberDecimal"
-                        android:textColor="@color/white"
-                        android:textColorHint="#CACACA"
-                        android:textSize="16dp"
-                        tools:ignore="TouchTargetSizeCheck" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:boxBackgroundMode="outline"
+                        app:boxBackgroundColor="@color/fd_surface_elevated"
+                        app:boxStrokeColor="@color/fd_stroke_subtle"
+                        app:boxStrokeWidth="1dp"
+                        app:boxStrokeWidthFocused="1dp"
+                        app:boxCornerRadiusTopStart="@dimen/fd_radius_input"
+                        app:boxCornerRadiusTopEnd="@dimen/fd_radius_input"
+                        app:boxCornerRadiusBottomStart="@dimen/fd_radius_input"
+                        app:boxCornerRadiusBottomEnd="@dimen/fd_radius_input"
+                        app:hintEnabled="false"
+                        app:endIconTint="@color/fd_text_secondary">
 
+                        <AutoCompleteTextView
+                            android:id="@+id/dd_Einheiten"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/fd_touch_min"
+                            android:minHeight="48dp"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:editable="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:gravity="start|center_vertical"
+                            android:inputType="none"
+                            android:popupBackground="@color/fd_surface_elevated"
+                            android:paddingStart="@dimen/fd_gap_md"
+                            android:paddingEnd="@dimen/fd_gap_md"
+                            android:hint="Einheiten"
+                            android:textColor="@color/fd_text_primary"
+                            android:textColorHint="@color/fd_text_tertiary"
+                            android:textSize="@dimen/fd_text_body" />
+                    </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
-
             </LinearLayout>
 
-
             <LinearLayout
+                android:id="@+id/PortionenProPackung"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_lg"
                 android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tV_Naehrwertangaben"
-                        android:layout_width="match_parent"
-                        android:layout_height="35dp"
-                        android:layout_gravity="center"
-                        android:layout_marginBottom="5dp"
-                        android:background="@drawable/bg_maintopic"
-                        android:gravity="center"
-                        android:text="Nährwertangaben"
-                        android:textColor="@color/white"
-                        android:textSize="16dp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/textView5"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tV_Portionen"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="In Höhe deiner Portionsgröße"
-                        android:textColor="@color/white"
-                        android:textSize="12dp" />
+                        android:text="Portionen"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
 
-
+                    <TextView
+                        android:id="@+id/erfoderlich3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Pflicht"
+                        android:textColor="@color/fd_primary"
+                        android:textSize="@dimen/fd_text_caption" />
                 </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_Portionen"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. 1"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tV_Naehrwertangaben"
+                style="@style/FdSectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_xs"
+                android:text="Nährwertangaben" />
+
+            <TextView
+                android:id="@+id/textView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:text="Bezogen auf deine Portionsgröße"
+                android:textColor="@color/fd_text_secondary"
+                android:textSize="@dimen/fd_text_caption" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tV_Kcal"
                         android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical">
+                        android:layout_height="wrap_content"
+                        android:text="Kalorien (kcal)"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
 
-                        <TextView
-                            android:id="@+id/tV_Kcal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:gravity="center"
-                            android:text="Kalorien"
-                            android:textColor="@color/white"
-                            android:textSize="14dp" />
-
-                        <TextView
-                            android:id="@+id/tV_carbs"
-                            android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:gravity="center"
-                            android:text="Carbs gesamt in g"
-                            android:textColor="@color/white"
-                            android:textSize="14dp" />
-
-                        <TextView
-                            android:id="@+id/tV_fette"
-                            android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:gravity="center"
-                            android:text="Fette gesamt in g"
-                            android:textColor="@color/white"
-                            android:textSize="14dp" />
-
-                        <TextView
-                            android:id="@+id/tV_EiweissGes"
-                            android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:gravity="center"
-                            android:text="Eiweiß gesamt in g"
-                            android:textColor="@color/white"
-                            android:textSize="14dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <EditText
-                            android:id="@+id/pT_Kcal"
-                            android:layout_width="match_parent"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:background="@drawable/bg_rounded_white"
-                            android:ems="10"
-                            android:gravity="center"
-                            android:hint="Erforderlich"
-                            android:inputType="numberDecimal"
-                            android:textColor="@color/white"
-                            android:textColorHint="#CACACA"
-                            android:textSize="16dp" />
-
-                        <EditText
-                            android:id="@+id/pT_carbs"
-                            android:layout_width="match_parent"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:background="@drawable/bg_rounded_white"
-                            android:ems="10"
-                            android:gravity="center"
-                            android:hint="Freiwillig"
-                            android:inputType="numberDecimal"
-                            android:textColor="@color/white"
-                            android:textColorHint="#CACACA"
-                            android:textSize="16dp" />
-
-                        <EditText
-                            android:id="@+id/pT_fette"
-                            android:layout_width="match_parent"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:background="@drawable/bg_rounded_white"
-                            android:ems="10"
-                            android:gravity="center"
-                            android:hint="Freiwillig"
-                            android:inputType="numberDecimal"
-                            android:textColor="@color/white"
-                            android:textColorHint="#CACACA"
-                            android:textSize="16dp" />
-
-                        <EditText
-                            android:id="@+id/pT_eiweiss"
-                            android:layout_width="match_parent"
-                            android:layout_height="50dp"
-                            android:layout_margin="4dp"
-                            android:background="@drawable/bg_rounded_white"
-                            android:ems="10"
-                            android:gravity="center"
-                            android:hint="Freiwillig"
-                            android:inputType="numberDecimal"
-                            android:textColor="@color/white"
-                            android:textColorHint="#CACACA"
-                            android:textSize="16dp" />
-                    </LinearLayout>
-
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Pflicht"
+                        android:textColor="@color/fd_primary"
+                        android:textSize="@dimen/fd_text_caption" />
                 </LinearLayout>
 
-
+                <EditText
+                    android:id="@+id/pT_Kcal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. 250"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_Speichern"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAllCaps="false"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/bg_button_general"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tV_carbs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kohlenhydrate (g)"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Optional"
+                        android:textColor="@color/fd_text_tertiary"
+                        android:textSize="@dimen/fd_text_caption" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_carbs"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. 12"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_md"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tV_fette"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fette (g)"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Optional"
+                        android:textColor="@color/fd_text_tertiary"
+                        android:textSize="@dimen/fd_text_caption" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_fette"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. 8"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/fd_gap_lg"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fd_gap_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tV_EiweissGes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Eiweiß (g)"
+                        android:textColor="@color/fd_text_primary"
+                        android:textSize="@dimen/fd_text_meta" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fd_gap_sm"
+                        android:text="Optional"
+                        android:textColor="@color/fd_text_tertiary"
+                        android:textSize="@dimen/fd_text_caption" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/pT_eiweiss"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fd_touch_min"
+                    android:background="@drawable/fd_bg_input"
+                    android:gravity="start|center_vertical"
+                    android:hint="z. B. 20"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/fd_gap_md"
+                    android:paddingEnd="@dimen/fd_gap_md"
+                    android:textColor="@color/fd_text_primary"
+                    android:textColorHint="@color/fd_text_tertiary"
+                    android:textSize="@dimen/fd_text_body" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_Speichern"
+                style="@style/FdButton.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fd_touch_min"
                 android:text="Speichern"
-                android:textColor="@color/green_general"
-                android:textSize="16dp"
-                android:textStyle="bold" />
-
+                app:backgroundTint="@color/fd_primary"
+                app:cornerRadius="@dimen/fd_radius_button" />
         </LinearLayout>
-
-
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </ScrollView>

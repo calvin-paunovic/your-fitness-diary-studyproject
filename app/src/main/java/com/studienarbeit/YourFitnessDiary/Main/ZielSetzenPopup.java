@@ -2,6 +2,8 @@ package com.studienarbeit.YourFitnessDiary.Main;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -30,6 +32,7 @@ public class ZielSetzenPopup extends ComponentDialog implements View.OnClickList
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_popup_ziel_setzen);
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
